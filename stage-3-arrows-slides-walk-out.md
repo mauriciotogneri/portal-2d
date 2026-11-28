@@ -75,9 +75,9 @@ Reaching the exit walks the subject out from its body's position.
 
 Docs describe lanes, carried slides and the walk-out, and the stage is reviewed.
 
-- [ ] **Docs.** `docs/elements.md` "A slide" (the refused loop's wording: the facing it leaves) and the arrows paragraph (about line 211: the game holds the subject in the arrow's lane); `docs/sprites.md` "Steps" (no glide; a slide from the body; the walk-out from the body; it says only a slide's last tile is eased out, while the code eases the last unit over 120 ms, twice a unit; its 0.42 s for a six-tile slide is right); `docs/game_summary.md` "Slide floors" and the arrows' lines; `docs/level_design.md` guidelines 67 and 86 (facing and arrows) and a `Should` guideline that arrows and slide floors still fix the subject's line; `docs/performance.md` if what is drawn per frame changed.
-- [ ] **Review.** Run the `delta-review` skill on every file this stage changed; re-run the targeted checks after any fix.
-- [ ] **Verify.** `npm run verify`; the browser cases in Tests; tell the author what was and wasn't tested.
+- [x] **Docs.** `docs/elements.md` "A slide" (the refused loop's wording: the facing it leaves) and the arrows paragraph (about line 211: the game holds the subject in the arrow's lane); `docs/sprites.md` "Steps" (no glide; a slide from the body; the walk-out from the body; it says only a slide's last tile is eased out, while the code eases the last unit over 120 ms, twice a unit; its 0.42 s for a six-tile slide is right); `docs/game_summary.md` "Slide floors" and the arrows' lines; `docs/level_design.md` guidelines 67 and 86 (facing and arrows) and a `Should` guideline that arrows and slide floors still fix the subject's line; `docs/performance.md` if what is drawn per frame changed.
+- [x] **Review.** Run the `delta-review` skill on every file this stage changed; re-run the targeted checks after any fix.
+- [x] **Verify.** `npm run verify`; the browser cases in Tests; tell the author what was and wasn't tested.
 
 ## Tests
 
@@ -97,9 +97,9 @@ The project has no test suite by design: the checks are TypeScript, the lint rul
 
 ## Done when
 
-- [ ] Arrows play as lanes, aim locked, and a turning arrow turns the lane.
-- [ ] Slides start from the body, carry it centred and stop centred, with presses ignored meanwhile.
-- [ ] The walk-out starts from the body; the completion dialog waits for it.
-- [ ] Reduced motion: slides jump, no walk-out.
-- [ ] The one-tile glide is gone; `npm run verify` passes.
-- [ ] Docs describe lanes, slides and the walk-out; the `delta-review` skill ran.
+- [x] Arrows play as lanes, aim locked, and a turning arrow turns the lane.
+- [x] Slides start from the body, carry it centred and stop centred, with presses ignored meanwhile.
+- [x] The walk-out starts from the body; the completion dialog waits for it.
+- [x] Reduced motion: slides jump, no walk-out.
+- [x] The one-tile glide is gone; `npm run verify` passes.
+- [x] Docs describe lanes, slides and the walk-out; the `delta-review` skill ran.

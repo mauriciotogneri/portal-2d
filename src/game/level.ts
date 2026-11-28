@@ -1153,13 +1153,11 @@ export class Level {
   }
 
   /**
-   * Plays what a slide being drawn has waiting, in order, up to a time, or
-   * all of it.
+   * Plays what a slide being drawn has waiting, in order, up to a time.
    * @param time - Now, in milliseconds on the frame clock
-   * @param all - Whether to play all of it, even what is due later
    */
-  private playSlideBeats(time: number, all = false): void {
-    for (let beat = this.slideBeats.at(0); (beat !== undefined) && (all || (beat.time <= time)); beat = this.slideBeats.at(0)) {
+  private playSlideBeats(time: number): void {
+    for (let beat = this.slideBeats.at(0); (beat !== undefined) && (beat.time <= time); beat = this.slideBeats.at(0)) {
       this.slideBeats.shift()
       this.playStep(beat.before, beat.after, beat.events, null, Math.min(beat.time, time), beat.joinsBreakUp, true, beat.bounces)
     }
