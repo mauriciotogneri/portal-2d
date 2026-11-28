@@ -8,7 +8,7 @@
  * fields, their see-through blue, their cyan light and the splash where a
  * portal shot meets one, the light barriers'
  * bands, their see-through teal, their rim and their light, the open exit's
- * shadow, the surface detail laid over the floor and the walls' tops,
+ * shadow, the aim line and its mark, the interact outline, the surface detail laid over the floor and the walls' tops,
  * its tones and its wear marks, and the element detail laid over the
  * elements' sprites, each drawn faint (how faint is the drawing's to say). Everything else is drawn from the sprites' files,
  * whose meaning colours are listed in docs/sprites.md. The background and
@@ -49,6 +49,9 @@ export const PALETTE = {
   carriedMirrorGlass: 'rgba(226, 231, 238, 1)', // Its glass
   carriedMirrorGlint: 'rgba(255, 255, 255, 1)', // The glint along it
   exitShadow: 'rgba(0, 0, 0, 1)', // The open exit's shadow at its darkest, at the chamber's edge
+  aimLine: 'rgba(255, 255, 255, 0.5)', // The aim line from the subject's gun to where a shot would stop now (docs/sprites.md): faint white, chosen on the aim cue mixer
+  aimMark: 'rgba(255, 255, 255, 0.5)', // The mark across the face where it would stop
+  interactOutline: 'rgba(255, 255, 255, 0.5)', // The outline of the tile the interact key would act on
   floorShadeCool: 'rgba(26, 36, 62, 1)', // The surface detail (docs/sprites.md): a floor tile shaded a little darker than the next, its cooler tint
   floorShadeWarm: 'rgba(66, 56, 42, 1)', // Its warmer tint; each tile is shaded somewhere between the two
   floorPatch: 'rgba(34, 40, 60, 1)', // The soft darker patches, several tiles wide, on the floor

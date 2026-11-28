@@ -18,7 +18,7 @@ The checks that the chamber drawing holds 60 fps, kept from stages 03 and 04a's 
 
 ## What nothing measures
 
-With today's renderer, no check has measured the rays (traced and drawn every frame in a chamber with an emitter), the see-through exit (which clears the canvas every frame), the subject walking or turning with the pointer (every frame it moves is drawn, and each tile edge its body crosses runs the rules' step, as does reading the tiles round it again after each step), a slide, a portal's opening, a fizzle's pieces, the fizzlers' flashes and splashes, the light barriers' reactions, a box falling or flying home, or a missed shot's ripple. The performance view shows them while a chamber is played.
+With today's renderer, no check has measured the rays (traced and drawn every frame in a chamber with an emitter), the see-through exit (which clears the canvas every frame), the subject walking or turning with the pointer (every frame it moves is drawn, and each tile edge its body crosses runs the rules' step, as does reading the tiles round it again after each step), the aim line (its shot traced through the rules on every frame drawn while it shows), a slide, a portal's opening, a fizzle's pieces, the fizzlers' flashes and splashes, the light barriers' reactions, a box falling or flying home, or a missed shot's ripple. The performance view shows them while a chamber is played.
 
 ## Profiling baseline (2026-11-22)
 

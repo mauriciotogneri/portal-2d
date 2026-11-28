@@ -574,6 +574,28 @@ export function shotStop(draft: StateReader, x: number, y: number, direction: Di
 }
 
 /**
+ * Whether the subject stands somewhere that keeps it from shooting: on a
+ * tile something blocked there stops shots from (a fizzler that is on).
+ * @param draft - The state, a step's draft or a settled state
+ * @returns True when no shot can leave it there
+ */
+function shootingStopped(draft: StateReader): boolean {
+  return SHOOTING_STOPPED_WHEN_BLOCKED.some((kind) => draft.isBlockedAt(kind, draft.subjectX, draft.subjectY))
+}
+
+/**
+ * Whether a portal shot would leave the subject now (shotLeaves), without
+ * reporting anything: not where something keeps it from shooting, nor while
+ * it carries a box. Exported for the live game, which shows its aim line
+ * only while a shot would leave, like canInteract.
+ * @param draft - The state, a step's draft or a settled state
+ * @returns True when a shot would leave
+ */
+export function canShoot(draft: StateReader): boolean {
+  return !shootingStopped(draft) && !draft.isCarrying
+}
+
+/**
  * Whether a shot leaves the subject: not while it stands somewhere that keeps
  * it from shooting (a fizzler that is on), which does nothing, silently, nor
  * while it carries a box, which is refused.
@@ -581,10 +603,8 @@ export function shotStop(draft: StateReader, x: number, y: number, direction: Di
  * @returns True when the shot leaves
  */
 function shotLeaves(draft: StateDraft): boolean {
-  for (const kind of SHOOTING_STOPPED_WHEN_BLOCKED) {
-    if (draft.isBlockedAt(kind, draft.subjectX, draft.subjectY)) {
-      return false
-    }
+  if (shootingStopped(draft)) {
+    return false
   }
 
   // Shooting takes free hands

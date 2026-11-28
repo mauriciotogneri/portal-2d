@@ -1,6 +1,8 @@
+import {type AimLine, drawAimLine} from '@/game/aim_line'
 import {antlinesLitKey, drawAntlines, drawWallAntlines} from '@/game/antline_drawing'
 import type {BoxFall} from '@/game/box_fall'
 import type {BoxReturns} from '@/game/box_returns'
+import type {PositionData} from '@/game/chamber_data'
 import {DELTAS, Direction} from '@/game/direction'
 import {heldLook, lookOf} from '@/game/element_detail'
 import {drawLaserGlows, drawTurnableArrows, ELEMENT_DRAWINGS, glowStrength, type ReturningBoxes} from '@/game/element_drawings'
@@ -10,6 +12,7 @@ import type {FizzleParticles} from '@/game/fizzle_particles'
 import {FizzlerField} from '@/game/fizzler_field'
 import type {FizzlerFlashes} from '@/game/fizzler_flashes'
 import type {FizzlerSplashes} from '@/game/fizzler_splashes'
+import {drawInteractTarget} from '@/game/interact_target'
 import {LightBarrierBand} from '@/game/light_barrier_band'
 import type {LightBarrierReactions} from '@/game/light_barrier_reactions'
 import type {MissRipple} from '@/game/miss_ripple'
@@ -671,8 +674,10 @@ export class Renderer {
    * @param flashes - Where the subject was caught in a fizzler's field lately, flashing, or null (the default) when none can
    * @param reactions - Where a light barrier's band was met lately, by a shot or the subject, reacting, or null (the default) when none can
    * @param splashes - Where a portal shot met a fizzler's field lately, splashing, or null (the default) when none can
+   * @param aimLine - The aim line the live game shows, or null (the default) when none is
+   * @param interactTarget - The tile the live game outlines for the interact key, or null (the default) when none is
    */
-  render(state: RulesState, transition: StepTransition | null = null, time: number | null = null, fizzle: FizzleParticles | null = null, changes: ElementTransitions | null = null, ripple: MissRipple | null = null, fall: BoxFall | null = null, openings: PortalOpenings | null = null, subject: SubjectPlacement | null = null, returns: BoxReturns | null = null, particles: PortalParticles | null = null, flashes: FizzlerFlashes | null = null, reactions: LightBarrierReactions | null = null, splashes: FizzlerSplashes | null = null): void {
+  render(state: RulesState, transition: StepTransition | null = null, time: number | null = null, fizzle: FizzleParticles | null = null, changes: ElementTransitions | null = null, ripple: MissRipple | null = null, fall: BoxFall | null = null, openings: PortalOpenings | null = null, subject: SubjectPlacement | null = null, returns: BoxReturns | null = null, particles: PortalParticles | null = null, flashes: FizzlerFlashes | null = null, reactions: LightBarrierReactions | null = null, splashes: FizzlerSplashes | null = null, aimLine: AimLine | null = null, interactTarget: PositionData | null = null): void {
     // A canvas not yet sized for a chamber has nothing to draw
     if (this.painter.blockSize <= 0) {
       return
@@ -722,6 +727,16 @@ export class Renderer {
       if (layer === 'fixtures') {
         drawRays(this.painter, runs)
       }
+
+      // Over a box lying on the tile, under the subject
+      if ((layer === 'items') && (interactTarget !== null)) {
+        drawInteractTarget(this.painter, interactTarget)
+      }
+    }
+
+    // Over the fields, under the glows and the effects
+    if (aimLine !== null) {
+      drawAimLine(this.painter, aimLine)
     }
 
     this.drawGlows(shown, glowStrength(time), shares, opening, runs)

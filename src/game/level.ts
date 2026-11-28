@@ -1,3 +1,4 @@
+import {findAimLine} from '@/game/aim_line'
 import {BoxFall} from '@/game/box_fall'
 import {BoxReturns} from '@/game/box_returns'
 import type {ChamberData} from '@/game/chamber_data'
@@ -11,6 +12,7 @@ import {GameEvent} from '@/game/game_event'
 import {GameKey} from '@/game/game_key'
 import type {FrameStats} from '@/game/frame_stats'
 import {Input} from '@/game/input'
+import {findInteractTarget} from '@/game/interact_target'
 import type {KeyBindings} from '@/game/key_bindings'
 import {LightBarrierReactions} from '@/game/light_barrier_reactions'
 import {findMirrorBounces, type MirrorBounces, NO_MIRROR_BOUNCES} from '@/game/mirror_bounces'
@@ -317,6 +319,8 @@ export class Level {
    * Resuming forgets every key, pressed and waiting, first.
    */
   set paused(value: boolean) {
+    const changed = value !== this.isPaused
+
     this.isPaused = value
 
     if (value) {
@@ -324,6 +328,11 @@ export class Level {
     } else {
       this.input.reset()
       this.input.enabled = true
+    }
+
+    // The aim line and the interact outline show only while playing, so they go or come back at once
+    if (changed && !this.disposed) {
+      this.render(this.frameTime)
     }
   }
 
@@ -459,7 +468,7 @@ export class Level {
   /**
    * Draws the current state, part way through the step being drawn, if any,
    * with what moves with time alone at this time, the fizzlers' fields, the light barriers' bands, the portals' particles, what breaks up,
-   * flashes, splashes, reacts, falls or flies home, a portal opening, a missed shot's ripple, the subject where its body is, at the angle it is drawn at, and the arrows, the blocked walls, the ditches, the doors,
+   * flashes, splashes, reacts, falls or flies home, a portal opening, a missed shot's ripple, the subject where its body is, at the angle it is drawn at, the aim line and the interact outline while playing, and the arrows, the blocked walls, the ditches, the doors,
    * the exit, the fizzlers, the lasers and the light barriers changing included, or held still when the player asks for
    * reduced motion.
    * @param time - Now, in milliseconds on the frame clock
@@ -474,8 +483,14 @@ export class Level {
         y: this.body.y,
         angle: this.subjectAim.angleAt(this.aim.angle, Level.heldWayOf(this.state), time, this.reducedMotion.matches),
       }
+      const transition = this.animation.transitionAt(time)
+      // The aim line and the interact outline show only while playing: not while paused, while a slide or a walk-out
+      // is drawn, nor once the chamber is completed
+      const cues = !this.isPaused && (transition === null) && !this.state.completed
+      const aimLine = cues ? findAimLine(this.state, subject, this.aim.angle) : null
+      const interactTarget = cues ? findInteractTarget(this.state) : null
 
-      this.renderer.render(this.state, this.animation.transitionAt(time), this.reducedMotion.matches ? null : time, this.fizzle, this.changes, this.ripple, this.fall, this.openings, subject, this.returns, this.particles, this.flashes, this.reactions, this.splashes)
+      this.renderer.render(this.state, transition, this.reducedMotion.matches ? null : time, this.fizzle, this.changes, this.ripple, this.fall, this.openings, subject, this.returns, this.particles, this.flashes, this.reactions, this.splashes, aimLine, interactTarget)
       frameStats?.recordDraw(performance.now() - drawStart)
     }
   }

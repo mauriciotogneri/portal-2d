@@ -111,19 +111,19 @@ A click shoots where the mouse aims, and every effect is drawn where the rules s
 The aim line and the interact outline are drawn, cheaply.
 
 - [x] **Mixer page first.** Before writing anything into the game, build a mixer page in the scratchpad (with the `frontend-design` skill, following the author's artifact rules: Copy and Load, labelled options) that draws Playground 1 and Chamber 1 with the game's renderer at play size, with the aim line, its mark and the outline: sliders for their strength, width and the mark's size, and the outline's placement as options (painted over the box, under the subject; or corner brackets just outside the box's edge), since the box sprite may cover an outline drawn under it. The author picks; nothing in the repo changes until then. Published round 1: https://claude.ai/artifact/M1Pk9C8D9YivApQhAL2Wua (built in the scratchpad from the game's own renderer and rules). The author picked `aim-cues line=white,0.5,1.5 mark=14,2.5 outline=A,0.5,2` (sizes in px at a 56 px tile; the outline takes the line's colour).
-- [ ] **Colours.** `src/game/palette.ts`: `aimLine`, `aimMark`, `interactOutline`, each `rgba()`, as picked on the mixer page. Note them in `docs/sprites.md`'s palette list and in `AGENTS.md`'s palette sentence as colours with no CSS token, and give the mixer page's link in `docs/sprites.md`, as the light barrier band's section does.
-- [ ] **Aim line.** New `src/game/aim_line.ts` (one class or functions per the TypeScript rules in `AGENTS.md`): a thin faint line from the gun (the body's middle plus the gun's offset along the drawn angle, measured from the `subject_holding_gun` sprite) to the trace's hit point, and a small mark across that face; on a corner miss the line ends at the corner point with no mark. Hidden while carrying a box, while standing in a fizzler that is on (export a read-only check from `src/game/rules/step.ts`, as `canInteract` is, so the line follows the rules' own test for whether a shot leaves), while a slide is drawn, while paused and once completed. On an arrow it follows the arrow's way (`traceAimedShot` already does).
-- [ ] **Interact outline.** New `src/game/interact_target.ts`: a faint outline of the neighbour tile the snapped aim points to, shown while a box is in reach there (the exported `canInteract` / `canInteractInPlace`, so a switch underfoot shows none) or while carrying a box (where `putDownTile` would put it, or the faced tile when it can't).
-- [ ] **Draw them.** `src/game/renderer.ts`: the outline where the mixer page's pick puts it, the aim line after the fields and before the glows and effects; new arguments go at the end of `render`, so `chamber_preview.ts` and the dev gallery keep calling `render(state)`.
-- [ ] **Lint bans and docs.** Add `aim_line` and `interact_target` to both ban lists in `eslint.config.js` and to `AGENTS.md`'s list; add sections for the aim line and the interact outline to `docs/sprites.md`; `docs/interface.md` "Chamber screen" mentions both.
-- [ ] **Verify.** `npm run lint:fix`, `npm run build`, `npm run verify`; browser: the line follows the pointer and ends where the portal opens; it ends unmarked at a corner it would squeeze through; it hides while carrying, inside a fizzler that is on and during a slide; the outline shows facing a box and while carrying; frames stay at 60 per second while the pointer moves (the frame stats in the bottom left in development), or cache the trace per state and angle.
+- [x] **Colours.** `src/game/palette.ts`: `aimLine`, `aimMark`, `interactOutline`, each `rgba()`, as picked on the mixer page. Note them in `docs/sprites.md`'s palette list and in `AGENTS.md`'s palette sentence as colours with no CSS token, and give the mixer page's link in `docs/sprites.md`, as the light barrier band's section does.
+- [x] **Aim line.** New `src/game/aim_line.ts` (one class or functions per the TypeScript rules in `AGENTS.md`): a thin faint line from the gun (the body's middle plus the gun's offset along the drawn angle, measured from the `subject_holding_gun` sprite) to the trace's hit point, and a small mark across that face; on a corner miss the line ends at the corner point with no mark. Hidden while carrying a box, while standing in a fizzler that is on (export a read-only check from `src/game/rules/step.ts`, as `canInteract` is, so the line follows the rules' own test for whether a shot leaves), while a slide is drawn, while paused and once completed. On an arrow it follows the arrow's way (`traceAimedShot` already does).
+- [x] **Interact outline.** New `src/game/interact_target.ts`: a faint outline of the neighbour tile the snapped aim points to, shown while a box is in reach there (the exported `canInteract` / `canInteractInPlace`, so a switch underfoot shows none) or while carrying a box (where `putDownTile` would put it, or the faced tile when it can't).
+- [x] **Draw them.** `src/game/renderer.ts`: the outline where the mixer page's pick puts it, the aim line after the fields and before the glows and effects; new arguments go at the end of `render`, so `chamber_preview.ts` and the dev gallery keep calling `render(state)`.
+- [x] **Lint bans and docs.** Add `aim_line` and `interact_target` to both ban lists in `eslint.config.js` and to `AGENTS.md`'s list; add sections for the aim line and the interact outline to `docs/sprites.md`; `docs/interface.md` "Chamber screen" mentions both.
+- [x] **Verify.** `npm run lint:fix`, `npm run build`, `npm run verify`; browser: the line follows the pointer and ends where the portal opens; it ends unmarked at a corner it would squeeze through; it hides while carrying, inside a fizzler that is on and during a slide; the outline shows facing a box and while carrying; frames stay at 60 per second while the pointer moves (the frame stats in the bottom left in development), or cache the trace per state and angle.
 
 ## Phase 5 — Stage check
 
 The stage is reviewed and handed to the author.
 
-- [ ] **Review.** Run the `delta-review` skill on every file this stage changed; re-run the targeted checks after any fix it applies.
-- [ ] **Verify.** `npm run verify` passes; a muted browser pass over Playground 1 and Chambers 1 and 3 covering the cases in Tests; tell the author what was and wasn't tested.
+- [x] **Review.** Run the `delta-review` skill on every file this stage changed; re-run the targeted checks after any fix it applies.
+- [x] **Verify.** `npm run verify` passes; a muted browser pass over Playground 1 and Chambers 1 and 3 covering the cases in Tests; tell the author what was and wasn't tested.
 
 ## Tests
 
@@ -145,10 +145,10 @@ The project has no test suite by design: the checks are TypeScript, the lint rul
 
 ## Done when
 
-- [ ] `npm run verify` passes, the bundle check included.
-- [ ] A refocusing click shoots nothing; the next click shoots.
-- [ ] Shots open portals on the face the aim line hits, at any angle; misses ripple at the hit point.
-- [ ] The aim line and the interact outline show and hide as described.
-- [ ] Download solution after angled shots is accepted.
-- [ ] No doc line describes turning on a key press, the old Default keys or straight-only shots in play.
-- [ ] The `delta-review` skill ran on the stage's files.
+- [x] `npm run verify` passes, the bundle check included.
+- [x] A refocusing click shoots nothing; the next click shoots.
+- [x] Shots open portals on the face the aim line hits, at any angle; misses ripple at the hit point.
+- [x] The aim line and the interact outline show and hide as described.
+- [ ] Download solution after angled shots is accepted. Waits for stage 2: no chamber can be finished until the body walks through portals; stage 5's checks cover it.
+- [x] No doc line describes turning on a key press, the old Default keys or straight-only shots in play.
+- [x] The `delta-review` skill ran on the stage's files.
