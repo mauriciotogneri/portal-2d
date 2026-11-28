@@ -24,14 +24,14 @@ The whole plan replaces the game's tile-by-tile movement with free movement: the
 
 - **Free movement replaces grid movement game-wide**, campaign included. Chambers may become easier, unsolvable or broken; the author play-tests and fixes them later.
 - **Only the subject leaves the grid.** Boxes rest on tiles, rays run along rows and columns, every element works per tile, and a shot at any angle opens its portal on the whole face of the wall tile it enters. Chamber files and element rules stay.
-- **Aim cue:** a faint aim line from the gun to where a shot would stop now, with a small mark on that face. It does not say whether the face takes a portal (no valid or invalid colouring).
+- **Aim cue:** a faint aim line from the gun to where a shot would stop now, with a small mark on that face; on a corner miss it ends at the corner point with no mark. It does not say whether the face takes a portal (no valid or invalid colouring). It shows only when a click would fire: hidden while carrying a box and while standing in a fizzler that is on.
 - **Interact target:** the neighbour tile the aim points to, the aim snapped to four ways, shown with a faint outline. Box rules are unchanged; diagonal tiles are never targets. The outline shows only while a box is in reach on that tile, or while the subject carries a box.
 - **Shots leave from the body's middle.** A shot passing exactly between two blocking tiles that touch at a corner is a miss; grazing one tile's corner passes; entering a wall exactly through its corner is a miss (already built in the rules).
 - **On an arrow, shots fly the arrow's way** (the rules already do this for an aimed shot fired from an arrow tile).
 - **The rules' four-way facing follows the aim**, snapped, so walking backwards while aiming forwards is allowed (already built).
 - **Rays and buttons react to the tile under the body's middle**, as before (already built).
 - **Bundle size:** re-record the baseline at the start of this stage (the growth so far is accepted) and again at the end of stage 5.
-- **The first mouse press after the game window lost focus** only brings the window back and shoots nothing.
+- **The first mouse press after the game window lost focus** only brings the window back and shoots nothing: a press is ignored when the page has no focus yet, or got it back within about 100 ms before the press, so it works whichever order Chrome sends the window's `focus` and the `mousedown` in. A window brought back by the keyboard (Alt+Tab) or a tab brought back through the tab strip still shoots on its first click.
 - **Custom controls:** a portal still can't take a key that a move or interact holds while the portal is on a mouse button (the swap would hand that action a mouse button it can't take); the custom controls dialog already explains the refusal. No change.
 - **Docs:** each stage fixes the lines its own work makes untrue; stage 5 sweeps for anything left.
 - **Recorded solutions are not re-recorded:** they keep replaying, since no existing action's rules change.
@@ -82,9 +82,9 @@ Read on 2026-11-28 at commit `d795f6a`. Line numbers drift; re-check before edit
 The full check passes again, and the click that refocuses the window is ignored.
 
 - [ ] **Re-record the bundle baseline.** Run `npm run bundle:baseline` (it builds and writes `scripts/bundle_baseline.json`). Check: `npm run bundle:check` passes.
-- [ ] **Ignore the click that brings the window back.** In `src/game/input.ts`, a mouse press arriving as the window regains focus after a `blur` records the pointer but queues no press (and doesn't count for the clock). Settle which events Chrome sends when clicking into an unfocused window (a window `focus` just before the `mousedown`, or none), so a window brought back by the keyboard (Alt+Tab) still shoots on its first click. Check: in the browser, switch tabs, click back on the chamber: no portal, clock unchanged; a second click shoots.
+- [ ] **Ignore the click that brings the window back.** In `src/game/input.ts`, a mouse press that comes while the page has no focus (`document.hasFocus()` false), or within about 100 ms after the window's `focus` event, records the pointer but queues no press (and doesn't count for the clock). Check (the Chrome tool can't move real window focus, so simulate it): dispatch a window `focus` then click at once: no portal, clock unchanged; click again after half a second: it shoots; with `document.hasFocus` replaced by a function returning false, a click shoots nothing. The author then switches to another window and clicks back on the chamber by hand: no portal; a second click shoots.
 - [ ] **Docs for the focus click.** `docs/interface.md` "Keys" and `AGENTS.md` "Keyboard ownership" say the refocusing click doesn't play.
-- [ ] **Verify.** `npm run lint:fix`, then `npm run build`, then `npm run verify`; the browser check above.
+- [ ] **Verify.** `npm run lint:fix`, then `npm run build`, then `npm run verify`; the simulated browser check above, and the author's check by hand.
 
 ## Phase 2 — Docs for what is already built
 
@@ -110,12 +110,13 @@ A click shoots where the mouse aims, and every effect is drawn where the rules s
 
 The aim line and the interact outline are drawn, cheaply.
 
-- [ ] **Colours.** Use the `frontend-design` skill for the look of the line, its mark and the outline. `src/game/palette.ts`: `aimLine`, `aimMark`, `interactOutline`, each `rgba()`, faint. Note them in `docs/sprites.md`'s palette list and in `AGENTS.md`'s palette sentence as colours with no CSS token.
-- [ ] **Aim line.** New `src/game/aim_line.ts` (one class or functions per the TypeScript rules in `AGENTS.md`): a thin faint line from the gun (the body's middle plus the gun's offset along the drawn angle, measured from the `subject_holding_gun` sprite) to the trace's hit point, and a small mark across that face. Hidden while carrying a box, while a slide is drawn, while paused and once completed. On an arrow it follows the arrow's way (`traceAimedShot` already does).
+- [ ] **Mixer page first.** Before writing anything into the game, build a mixer page in the scratchpad (with the `frontend-design` skill, following the author's artifact rules: Copy and Load, labelled options) that draws Playground 1 and Chamber 1 with the game's renderer at play size, with the aim line, its mark and the outline: sliders for their strength, width and the mark's size, and the outline's placement as options (painted over the box, under the subject; or corner brackets just outside the box's edge), since the box sprite may cover an outline drawn under it. The author picks; nothing in the repo changes until then.
+- [ ] **Colours.** `src/game/palette.ts`: `aimLine`, `aimMark`, `interactOutline`, each `rgba()`, as picked on the mixer page. Note them in `docs/sprites.md`'s palette list and in `AGENTS.md`'s palette sentence as colours with no CSS token, and give the mixer page's link in `docs/sprites.md`, as the light barrier band's section does.
+- [ ] **Aim line.** New `src/game/aim_line.ts` (one class or functions per the TypeScript rules in `AGENTS.md`): a thin faint line from the gun (the body's middle plus the gun's offset along the drawn angle, measured from the `subject_holding_gun` sprite) to the trace's hit point, and a small mark across that face; on a corner miss the line ends at the corner point with no mark. Hidden while carrying a box, while standing in a fizzler that is on (export a read-only check from `src/game/rules/step.ts`, as `canInteract` is, so the line follows the rules' own test for whether a shot leaves), while a slide is drawn, while paused and once completed. On an arrow it follows the arrow's way (`traceAimedShot` already does).
 - [ ] **Interact outline.** New `src/game/interact_target.ts`: a faint outline of the neighbour tile the snapped aim points to, shown while a box is in reach there (the exported `canInteract` / `canInteractInPlace`, so a switch underfoot shows none) or while carrying a box (where `putDownTile` would put it, or the faced tile when it can't).
-- [ ] **Draw them.** `src/game/renderer.ts`: the outline on the floor marks layer (under the boxes), the aim line after the fields and before the glows and effects; new arguments go at the end of `render`, so `chamber_preview.ts` and the dev gallery keep calling `render(state)`.
+- [ ] **Draw them.** `src/game/renderer.ts`: the outline where the mixer page's pick puts it, the aim line after the fields and before the glows and effects; new arguments go at the end of `render`, so `chamber_preview.ts` and the dev gallery keep calling `render(state)`.
 - [ ] **Lint bans and docs.** Add `aim_line` and `interact_target` to both ban lists in `eslint.config.js` and to `AGENTS.md`'s list; add sections for the aim line and the interact outline to `docs/sprites.md`; `docs/interface.md` "Chamber screen" mentions both.
-- [ ] **Verify.** `npm run lint:fix`, `npm run build`, `npm run verify`; browser: the line follows the pointer and ends where the portal opens; it hides while carrying and during a slide; the outline shows facing a box and while carrying; frames stay at 60 per second while the pointer moves (the frame stats in the bottom left in development), or cache the trace per state and angle.
+- [ ] **Verify.** `npm run lint:fix`, `npm run build`, `npm run verify`; browser: the line follows the pointer and ends where the portal opens; it ends unmarked at a corner it would squeeze through; it hides while carrying, inside a fizzler that is on and during a slide; the outline shows facing a box and while carrying; frames stay at 60 per second while the pointer moves (the frame stats in the bottom left in development), or cache the trace per state and angle.
 
 ## Phase 5 — Stage check
 
@@ -138,7 +139,7 @@ The project has no test suite by design: the checks are TypeScript, the lint rul
 
 - **Puzzle balance:** angled shots reach wall faces that used to need a matching row or column, so many chambers get easier or gain routes nobody intended. Expected; the author redesigns later.
 - **Aim line cost:** tracing every frame the pointer moves could cost frame time on large chambers; watch the frame stats on Playground 1 and Chamber 29, and cache the trace per state and angle if needed.
-- **Focus click detection** differs between browsers; if Chrome sends no `focus` before the `mousedown`, fall back to "the first press after a `blur`, unless a key went down since".
+- **Focus click detection:** the rule covers both event orders, but the 100 ms is a guess; if a slow machine sends the `focus` longer before the `mousedown`, the refocusing click shoots. The author's check by hand settles it; widen the window if needed.
 - **Docs drift:** many docs mention turning; the phrase search in phase 2 is the safety net, and stage 5 sweeps again.
 - **Unverified:** on macOS, a move key released while Cmd is held may send no keyup, leaving the subject walking until the window loses focus. Check on a Mac when one is available.
 
