@@ -1,4 +1,4 @@
-import {Direction} from '@/game/direction'
+import {DELTAS, Direction} from '@/game/direction'
 import type {BlockedShares} from '@/game/element_transitions'
 import type {LightBarrierReactions, RunningReaction} from '@/game/light_barrier_reactions'
 import {PALETTE, withAlpha} from '@/game/palette'
@@ -288,7 +288,7 @@ function runPlaces(chamber: CompiledChamber): (RunPlace | null)[] {
 
 /**
  * The reactions running in a run: where along it each band was met, and on
- * which face, from the subject's tile as it was met.
+ * which face, from the way it was met and the point it was met at.
  * @param chamber - The chamber
  * @param places - Each light barrier's place in its run
  * @param place - A place in the run
@@ -305,13 +305,15 @@ function reactionsIn(chamber: CompiledChamber, places: readonly (RunPlace | null
       continue
     }
 
-    // Across the band, from its side; or along it, at the end of its tile nearer the subject: the left or upper end when
-    // the subject is left of or above it
-    const across = (met.orientation === 'H') ? Math.sign(reaction.y - reaction.fromY) : Math.sign(reaction.fromX - reaction.x)
-    const before = (met.orientation === 'H') ? (reaction.fromX < reaction.x) : (reaction.fromY > reaction.y)
+    // Across the band, on the face met: the lower one met going up, or the right one met going left; or along it, at
+    // the end of its tile it was met at
+    const delta = DELTAS[reaction.way]
+    const across = (met.orientation === 'H') ? delta.dy : -delta.dx
+    // Where within the tile, from its left edge or its top edge as the screen shows it, along the band's frame
+    const within = (met.orientation === 'H') ? reaction.hitX - reaction.x : reaction.y + 1 - reaction.hitY
 
     found.push({
-      along: met.start + ((across !== 0) ? 0.5 : (before ? 0 : 1)),
+      along: met.start + Math.min(Math.max(within, 0), 1),
       side: across,
       progress: reaction.progress,
     })

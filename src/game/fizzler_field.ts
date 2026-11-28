@@ -1,4 +1,4 @@
-import {DELTAS, Direction} from '@/game/direction'
+import {Direction} from '@/game/direction'
 import type {BlockedShares} from '@/game/element_transitions'
 import type {FizzlerFlashes, RunningFlash} from '@/game/fizzler_flashes'
 import {type FizzlerSplashes, type RunningSplash, SPLASH_MILLISECONDS} from '@/game/fizzler_splashes'
@@ -48,8 +48,8 @@ type RunFlash = {
 
 /** A splash running in a run of fizzlers */
 type RunSplash = {
-  readonly along: number // Where along the run the shot met the field, in tiles from the run's first connector: the middle of the fizzler's tile, or its end for a shot along the run
-  readonly face: number // Where across the field: 0 or 1, the edge of the face the shot met, or 0.5, the middle, for a shot along the run
+  readonly along: number // Where along the run the shot met the field, in tiles from the run's first connector: on the face it met, or the tile's end for a shot along the run
+  readonly face: number // Where across the field: 0 or 1, the edge of the face the shot met, or, for a shot along the run, where across the tile's end it met it
   readonly progress: number // How far through it is, from 0 to 1
 }
 
@@ -534,8 +534,10 @@ export class FizzlerField {
   }
 
   /**
-   * The splashes running in a run: each where along the run the fizzler the
-   * shot met lies, and on which face, the side the shot came from.
+   * The splashes running in a run: each at the point the shot met the
+   * fizzler's tile, on the face it came through, or, for a shot along the run
+   * from the open floor at its end, on the end of the tile it reached, where
+   * the miss ripple sits.
    * @param chamber - The chamber
    * @param places - Each fizzler's place in its run
    * @param place - A place in the run
@@ -549,17 +551,15 @@ export class FizzlerField {
       const met = places[chamber.elementAt('fizzler', splash.x, splash.y)]
 
       if ((met !== undefined) && (met.seed === place.seed) && (met.span === place.span)) {
-        const delta = DELTAS[splash.way]
-        // The shot's way across the field's frame, which runs down the screen for a field spanning left to right and to
-        // the right for one spanning top to bottom: moving that way it meets the face at 0, moving back the face at 1
-        const across = (place.span === 'H') ? -delta.dy : delta.dx
-        // And along the run, to the right or down the screen, for a shot along it from the open floor at a run's end,
-        // which meets the end of the tile it reached, where the miss ripple sits
-        const along = (place.span === 'H') ? delta.dx : -delta.dy
+        // The point within the tile, from its left edge and from its top edge, as the screen shows it
+        const fromLeft = Math.min(Math.max(splash.hitX - splash.x, 0), 1)
+        const fromTop = Math.min(Math.max(splash.y + 1 - splash.hitY, 0), 1)
 
+        // The field's frame runs along the run to the right or down the screen, and across it down the screen for a
+        // field spanning left to right and to the right for one spanning top to bottom
         found.push({
-          along: (across !== 0) ? met.start + 0.5 : met.start + ((along > 0) ? 0 : 1),
-          face: (across > 0) ? 0 : (across < 0) ? 1 : 0.5,
+          along: met.start + ((place.span === 'H') ? fromLeft : fromTop),
+          face: (place.span === 'H') ? fromTop : fromLeft,
           progress: splash.progress,
         })
       }

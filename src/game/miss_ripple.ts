@@ -4,16 +4,17 @@ import {PALETTE} from '@/game/palette'
 import {NO_ELEMENT} from '@/game/rules/compiled_chamber'
 import {PortalColor} from '@/game/rules/portal_color'
 import type {RulesState} from '@/game/rules/rules_state'
-import {shotStop, stopsShot} from '@/game/rules/step'
+import {type ShotTrace, ShotTraceKind} from '@/game/rules/shot_trace'
+import {stopsShot} from '@/game/rules/step'
 import type {TilePainter} from '@/game/tile_painter'
 
 /**
  * Where a missed shot stopped, the way it flew and its colour.
  */
 type Impact = {
-  readonly x: number // Column of the point where it stopped, in tiles
-  readonly y: number // Row of that point, in tiles
-  readonly way: Direction // The way the shot flew
+  readonly x: number // Where it stopped, in tiles from the chamber's left edge
+  readonly y: number // Where it stopped, in tiles from the chamber's bottom edge
+  readonly way: Direction // The way it crossed into the tile that stopped it, across the face it met
   readonly color: string // Its portal's colour
 }
 
@@ -23,7 +24,7 @@ const RIPPLE_MILLISECONDS = 520
 /** How long the face the shot met stays lit, fading, in milliseconds */
 const FACE_MILLISECONDS = 280
 
-/** Half the lit face's length, as a share of a tile: about a portal's, short of the tile's corners */
+/** Half the lit face's length, as a share of a tile: about a portal's, centred where the shot met the face, so it can reach past the tile's corners */
 const FACE_HALF_LENGTH = 0.42
 
 /** The lit face's width, as a share of a tile */
@@ -131,21 +132,22 @@ export class MissRipple {
 
   /**
    * Starts a ripple where a shot of a colour, taken in a state and missed,
-   * stopped, replacing any still spreading.
+   * stopped, replacing any still spreading: at the point it met the face of
+   * the tile that stopped it, set into that tile as insetOf says, or, for a
+   * shot squeezed through a corner, on the corner itself.
    * @param state - The state the shot was taken in, which the miss left unchanged
+   * @param trace - Where the shot stopped (traceAimedShot)
    * @param color - The shot's colour
    * @param time - Now, in milliseconds on the frame clock
    */
-  start(state: RulesState, color: PortalColor, time: number): void {
-    const way = state.facing
-    const stop = shotStop(state, state.subjectX, state.subjectY, way)
+  start(state: RulesState, trace: ShotTrace, color: PortalColor, time: number): void {
+    const way = trace.travel
     const delta = DELTAS[way]
-    // From the stop tile's middle back to the side the shot met, then into the tile
-    const back = insetOf(state, stop.x, stop.y, way) - 0.5
+    const inset = (trace.kind === ShotTraceKind.CORNER) ? 0 : insetOf(state, trace.x, trace.y, way)
 
     this.impact = {
-      x: stop.x + 0.5 + (delta.dx * back),
-      y: stop.y + 0.5 + (delta.dy * back),
+      x: trace.hitX + (delta.dx * inset),
+      y: trace.hitY + (delta.dy * inset),
       way: way,
       color: RIPPLE_COLORS[color],
     }

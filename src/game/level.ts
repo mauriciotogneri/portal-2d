@@ -25,11 +25,12 @@ import {Action, MOVEMENTS} from '@/game/rules/action'
 import {describeAction, isAimedShot, type RulesAction} from '@/game/rules/aimed_shot'
 import {CompiledChamber} from '@/game/rules/compiled_chamber'
 import {loadChamber} from '@/game/rules/load_chamber'
-import type {PortalColor} from '@/game/rules/portal_color'
+import {PortalColor} from '@/game/rules/portal_color'
 import {runRulesReplay} from '@/game/rules/replay_runner'
 import type {RulesState} from '@/game/rules/rules_state'
+import type {ShotTrace} from '@/game/rules/shot_trace'
 import {DIRECTIONS} from '@/game/rules/state_layout'
-import {allowsWay, startChamber, step, type StepResult} from '@/game/rules/step'
+import {allowsWay, startChamber, step, type StepResult, traceAimedShot} from '@/game/rules/step'
 import {Sound} from '@/game/sound'
 import {legReach, StepAnimation} from '@/game/step_animation'
 import {SubjectAim} from '@/game/subject_aim'
@@ -49,6 +50,15 @@ type SlideBeat = {
   readonly events: readonly GameEvent[] // What happened, in order
   readonly joinsBreakUp: boolean // Whether what it breaks up joins what an earlier beat of the same slide broke up, rather than replacing it
   readonly bounces: MirrorBounces // Whether a ray started bouncing off a mirror box, judged over the whole slide, so only the beat of its stop and settling has one
+}
+
+/**
+ * A portal shot that left the subject: its colour and where the rules
+ * stopped it, which the effects of a miss are drawn at.
+ */
+type FiredShot = {
+  readonly color: PortalColor // The portal shot
+  readonly trace: ShotTrace // Where it stopped (traceAimedShot), traced on the state it was fired in
 }
 
 /**
@@ -121,11 +131,10 @@ export class Level {
     [Direction.RIGHT]: Action.TURN_RIGHT,
   }
 
-  /** The action each press stands for: the portals and interact, since the move keys are held rather than pressed */
-  private static readonly PRESS_ACTIONS: Readonly<Partial<Record<GameKey, Action>>> = {
-    [GameKey.BLUE]: Action.BLUE,
-    [GameKey.ORANGE]: Action.ORANGE,
-    [GameKey.INTERACT]: Action.INTERACT,
+  /** The portal each portal press shoots, aimed where the pointer is */
+  private static readonly PRESS_SHOTS: Readonly<Partial<Record<GameKey, PortalColor>>> = {
+    [GameKey.BLUE]: PortalColor.BLUE,
+    [GameKey.ORANGE]: PortalColor.ORANGE,
   }
 
   /** Fewest tiles the chamber is sized for each way, so a small chamber's tiles are no larger than a chamber this size would get */
@@ -571,7 +580,7 @@ export class Level {
         this.subjectMoved = this.updateBody(this.chamber, input, delta, time)
 
         const press = input.takePress()
-        const action = (press === null) ? undefined : Level.PRESS_ACTIONS[press]
+        const action = (press === null) ? undefined : this.actionOfPress(press)
 
         // A press never waits for the step being drawn: it ends it at once,
         // even when the press itself changes nothing, after playing all that a
@@ -587,6 +596,28 @@ export class Level {
     input.clear()
 
     return this.state !== before
+  }
+
+  /**
+   * The rules' action for a press: a portal press shoots its portal from the
+   * body's middle at the angle aimed (an aimed shot), and interact
+   * interacts.
+   * @param press - The game key pressed, a portal or interact
+   * @returns The action, or undefined for a key that is held rather than pressed
+   */
+  private actionOfPress(press: GameKey): RulesAction | undefined {
+    const shot = Level.PRESS_SHOTS[press]
+
+    if (shot !== undefined) {
+      return {
+        shot: shot,
+        x: this.body.x,
+        y: this.body.y,
+        angle: this.aim.angle,
+      }
+    }
+
+    return (press === GameKey.INTERACT) ? Action.INTERACT : undefined
   }
 
   /**
@@ -626,7 +657,7 @@ export class Level {
       // A light barrier's band the body pressed into reacts
       if (!this.reducedMotion.matches) {
         for (const way of move.pressedInto) {
-          this.reactions.startPressedInto(state, gate.x + DELTAS[way].dx, gate.y + DELTAS[way].dy, time)
+          this.reactions.startPressedInto(state, way, time)
         }
       }
 
@@ -789,8 +820,14 @@ export class Level {
   private applyStep(state: RulesState, action: RulesAction, result: StepResult, time: number): boolean {
     const next = result.state
     // A shot tried while carrying a box never leaves, so its refusal is the
-    // error sound, with no ripple
-    const shot = ((action === Action.BLUE) || (action === Action.ORANGE)) && !state.isCarrying
+    // error sound, with no ripple; one that leaves is traced on the state it
+    // was fired in, for the effects of a miss
+    const shot: FiredShot | null = (isAimedShot(action) && !state.isCarrying)
+      ? {
+        color: action.shot,
+        trace: traceAimedShot(state, action.x, action.y, action.angle),
+      }
+      : null
     // The body walks on its own: only a slide, or the walk out of the chamber, is drawn over time
     const drawn = (next !== state) && !this.reducedMotion.matches
     const walkOut = drawn ? Level.walkOutWay(result) : null
@@ -820,7 +857,7 @@ export class Level {
     if (drawn && (result.path.length > 0)) {
       this.queueSlideBeats(state, result, bounces)
     } else {
-      this.playStep(state, next, result.events, shot ? action : null, time, false, walkOut === null, bounces)
+      this.playStep(state, next, result.events, shot, time, false, walkOut === null, bounces)
 
       if (walkOut !== null) {
         this.completionTime = this.animation.endTime ?? time
@@ -942,13 +979,13 @@ export class Level {
    * @param before - The state before
    * @param after - The state after
    * @param events - What happened, in order
-   * @param shot - The colour of the portal shot that made it happen, or null for anything else
+   * @param shot - The portal shot that made it happen, or null for anything else
    * @param time - When it happened, in milliseconds on the frame clock
    * @param joinsBreakUp - Whether what it breaks up joins what an earlier part of the same step broke up, rather than replacing it
    * @param tellsCompletion - Whether the completion is told now, rather than left waiting until a walk-out ends
    * @param bounces - Whether it set a ray bouncing off a mirror box
    */
-  private playStep(before: RulesState, after: RulesState, events: readonly GameEvent[], shot: PortalColor | null, time: number, joinsBreakUp = false, tellsCompletion = true, bounces = NO_MIRROR_BOUNCES): void {
+  private playStep(before: RulesState, after: RulesState, events: readonly GameEvent[], shot: FiredShot | null, time: number, joinsBreakUp = false, tellsCompletion = true, bounces = NO_MIRROR_BOUNCES): void {
     if (!this.reducedMotion.matches) {
       if (after !== before) {
         this.changes.start(before, after, time)
@@ -993,12 +1030,12 @@ export class Level {
       // A portal opened, moved or closed: the particles of the one that was there fade, and the new one's start rising
       this.particles.start(before, after, time)
 
-      // Only a shot's refusal ripples: a refused crossing or interact shows nothing; and a fizzler's field that stopped it
-      // splashes, a light barrier that stopped it reacts
+      // Only a shot's refusal ripples, where the shot stopped: a refused crossing or interact shows nothing; and a
+      // fizzler's field that stopped it splashes, a light barrier that stopped it reacts
       if ((shot !== null) && events.includes(GameEvent.REFUSED)) {
-        this.ripple.start(after, shot, time)
-        this.splashes.startShot(after, time)
-        this.reactions.startShot(after, time)
+        this.ripple.start(before, shot.trace, shot.color, time)
+        this.splashes.startShot(before, shot.trace, time)
+        this.reactions.startShot(before, shot.trace, time)
       }
     }
 

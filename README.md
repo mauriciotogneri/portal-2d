@@ -6,7 +6,7 @@ Play it at [portal2d.com](https://portal2d.com).
 
 ## How to play
 
-- Nothing moves on its own: the chamber changes only when you act, one action at a time.
-- A move key turns the subject to face that way. Press it again to step forward.
-- Portals are shot the way the subject faces and open on the first wall the shot reaches. Walk into one portal to come out of the other.
+- Nothing moves on its own: the test subject walks only while you hold W, A, S or D, and faces the mouse pointer.
+- Left click shoots the blue portal, right click the orange one, and Space picks up, puts down and uses things. The controls can be changed under Settings.
+- Portals fly straight where you aim and open on the first wall the shot reaches. Walk into one portal to come out of the other.
 - Carry boxes, press buttons and use switches to open the way, then reach the open exit to complete the chamber.

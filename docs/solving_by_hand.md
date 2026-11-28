@@ -5,6 +5,7 @@ How to solve a chamber by reasoning rather than by search, and how to prove the 
 - **Too large to finish.** On 2026-11-08, under older rules, the solver gave up on Playground 2 and Playground 3 and found only a long route for Playground 4 (`docs/solver.md`). Even on the old tutorial (now Playground 12), its fewest-portals search gave up at its default 5 minutes on 2026-11-22, and its fewest-moves search took nearly 4.
 - **Too large for the key.** The solver packs a state into 64 bits; Playground 1 needs 79, so it refuses it.
 - **A receiver.** The solver's macro search refuses any chamber with one, since the subject cuts a ray by walking into it; only its exact reference search, far slower, runs there.
+- **Angled shots.** The solver plays only straight shots, along the subject's row or column (`docs/solver.md`), while the game shoots at any angle, so it never tries a face only an angled shot reaches, and its "unsolvable" says nothing about routes that use one.
 - **Proving a new chamber solvable** before its solution is recorded.
 - **Arguing that something can't be done.** For example, that no route skips an element, or that a shortcut doesn't exist (`docs/level_design.md`, guideline 101).
 
@@ -146,10 +147,10 @@ Save as `route_check.ts`, change the chamber import and the route, and run `npx 
 // Plays a route written by hand through the rules, one action at a time,
 // printing each step, and stops at the first refusal or wrong checkpoint.
 // A token like 3,11 is a checkpoint: where the subject must stand after the
-// action before it.
+// action before it; a token in braces is an aimed shot, written as a
+// solution file writes it, with no spaces.
 import chamberData from '@/dev/playground/playground_2.json'
-import {parseReplayAction} from '@/game/replay_data'
-import type {Action} from '@/game/rules/action'
+import {describeAction, parseRulesAction, type RulesAction} from '@/game/rules/aimed_shot'
 import {CompiledChamber} from '@/game/rules/compiled_chamber'
 import {loadChamber} from '@/game/rules/load_chamber'
 import type {RulesState} from '@/game/rules/rules_state'
@@ -184,26 +185,26 @@ for (const token of ROUTE.split(/\s+/).filter((text) => text !== '')) {
     continue
   }
 
-  const action: Action = parseReplayAction(token)
+  const action: RulesAction = parseRulesAction(token.startsWith('{') ? JSON.parse(token) : token)
   const result = step(chamber, state, action)
 
   moves += countsAsMove(state, result.state) ? 1 : 0
   portals += countPortalsOpened(result.events)
   state = result.state
   actions++
-  console.log(`${String(actions).padStart(3)} ${action.padEnd(9)} ${state.subjectX},${state.subjectY} ${state.facing} ${state.isCarrying ? 'carrying ' : ''}[${result.events.join(', ')}]`)
+  console.log(`${String(actions).padStart(3)} ${describeAction(action).padEnd(9)} ${state.subjectX},${state.subjectY} ${state.facing} ${state.isCarrying ? 'carrying ' : ''}[${result.events.join(', ')}]`)
 
   if (result.events.includes('refused')) {
-    throw new Error(`action ${actions} (${action}) was refused`)
+    throw new Error(`action ${actions} (${describeAction(action)}) was refused`)
   }
 }
 
 console.log(`completed: ${String(state.completed)}, actions: ${actions}, moves: ${moves}, portals: ${portals}`)
 ```
 
-The route is the actions by their replay names (`up`, `down`, `left`, `right`, `turnUp`, `turnDown`, `turnLeft`, `turnRight`, `blue`, `orange`, `interact`), separated by spaces or new lines. Each step prints the subject's tile, its facing, whether it carries a box, and the step's events (`bluePortalOpened`, `crossed`, `boxPickedUp`, `buttonPressed`, `doorOpened`, `fizzled` and the rest). Put a checkpoint after each phase, and after every crossing: a crossing that lands somewhere unexpected is the most common mistake, and the checkpoint catches it at once instead of many steps later. A refused action always stops the check, since a hand route never needs one: a shot that misses, a crossing onto a tile the subject can't enter, a box put down where it can't go.
+The route is the actions by their replay names (`up`, `down`, `left`, `right`, `turnUp`, `turnDown`, `turnLeft`, `turnRight`, `blue`, `orange`, `interact`), separated by spaces or new lines; `blue` and `orange` are the straight shots, along the way the subject faces. An angled shot is written as a solution file writes an aimed shot, with no spaces, such as `{"shot":"blue","x":3.2,"y":3.7,"angle":1.58}`: where it leaves from, in tiles (y from the bottom), which the rules keep inside the subject's tile, and its angle in radians, counter-clockwise from right; on an arrow it is the straight shot whatever it says (`docs/elements.md`, "Shoot blue or orange"). Each step prints the subject's tile, its facing, whether it carries a box, and the step's events (`bluePortalOpened`, `crossed`, `boxPickedUp`, `buttonPressed`, `doorOpened`, `fizzled` and the rest). Put a checkpoint after each phase, and after every crossing: a crossing that lands somewhere unexpected is the most common mistake, and the checkpoint catches it at once instead of many steps later. A refused action always stops the check, since a hand route never needs one: a shot that misses, a crossing onto a tile the subject can't enter, a box put down where it can't go.
 
-The script proves the route plays. To make it the chamber's recorded solution, play it in `npm run dev` and press Download solution (`AGENTS.md`, "Recorded solutions").
+The script proves the route plays. To make it the chamber's recorded solution, play it in `npm run dev`, walking the route and aiming each shot at the face the route's shot reaches, and press Download solution (`AGENTS.md`, "Recorded solutions").
 
 ## The rules
 
@@ -236,14 +237,14 @@ Name each region in plain words (the start room, the door pocket) and keep a lis
 
 ### 3. Map the sightlines
 
-For each region, list the wall faces a shot from inside it can reach, and which region each face looks onto. Walk each row and column from the region's tiles both ways and note where the shot stops. `docs/game_summary.md` ("Portals") says what stops a shot and which wall faces refuse a portal, and `docs/elements.md` ("Shoot blue or orange") gives every case.
+For each region, list the wall faces a shot from inside it can reach, and which region each face looks onto. A shot leaves from any point of the subject's tile at any angle, so a face is in reach when a straight line from some point of the region's tiles gets to it with nothing on the way that stops shots, but from an arrow tile, which shoots only along the arrow's row or column. Walk each row and column from the region's tiles both ways first and note where the shot stops, then look at an angle past the corners of what stopped it: openings such as a doorway, a gap in a fizzler run or a laser's tile let a fan of lines through, wider the nearer the shooting tile is. A line exactly through the corner between two tiles that both stop shots misses, and so does one entering a wall exactly through its corner, so a face seen only along such a line is out of reach. `docs/game_summary.md` ("Portals") says what stops a shot and which wall faces refuse a portal, and `docs/elements.md` ("Shoot blue or orange") gives every case.
 
 A portal hop from region P to region Q needs two things, both done from P:
 
 1. a shot from a tile of P that lands on a face looking onto a tile of Q;
 2. a face the subject can walk into from P: any wall next to a tile of P whose face takes a portal, or the portal it arrived through.
 
-Then walking into the second face brings the subject out in Q. Build the hop graph next to the walking graph. Shots that pass lasers, ditches and boxes often reach far: a single row or column can join regions at opposite ends of the chamber.
+Then walking into the second face brings the subject out in Q. Build the hop graph next to the walking graph. Shots that pass lasers, ditches and boxes often reach far: a single line can join regions at opposite ends of the chamber. An angled hop can't be found by the solver, so mark which hops need one; the route check plays it written as an aimed shot.
 
 Look hardest at the long sightlines that end in a blocked wall, at the chamber's edge, behind an end plate or a fizzler's connector, or beside a door or the exit. Those are the designer closing a line on purpose; every one of them is a hop that doesn't exist, and they are what the puzzle is built from.
 
@@ -286,11 +287,11 @@ Before trusting a phase, check its side effects, pitfalls 6 and 8 first: leaving
 
 ### 8. Check the route through the rules
 
-Paste the phases into the route check with a checkpoint after each crossing and each phase, and run it. Fix the first failure, never more than one at a time: a missed checkpoint usually means the crossing came out of the other portal, or a shot stopped on a wall earlier than planned. A refused shot either missed (a closed door or exit, a fizzler or a light barrier that is on, a blocked wall, an emitter's or a receiver's face, an end plate or a fizzler's connector, a face beside a door or the exit, a portal already on that face or a neighbouring one) or was tried while carrying a box, when no shot leaves. A shot from inside a fizzler that is on fires nothing and reports no refusal, so the check doesn't stop on it: the next checkpoint or the events show it. Read the events to see what the step did. When the check ends with `completed: true`, the route is a proof that the chamber is solvable.
+Paste the phases into the route check with a checkpoint after each crossing and each phase, and run it. Fix the first failure, never more than one at a time: a missed checkpoint usually means the crossing came out of the other portal, or a shot stopped on a wall earlier than planned. A refused shot either missed (a closed door or exit, a fizzler or a light barrier that is on, a blocked wall, an emitter's or a receiver's face, an end plate or a fizzler's connector, a face beside a door or the exit, a portal already on that face or a neighbouring one, or an aimed shot through a corner) or was tried while carrying a box, when no shot leaves. A shot from inside a fizzler that is on fires nothing and reports no refusal, so the check doesn't stop on it: the next checkpoint or the events show it. Read the events to see what the step did. When the check ends with `completed: true`, the route is a proof that the chamber is solvable.
 
 ## Techniques
 
-**Leapfrog.** To cross a chain of sealed pockets, keep the portal just come out of and shoot the other colour into the next pocket, then turn and walk back into the first. Each hop is one shot and usually one move, and the colours alternate. When the face to walk into is far from where the shot is fired, shoot a new one on the wall right beside the shooting tile instead: one more shot, fewer moves.
+**Leapfrog.** To cross a chain of sealed pockets, keep the portal just come out of and shoot the other colour into the next pocket, then walk back into the first. Each hop is one shot and usually one move, and the colours alternate. When the face to walk into is far from where the shot is fired, shoot a new one on the wall right beside the shooting tile instead: one more shot, fewer moves.
 
 **Carrying through a portal.** A box can't be carried while shooting, so set up both portals first, then pick the box up, then walk into the portal. To bring a box out of a sealed pocket, the pocket needs a face for the exit shot and a wall beside the box's pick-up tile; shoot both before touching the box.
 
@@ -302,23 +303,23 @@ Paste the phases into the route check with a checkpoint after each crossing and 
 
 **Getting out of a dead end.** Before walking into a region with no way out but the way in, make sure a portal that will still be open points somewhere useful. From inside, shoot the other colour onto a wall there and walk into it. A portal survives walking and every element but a fizzler and a linked blocked wall becoming blocked under it.
 
-**The long shot.** A row or a column that runs the length of the chamber, past lasers, ditches and arrows, can end a long walk in one hop. Look for one whenever the route walks back the way it came.
+**The long shot.** A line that runs the length of the chamber, along a row or a column or at an angle, past lasers, ditches and arrows, can end a long walk in one hop. Look for one whenever the route walks back the way it came.
 
-**Facing without turning.** Walking into a wall that holds no portal faces it at no cost, as a turn does. After a crossing the subject faces away from the portal's wall, so a shot straight ahead needs no turn.
+**Facing costs nothing.** A turn is never a move, and in play the subject faces the pointer and shoots at it, so facing matters to a route only for a put-down or a pick-up, which act on the tile faced, and on an arrow, which fixes it. In the route check, walking into a wall that holds no portal faces it as a turn does, and after a crossing the subject faces away from the portal's wall, so a straight shot ahead needs no turn.
 
 ## Proving that something can't be done
 
 To show that a chamber can't be solved without an element, or that a shortcut doesn't exist, find a cut that the element's link (or the missing shortcut) is the only way across, and show every way across it is closed. List each kind of crossing, since the forgotten one is where the argument fails:
 
 1. **Walking:** every tile on the boundary, with its arrows (one way), conditional edges and fizzlers.
-2. **Portal hops, both ways:** every row and column that crosses the boundary, with where its shot stops, and whether the face there takes a portal. Remember shots pass lasers, ditches, boxes and anything switched off, and that a fizzler or light barrier can be off at the moment of the shot.
+2. **Portal hops, both ways:** every straight line that crosses the boundary from a point of a tile the subject can stand on, at any angle (only along the arrow's row or column from an arrow tile), with where its shot stops, and whether the face there takes a portal. Remember shots pass lasers, ditches, boxes and anything switched off, that a fizzler or light barrier can be off at the moment of the shot, and that a line exactly through the corner between two tiles that stop shots misses.
 3. **Portals placed earlier:** a portal shot while a sightline was open, which survives until something closes it.
 4. **Boxes:** carried across, sent back to a start on the other side (destroyed, unless a link reaches it, which leaves it gone until that link brings it in, or by a switch linked to it), or holding a button on either side.
 5. **The subject holding a button while it shoots.**
 6. **Rays:** through portals and mirror boxes, lighting a receiver on the other side.
 7. **Links acting at a distance:** a button on one side switching an element on the other.
 
-When every crossing is ruled out with a reason, the argument holds for every order of play, which a search can't give on a large chamber. When the argument gets hard, cut the region out into a small chamber of its own and run `npm run solve -- --solvable path/to/small_chamber.json` on it (named by its file, since with none named `npm run solve` takes only the campaign's chambers). If the cut-down chamber has a receiver, the macro search behind `--solvable` refuses it: run `--baseline`, the exact reference search, instead.
+When every crossing is ruled out with a reason, the argument holds for every order of play, which a search can't give on a large chamber. When the argument gets hard, cut the region out into a small chamber of its own and run `npm run solve -- --solvable path/to/small_chamber.json` on it (it tries straight shots only, so its "unsolvable" still leaves the angled hops of item 2 to rule out by hand) (named by its file, since with none named `npm run solve` takes only the campaign's chambers). If the cut-down chamber has a receiver, the macro search behind `--solvable` refuses it: run `--baseline`, the exact reference search, instead.
 
 ## Pitfalls
 
@@ -332,10 +333,13 @@ When every crossing is ruled out with a reason, the argument holds for every ord
 8. **Picking a box up off a button releases it at once**, and leaving a ditch's button reopens the ditch under whatever lies there.
 9. **One-way arrows decide the order.** Visit the far side of a one-way edge only once there is another way back, or nothing left behind it.
 10. **The portal just come out of is the one to keep.** Shoot the other colour next.
+11. **Shots fly at any angle.** A face no row or column reaches may still be hit from across the room, through a doorway or past a corner; only on an arrow is the shot's line fixed.
 
 ## Worked example: Playground 2
 
 Playground 2 (20 × 20), as it stood on 2026-11-20. On 2026-11-08, under older rules, the solver gave up on it after 10 minutes, past 6 million states (`docs/solver.md`).
+
+It was worked out while shots flew only along rows and columns, and its sightlines and deductions assume that. With angled shots some no longer hold: from pocket I's tile, (5,18), a shot slightly down to the left passes laser (4,18) and opens a portal on (0,17)E, inside the switch room, so deduction 2 fails and box B is no longer needed on (13,18). Its route uses only straight shots, so it still plays; read it for the method, and walk the sightlines at angles too (step 3) before trusting its deductions.
 
 ```
     0  1  2  3  4  5  6  7  8  9  10 11 12 13 14 15 16 17 18 19
@@ -450,6 +454,6 @@ turnDown blue down down 5,16 blue left 13,16 down down turnRight blue turnLeft o
 orange turnLeft blue down 1,11 turnDown orange left 1,1 right right down 3,0
 ```
 
-The route check ends with `completed: true, actions: 169, moves: 100, portals: 29`, last checked on 2026-11-22. A change to Playground 2 or to the rules can break it; run the check again before relying on it.
+The route check ends with `completed: true, actions: 169, moves: 100, portals: 29`, last checked on 2026-11-28. A change to Playground 2 or to the rules can break it; run the check again before relying on it.
 
 Every moving part took part but one: both boxes, all five buttons, the exit switch, both linked fizzlers, the linked ditch, the door and laser (4,18). Box A's switch (11,8) was never needed. It is the undo for a box A left somewhere useless.

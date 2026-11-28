@@ -1,17 +1,19 @@
-import {DELTAS} from '@/game/direction'
+import {DELTAS, type Direction} from '@/game/direction'
 import type {Movement} from '@/game/rules/action'
 import {NO_ELEMENT} from '@/game/rules/compiled_chamber'
 import type {RulesState} from '@/game/rules/rules_state'
-import {allowsWay, shotStop} from '@/game/rules/step'
+import type {ShotTrace} from '@/game/rules/shot_trace'
+import {allowsWay} from '@/game/rules/step'
 
 /**
- * Where a light barrier's band was met, from where, and when.
+ * Where a light barrier's band was met, which way, and when.
  */
 type Reaction = {
   readonly x: number // Column of the light barrier met
   readonly y: number // Row of the light barrier met
-  readonly fromX: number // Column of the subject's tile as it was met, which says which face of the band was met
-  readonly fromY: number // Row of the subject's tile
+  readonly way: Direction // The way it was met, crossing into the light barrier's tile, which says which face of the band was met
+  readonly hitX: number // Where it was met, on the side of the tile it entered, in tiles from the chamber's left edge
+  readonly hitY: number // Where it was met, in tiles from the chamber's bottom edge
   readonly startTime: number // When it was met, in milliseconds on the frame clock
 }
 
@@ -21,8 +23,9 @@ type Reaction = {
 export type RunningReaction = {
   readonly x: number // Column of the light barrier met
   readonly y: number // Row of the light barrier met
-  readonly fromX: number // Column of the subject's tile as it was met
-  readonly fromY: number // Row of the subject's tile
+  readonly way: Direction // The way it was met, crossing into the light barrier's tile
+  readonly hitX: number // Where it was met, in tiles from the chamber's left edge
+  readonly hitY: number // Where it was met, in tiles from the chamber's bottom edge
   readonly progress: number // How far through the reaction, from 0 as it starts to 1 as it ends
 }
 
@@ -45,15 +48,15 @@ export class LightBarrierReactions {
   private reactions: Reaction[] = [] // The reactions started lately, the oldest first
 
   /**
-   * Starts a reaction where a portal shot the rules refused stopped, if a
-   * light barrier that is on stopped it.
-   * @param state - The state the shot was fired in, the subject facing the way it went
+   * Starts a reaction where a portal shot the rules refused stopped, at the
+   * point it met the light barrier's tile, if a light barrier that is on
+   * stopped it.
+   * @param state - The state the shot was fired in
+   * @param trace - Where the shot stopped (traceAimedShot)
    * @param time - When, in milliseconds on the frame clock
    */
-  startShot(state: RulesState, time: number): void {
-    const stop = shotStop(state, state.subjectX, state.subjectY, state.facing)
-
-    this.startAt(state, stop.x, stop.y, time)
+  startShot(state: RulesState, trace: ShotTrace, time: number): void {
+    this.startAt(state, trace.x, trace.y, trace.travel, trace.hitX, trace.hitY, time)
   }
 
   /**
@@ -75,19 +78,18 @@ export class LightBarrierReactions {
       return
     }
 
-    this.startAt(after, x + DELTAS[direction].dx, y + DELTAS[direction].dy, time)
+    this.startFrom(after, x, y, direction, time)
   }
 
   /**
    * Starts a reaction where the subject's body pressed into a light barrier
-   * that is on, on a tile beside its own.
+   * that is on, on the tile beside its own one way.
    * @param state - The state now
-   * @param x - Column of the tile pressed into
-   * @param y - Row of the tile pressed into
+   * @param way - The way it pressed
    * @param time - When, in milliseconds on the frame clock
    */
-  startPressedInto(state: RulesState, x: number, y: number, time: number): void {
-    this.startAt(state, x, y, time)
+  startPressedInto(state: RulesState, way: Direction, time: number): void {
+    this.startFrom(state, state.subjectX, state.subjectY, way, time)
   }
 
   /**
@@ -119,21 +121,41 @@ export class LightBarrierReactions {
     return this.reactions.map((reaction) => ({
       x: reaction.x,
       y: reaction.y,
-      fromX: reaction.fromX,
-      fromY: reaction.fromY,
+      way: reaction.way,
+      hitX: reaction.hitX,
+      hitY: reaction.hitY,
       progress: Math.max(time - reaction.startTime, 0) / REACTION_MILLISECONDS,
     }))
   }
 
   /**
-   * Starts a reaction on a tile, met from the subject's tile, if a light
-   * barrier that is on stands there and isn't reacting already.
+   * Starts a reaction on the tile beside one, met from it at the middle of
+   * the side between them.
+   * @param state - The state it was met in
+   * @param fromX - Column of the tile it was met from
+   * @param fromY - Row of the tile it was met from
+   * @param way - The way from that tile to the one met
+   * @param time - When, in milliseconds on the frame clock
+   */
+  private startFrom(state: RulesState, fromX: number, fromY: number, way: Direction, time: number): void {
+    const delta = DELTAS[way]
+
+    this.startAt(state, fromX + delta.dx, fromY + delta.dy, way, fromX + 0.5 + (0.5 * delta.dx), fromY + 0.5 + (0.5 * delta.dy), time)
+  }
+
+  /**
+   * Starts a reaction on a tile, met a way at a point on the side it
+   * entered, if a light barrier that is on stands there and isn't reacting
+   * already.
    * @param state - The state it was met in
    * @param x - Column of the tile met
    * @param y - Row of the tile met
+   * @param way - The way it was met, crossing into the tile
+   * @param hitX - Where it was met, in tiles from the chamber's left edge
+   * @param hitY - Where it was met, in tiles from the chamber's bottom edge
    * @param time - When, in milliseconds on the frame clock
    */
-  private startAt(state: RulesState, x: number, y: number, time: number): void {
+  private startAt(state: RulesState, x: number, y: number, way: Direction, hitX: number, hitY: number, time: number): void {
     const index = state.chamber.elementAt('lightBarrier', x, y)
 
     if ((index === NO_ELEMENT) || !state.isBlocked('lightBarrier', index)) {
@@ -149,8 +171,9 @@ export class LightBarrierReactions {
     this.reactions.push({
       x: x,
       y: y,
-      fromX: state.subjectX,
-      fromY: state.subjectY,
+      way: way,
+      hitX: hitX,
+      hitY: hitY,
       startTime: time,
     })
   }

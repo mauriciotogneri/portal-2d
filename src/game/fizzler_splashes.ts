@@ -1,15 +1,15 @@
-import type {Direction} from '@/game/direction'
 import {NO_ELEMENT} from '@/game/rules/compiled_chamber'
 import type {RulesState} from '@/game/rules/rules_state'
-import {shotStop} from '@/game/rules/step'
+import type {ShotTrace} from '@/game/rules/shot_trace'
 
 /**
- * Where a portal shot met a fizzler's field, the way it flew, and when.
+ * Where a portal shot met a fizzler's field, and when.
  */
 type Splash = {
   readonly x: number // Column of the fizzler the shot met
   readonly y: number // Row of that fizzler
-  readonly way: Direction // The way the shot flew, which says which face of the field it met
+  readonly hitX: number // Where it met the field, on the side of the fizzler's tile it entered, in tiles from the chamber's left edge
+  readonly hitY: number // Where it met the field, in tiles from the chamber's bottom edge
   readonly startTime: number // When it met the field, in milliseconds on the frame clock
 }
 
@@ -19,7 +19,8 @@ type Splash = {
 export type RunningSplash = {
   readonly x: number // Column of the fizzler the shot met
   readonly y: number // Row of that fizzler
-  readonly way: Direction // The way the shot flew
+  readonly hitX: number // Where it met the field, in tiles from the chamber's left edge
+  readonly hitY: number // Where it met the field, in tiles from the chamber's bottom edge
   readonly progress: number // How far through the splash, from 0 as it starts to 1 as it ends
 }
 
@@ -38,14 +39,14 @@ export class FizzlerSplashes {
   private splashes: Splash[] = [] // The splashes started lately, the oldest first
 
   /**
-   * Starts a splash where a portal shot the rules refused stopped, if a
-   * fizzler that is on stopped it.
-   * @param state - The state the shot was fired in, the subject facing the way it went
+   * Starts a splash where a portal shot the rules refused stopped, at the
+   * point it met the field, if a fizzler that is on stopped it.
+   * @param state - The state the shot was fired in
+   * @param trace - Where the shot stopped (traceAimedShot)
    * @param time - When, in milliseconds on the frame clock
    */
-  startShot(state: RulesState, time: number): void {
-    const stop = shotStop(state, state.subjectX, state.subjectY, state.facing)
-    const index = state.chamber.elementAt('fizzler', stop.x, stop.y)
+  startShot(state: RulesState, trace: ShotTrace, time: number): void {
+    const index = state.chamber.elementAt('fizzler', trace.x, trace.y)
 
     if ((index === NO_ELEMENT) || !state.isBlocked('fizzler', index)) {
       return
@@ -53,9 +54,10 @@ export class FizzlerSplashes {
 
     this.forgetEnded(time)
     this.splashes.push({
-      x: stop.x,
-      y: stop.y,
-      way: state.facing,
+      x: trace.x,
+      y: trace.y,
+      hitX: trace.hitX,
+      hitY: trace.hitY,
       startTime: time,
     })
   }
@@ -89,7 +91,8 @@ export class FizzlerSplashes {
     return this.splashes.map((splash) => ({
       x: splash.x,
       y: splash.y,
-      way: splash.way,
+      hitX: splash.hitX,
+      hitY: splash.hitY,
       progress: Math.max(time - splash.startTime, 0) / SPLASH_MILLISECONDS,
     }))
   }

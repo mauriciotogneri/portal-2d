@@ -28,8 +28,9 @@ const MOVE_KEYS: ReadonlySet<GameKey> = new Set([
  * held: a key goes down with its first keydown, its repeats ignored, and up
  * with its keyup, or when the window loses focus or the page is hidden,
  * which may never send it. The other keys are presses, waiting in arrival
- * order until the level takes them, one at a time. Every other key and
- * button is ignored.
+ * order until the level takes them, one at a time. The click that brings the
+ * window back into focus doesn't play. Every other key and button is
+ * ignored.
  */
 export class Input {
   /**
@@ -62,6 +63,7 @@ export class Input {
   ])
 
   private static readonly RIGHT_MOUSE_BUTTON = 2 // MouseEvent.button of the right button, which opens the context menu
+  private static readonly REFOCUS_CLICK_MILLISECONDS = 100 // A mouse press this soon after the window gets focus back is the click that brought it back
 
   enabled = true // When false, keydown and mousedown are ignored entirely and the context menu opens
   private readonly gameKeys: ReadonlyMap<BoundKey, GameKey> // The game key each bound key stands for
@@ -69,6 +71,7 @@ export class Input {
   private readonly held = new Set<GameKey>() // Move keys held down now
   private readonly presses: GameKey[] = [] // Presses of the other keys not yet taken, oldest first
   private pointerPlace: PointerPlace | null = null // Where the pointer was last seen, or null until it moves over the window
+  private focusTime = Number.NEGATIVE_INFINITY // When the window last got focus back, in the events' clock (Event.timeStamp)
 
   /**
    * Starts listening to the keyboard, the mouse buttons and the pointer on
@@ -87,6 +90,7 @@ export class Input {
     window.addEventListener('contextmenu', this.onContextmenu, false)
     window.addEventListener('pointermove', this.onPointermove, false)
     window.addEventListener('blur', this.onBlur, false)
+    window.addEventListener('focus', this.onFocus, false)
     document.addEventListener('visibilitychange', this.onVisibilityChange, false)
   }
 
@@ -159,6 +163,7 @@ export class Input {
     window.removeEventListener('contextmenu', this.onContextmenu, false)
     window.removeEventListener('pointermove', this.onPointermove, false)
     window.removeEventListener('blur', this.onBlur, false)
+    window.removeEventListener('focus', this.onFocus, false)
     document.removeEventListener('visibilitychange', this.onVisibilityChange, false)
   }
 
@@ -228,7 +233,8 @@ export class Input {
    * disabled, as a key pressed: its press waits for the level, once however
    * long it is held. Its browser default
    * (selecting the text under it, moving the keyboard focus) is suppressed. A
-   * click with Alt or Meta held is left to the browser and doesn't play.
+   * click with Alt or Meta held is left to the browser and doesn't play, and
+   * so is the click that brings the window back into focus (isRefocusClick).
    * @param event - The mousedown event
    */
   readonly onMousedown = (event: MouseEvent): void => {
@@ -247,10 +253,14 @@ export class Input {
       return
     }
 
+    event.preventDefault()
+
+    if (this.isRefocusClick(event)) {
+      return
+    }
+
     this.pressed.add(gameKey)
     this.presses.push(gameKey)
-
-    event.preventDefault()
   }
 
   /**
@@ -285,6 +295,15 @@ export class Input {
   }
 
   /**
+   * Notes when the window gets focus back, so the click that brought it back
+   * doesn't play (isRefocusClick).
+   * @param event - The window's focus event
+   */
+  readonly onFocus = (event: FocusEvent): void => {
+    this.focusTime = event.timeStamp
+  }
+
+  /**
    * Lets go of every move key when the page is hidden, since their keyup may
    * never come.
    */
@@ -301,6 +320,19 @@ export class Input {
    */
   private getGameKey(key: BoundKey | null): GameKey | null {
     return (key === null) ? null : (this.gameKeys.get(key) ?? null)
+  }
+
+  /**
+   * Whether a mouse press is the click that brings the window back into
+   * focus: it comes while the page has no focus yet, or just after the
+   * window got it back, whichever order the browser sends the two in. A
+   * window brought back with the keyboard, or a tab through the tab strip,
+   * got its focus long before its first click, which plays.
+   * @param event - The mousedown event
+   * @returns True when it only brings the window back
+   */
+  private isRefocusClick(event: MouseEvent): boolean {
+    return !document.hasFocus() || ((event.timeStamp - this.focusTime) < Input.REFOCUS_CLICK_MILLISECONDS)
   }
 
   /**

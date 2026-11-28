@@ -6,7 +6,7 @@ The plan for the campaign's chambers: the conventions every chamber keeps, every
 
 Each run follows the handbook's four parts (guideline 41): teach, test, twist, combine. The rules each run teaches are named here; how a twist chamber turns them is not.
 
-Since 2026-11-24 a move key turns the subject to face its way first and there is no turn key (guideline 66). Runs 1 to 10 were detailed and built while turning in place took the turn key, so their sections below speak of it as a move the controls hide; whether run 3's teach of it, Chamber 3.1, keeps its place is still open.
+Every chamber was designed, checked and played for tile-by-tile movement and for shots only along the row or column the subject faced. Since 2026-11-28 the subject walks freely while the move keys are held, faces the mouse pointer and shoots at it, at any angle (`docs/interface.md`, "Keys"), so a chamber may now play easier, differently or not at all as designed, an angled shot reaching faces its design never meant to be used: every chamber awaits the author's play-test and, where it needs one, a redesign, and its notes still describe it as played tile by tile. Runs 1 to 10 were detailed and built while turning in place took the turn key, and runs 11 to 13 while a move key turned the subject before it walked (2026-11-24 to 2026-11-28), so the sections below speak of the controls of their time, turning in place among them as a move the controls hide; whether run 3's teach of it, Chamber 3.1, keeps its place is still open.
 
 ## Conventions
 
@@ -24,13 +24,13 @@ What every chamber keeps, so the player can trust it (the campaign intro of `doc
 
 ## Decisions
 
-Settled with the author on 2026-11-22, before any chamber was designed, but decisions 12 and 13, added on 2026-11-23.
+Settled with the author on 2026-11-22, before any chamber was designed, but decisions 12 and 13, added on 2026-11-23, and decision 3's note on free movement, added on 2026-11-28.
 
 | #   | Decision                                                                                                                                                                              |
 | --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 1   | No upper bound on the number of chambers: the campaign grows one run at a time                                                                                                        |
 | 2   | The outline (this file) fixes the order of the runs and what each run teaches for the whole campaign, and details only the next run                                          |
-| 3   | The rules and the elements are frozen while the campaign is built, bugs aside; an idea that needs a new rule or element waits for after the campaign                                  |
+| 3   | The rules and the elements are frozen while the campaign is built, bugs aside; an idea that needs a new rule or element waits for after the campaign. Free movement, the author's call on 2026-11-28, kept the rules but for one addition, shots at any angle (`docs/elements.md`, change 23): the game turns the subject's walk and aim into the rules' moves and turns (`docs/elements.md`, "Move or turn") and shoots where it aims, so every chamber now plays under controls it wasn't designed for (above) |
 | 4   | One handbook, `docs/level_design.md`, with the outside research curated into it and then deleted                                                                                      |
 | 5   | The handbook is laid out by workflow, with every guideline marked `Must` or `Should`                                                                                                  |
 | 6   | Tutorial hints (`docs/hints.md`) are a backup only: every teach chamber works on its layout alone, and hints appear only in the first few chambers, saying what an element is or does |
@@ -141,7 +141,7 @@ The tutorial run: the old tutorial (now Playground 12) split into small chambers
 | #   | Part    | Elements                            | The player already knows                | Should teach                                                                                                                                       | Hint            |
 | --- | ------- | ----------------------------------- | --------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- | --------------- |
 | 1   | Teach   | Walls, steel, a ditch, the exit     | The move keys, from the controls legend | Shooting a portal of each colour onto a plain wall, and crossing from one to the other; a ditch stops the subject but not a shot; steel takes none | Steel, ditch    |
-| 2   | Test    | Walls, steel, a ditch, the exit     | Chamber 1                               | A shot flies straight along the row or column the subject faces, so where it stands decides which wall it hits; either portal can be the way in    | —               |
+| 2   | Test    | Walls, steel, a ditch, the exit     | Chamber 1                               | A shot flies in a straight line, so where the subject stands decides which walls it can hit (designed while shots flew only along the row or column the subject faced); either portal can be the way in | —               |
 | 3   | Teach   | A box, a button, a door, an antline | Chamber 1                               | A button opens the door its antline leads to while something stands on it; a box carried there holds it for the subject                            | Button, box     |
 | 4   | Combine | A box, a button, a door, a ditch    | Chambers 1 to 3                         | Carrying a box through portals; the portal keys don't shoot while a box is carried                                                                 | —               |
 
