@@ -52,8 +52,8 @@ Read on 2026-11-28 at commit `d795f6a`, before stages 1 and 2; re-check, since b
 
 On an arrow the subject moves only its way, centred in the lane.
 
-- [ ] **Lane movement.** `src/game/subject_body.ts` and `src/game/level.ts`: on a one-way tile, only the held key for the arrow's way moves the body; while it moves, its sideways offset eases to the lane's middle. A turnable arrow turning under the subject turns the lane (the next frame reads the new way).
-- [ ] **Verify.** `npm run lint:fix`, `npm run build`; browser on Playground 1's arrows: entering from the side or against the arrow is solid; on it the other keys do nothing and the aim locks; the turnable arrow turns the lane.
+- [x] **Lane movement.** `src/game/subject_body.ts` and `src/game/level.ts`: on a one-way tile, only the held key for the arrow's way moves the body; while it moves, its sideways offset eases to the lane's middle. A turnable arrow turning under the subject turns the lane (the next frame reads the new way).
+- [x] **Verify.** `npm run lint:fix`, `npm run build`; browser on Playground 1's arrows: entering from the side or against the arrow is solid; on it the other keys do nothing and the aim locks; the turnable arrow turns the lane.
 
 ## Phase 2 — Slides from the body
 

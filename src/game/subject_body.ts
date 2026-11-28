@@ -189,6 +189,35 @@ export class SubjectBody {
   }
 
   /**
+   * Adds to a move along a lane (the way of the arrow it stands on) a
+   * sideways move towards the lane's middle, as long as that part, never past
+   * the middle, so it settles in the middle of the lane while it walks.
+   * @param dx - How far the body is moved right, in tiles
+   * @param dy - How far it is moved up, in tiles
+   * @param way - The lane's way
+   * @param gate - Which tiles around the one it stands on are solid; gives the tile of the lane
+   * @returns The move to make
+   */
+  centreInLane(dx: number, dy: number, way: Direction, gate: TileGate): BodyDelta {
+    const delta = DELTAS[way]
+    const along = Math.max((dx * delta.dx) + (dy * delta.dy), 0)
+
+    // A lane along the rows is centred by moving along the columns, and the other way round
+    const offset = (delta.dx === 0) ? gate.x + 0.5 - this.middleX : gate.y + 0.5 - this.middleY
+    const shift = Math.sign(offset) * Math.min(Math.abs(offset), along)
+
+    return (delta.dx === 0)
+      ? {
+        dx: dx + shift,
+        dy: dy,
+      }
+      : {
+        dx: dx,
+        dy: dy + shift,
+      }
+  }
+
+  /**
    * Puts its middle on a tile's middle.
    * @param tileX - Column
    * @param tileY - Row

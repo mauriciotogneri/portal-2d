@@ -664,8 +664,8 @@ export class Level {
   /**
    * Aims from the body at the pointer, walks the body the way the move keys
    * held say (the way it came out of a portal while the same keys stay held),
-   * funnelled into a portal it can cross, unless a slide being drawn carries
-   * it, plays each tile edge its middle crossed as a move, and turns the
+   * funnelled into a portal it can cross, or on an arrow only the arrow's way
+   * and centred in its lane, unless a slide being drawn carries it, plays each tile edge its middle crossed as a move, and turns the
    * rules' facing to the aim.
    * @param chamber - The chamber being played
    * @param input - The keyboard, the mouse buttons and the pointer
@@ -690,13 +690,17 @@ export class Level {
       this.heldRight = Number(input.isHeld(GameKey.RIGHT)) - Number(input.isHeld(GameKey.LEFT))
       this.heldUp = Number(input.isHeld(GameKey.UP)) - Number(input.isHeld(GameKey.DOWN))
 
-      const heading = this.headingOf(this.heldRight, this.heldUp)
+      const lane = Level.heldWayOf(state)
+      const heading = Level.alongLane(this.headingOf(this.heldRight, this.heldUp), lane)
       const length = Math.hypot(heading.x, heading.y)
       // A clock set back gives a frame no time rather than a move backwards
       const seconds = Math.max(Math.min(delta, Level.LONGEST_MOVE_SECONDS), 0)
       const distance = (length === 0) ? 0 : SubjectBody.SPEED * seconds / length
       const gate = this.gateOf(chamber, state)
-      const funnelled = this.body.funnel(heading.x * distance, heading.y * distance, gate)
+      // On an arrow the way is centred in the lane, which also centres it on a portal ahead
+      const funnelled = (lane === null)
+        ? this.body.funnel(heading.x * distance, heading.y * distance, gate)
+        : this.body.centreInLane(heading.x * distance, heading.y * distance, lane, gate)
       const move = this.body.move(funnelled.dx, funnelled.dy, seconds, gate)
 
       moved = move.moved
@@ -734,6 +738,32 @@ export class Level {
       x: right,
       y: up,
     }
+  }
+
+  /**
+   * What a heading comes to on a lane: on an arrow only the key for its way
+   * moves the body, so any heading with a part along the arrow's way becomes
+   * that way, and any other none.
+   * @param heading - The way the move keys held move the body
+   * @param lane - The arrow's way, or null off an arrow
+   * @returns The heading to walk: the heading itself off an arrow
+   */
+  private static alongLane(heading: PassagePoint, lane: Direction | null): PassagePoint {
+    if (lane === null) {
+      return heading
+    }
+
+    const delta = DELTAS[lane]
+
+    return (((heading.x * delta.dx) + (heading.y * delta.dy)) > 0)
+      ? {
+        x: delta.dx,
+        y: delta.dy,
+      }
+      : {
+        x: 0,
+        y: 0,
+      }
   }
 
   /**
