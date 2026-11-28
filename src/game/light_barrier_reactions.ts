@@ -3,6 +3,7 @@ import type {Movement} from '@/game/rules/action'
 import {NO_ELEMENT} from '@/game/rules/compiled_chamber'
 import type {RulesState} from '@/game/rules/rules_state'
 import type {ShotTrace} from '@/game/rules/shot_trace'
+import {portalExit} from '@/game/rules/portals'
 import {allowsWay} from '@/game/rules/step'
 
 /**
@@ -40,7 +41,7 @@ const REACTION_MILLISECONDS = 700
  * report a refused shot but nothing for a walk into a band, so a walk-in is
  * read from the step: a move that left the subject on its tile, facing a
  * light barrier that is on; in the live game, from the subject's body
- * pressing into one. A band still reacting takes no new reaction, so a key
+ * pressing into one, or into a portal whose far side one stands in front of. A band still reacting takes no new reaction, so a key
  * held into it pulses rather than staying lit. Purely visual: nothing
  * waits for it.
  */
@@ -90,6 +91,27 @@ export class LightBarrierReactions {
    */
   startPressedInto(state: RulesState, way: Direction, time: number): void {
     this.startFrom(state, state.subjectX, state.subjectY, way, time)
+  }
+
+  /**
+   * Starts a reaction where the subject's body pressed into a portal the
+   * rules refuse the crossing of, if a light barrier that is on stands in
+   * front of the other portal: on the band's face towards that portal.
+   * @param state - The state now
+   * @param way - The way the body pressed, into the wall holding the portal
+   * @param time - When, in milliseconds on the frame clock
+   */
+  startThroughPortal(state: RulesState, way: Direction, time: number): void {
+    const exit = portalExit(state, state.subjectX + DELTAS[way].dx, state.subjectY + DELTAS[way].dy, way)
+
+    if (exit === null) {
+      return
+    }
+
+    // The exit portal's wall lies behind the tile the subject would come out on
+    const delta = DELTAS[exit.direction]
+
+    this.startFrom(state, exit.x - delta.dx, exit.y - delta.dy, exit.direction, time)
   }
 
   /**

@@ -36,7 +36,7 @@ Arriving:
 
 - The first arrival shows only the sections, with Play highlighted and focused but not open; back from a chamber, Play is open with that chamber highlighted and focused, or the first chamber not yet completed when Play doesn't list it (opened by its address).
 - Opening Play highlights the first chamber not yet completed, or the first chamber when all are.
-- In development the first column starts with Playground, a section like Play: Right, Enter, Space or a click opens it and steps into its rows, Playground 1 to 12, on the one highlighted last (Playground 1 at first), with the highlighted one's map in the third column. The first arrival highlights and focuses Playground instead of Play, with nothing open, and back from a playground chamber, Playground is open with that chamber highlighted and focused. Production builds have no Playground row: back from a playground chamber, reached by its address, the menu is as on the first arrival.
+- In development the first column starts with Playground, a section like Play: Right, Enter, Space or a click opens it and steps into its rows, Playground 1 to 13, on the one highlighted last (Playground 1 at first), with the highlighted one's map in the third column. The first arrival highlights and focuses Playground instead of Play, with nothing open, and back from a playground chamber, Playground is open with that chamber highlighted and focused. Production builds have no Playground row: back from a playground chamber, reached by its address, the menu is as on the first arrival.
 
 The sections:
 

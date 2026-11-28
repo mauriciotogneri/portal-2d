@@ -18,8 +18,10 @@ import {LightBarrierReactions} from '@/game/light_barrier_reactions'
 import {findMirrorBounces, type MirrorBounces, NO_MIRROR_BOUNCES} from '@/game/mirror_bounces'
 import {MissRipple} from '@/game/miss_ripple'
 import {PointerAim} from '@/game/pointer_aim'
+import type {PassagePoint} from '@/game/portal_passage'
 import {PortalOpenings} from '@/game/portal_openings'
 import {PortalParticles} from '@/game/portal_particles'
+import {PortalPassage} from '@/game/portal_passage'
 import {sendsBoxesHome} from '@/game/returned_boxes'
 import {getChamberHash, type ReplayData} from '@/game/replay_data'
 import {hasAmbientLife, Renderer} from '@/game/renderer'
@@ -27,7 +29,8 @@ import {Action, MOVEMENTS} from '@/game/rules/action'
 import {describeAction, isAimedShot, type RulesAction} from '@/game/rules/aimed_shot'
 import {CompiledChamber} from '@/game/rules/compiled_chamber'
 import {loadChamber} from '@/game/rules/load_chamber'
-import {PortalColor} from '@/game/rules/portal_color'
+import {PORTAL_COLORS, PortalColor} from '@/game/rules/portal_color'
+import {portalEntrance} from '@/game/rules/portals'
 import {runRulesReplay} from '@/game/rules/replay_runner'
 import type {RulesState} from '@/game/rules/rules_state'
 import type {ShotTrace} from '@/game/rules/shot_trace'
@@ -61,6 +64,17 @@ type SlideBeat = {
 type FiredShot = {
   readonly color: PortalColor // The portal shot
   readonly trace: ShotTrace // Where it stopped (traceAimedShot), traced on the state it was fired in
+}
+
+/**
+ * The way the body keeps moving after it came out of a portal: the move keys
+ * held then, and how far the portals it went through turned them, so while
+ * the same keys stay held the body moves the way it came out.
+ */
+type HeadingCarry = {
+  readonly right: number // The keys held: 1 right, -1 left, 0 neither
+  readonly up: number // 1 up, -1 down, 0 neither
+  readonly turns: number // Quarter turns counter-clockwise the keys' way is turned by, from 0 to 3
 }
 
 /**
@@ -215,6 +229,10 @@ export class Level {
   private gate: TileGate | null = null // Which tiles around the subject's the body may reach into, read on the latest state it was asked for
   private readonly aim: PointerAim // Where the player aims, from the pointer
   private readonly subjectAim = new SubjectAim() // The angle the subject is drawn at
+  private carry: HeadingCarry | null = null // The way the body keeps moving after a portal crossing, while the same move keys stay held
+  private heldRight = 0 // The move keys held in the latest update: 1 right, -1 left, 0 neither
+  private heldUp = 0 // 1 up, -1 down, 0 neither
+  private refusedContact = false // Whether the body pressed into a portal the rules refuse the crossing of in the latest update, so the error sound plays once per contact
   private turnRefusedOn: RulesState | null = null // The state on which turning to the aim changed nothing (on an arrow), so it isn't tried again until the state changes
   private subjectMoved = false // Whether the latest update moved the body or turned the aim, so the frame is drawn
   private slideBeats: SlideBeat[] = [] // What the slide being drawn still has waiting, in order; empty when none is
@@ -290,6 +308,8 @@ export class Level {
     this.reactions.clear()
     this.body.place(start.state.subjectX, start.state.subjectY)
     this.gate = null
+    this.carry = null
+    this.refusedContact = false
     this.turnRefusedOn = null
     this.aim.reset(start.state.facing)
     this.aim.remeasure()
@@ -485,8 +505,8 @@ export class Level {
       }
       const transition = this.animation.transitionAt(time)
       // The aim line and the interact outline show only while playing: not while paused, while a slide or a walk-out
-      // is drawn, nor once the chamber is completed
-      const cues = !this.isPaused && (transition === null) && !this.state.completed
+      // is drawn, once the chamber is completed, nor while the body overlaps a portal's wall
+      const cues = !this.isPaused && (transition === null) && !this.state.completed && !this.overlapsPortalWall(this.state)
       const aimLine = cues ? findAimLine(this.state, subject, this.aim.angle) : null
       const interactTarget = cues ? findInteractTarget(this.state) : null
 
@@ -603,7 +623,13 @@ export class Level {
         if ((action !== undefined) && !this.isPaused && (this.state !== null) && !this.state.completed) {
           this.playSlideBeats(time, true)
           this.animation.finish()
-          this.applyStep(this.state, action, this.runStep(this.chamber, this.state, action), time)
+
+          // Half inside a portal, a shot or interact is refused, without the rules
+          if (this.overlapsPortalWall(this.state)) {
+            Sound.ERROR.play()
+          } else {
+            this.applyStep(this.state, action, this.runStep(this.chamber, this.state, action), time)
+          }
         }
       }
     }
@@ -637,8 +663,10 @@ export class Level {
 
   /**
    * Aims from the body at the pointer, walks the body the way the move keys
-   * held say, unless a slide being drawn carries it, plays each tile edge
-   * its middle crossed as a move, and turns the rules' facing to the aim.
+   * held say (the way it came out of a portal while the same keys stay held),
+   * funnelled into a portal it can cross, unless a slide being drawn carries
+   * it, plays each tile edge its middle crossed as a move, and turns the
+   * rules' facing to the aim.
    * @param chamber - The chamber being played
    * @param input - The keyboard, the mouse buttons and the pointer
    * @param delta - Seconds since the previous frame
@@ -652,30 +680,28 @@ export class Level {
     // While a slide is drawn the body waits on the tile it stops on, and the drawing carries the subject there
     if ((this.state !== null) && !this.animation.running) {
       const state = this.state
+      const standing = this.body.standingTile(chamber)
 
-      // The body always stands on the subject's tile; should it not, it goes to its middle
-      if ((this.body.tileX !== state.subjectX) || (this.body.tileY !== state.subjectY)) {
+      // The body always stands on the subject's tile, but for a middle just inside a portal's wall; should it not, it goes to its middle
+      if ((standing.x !== state.subjectX) || (standing.y !== state.subjectY)) {
         this.body.place(state.subjectX, state.subjectY)
       }
 
-      const right = Number(input.isHeld(GameKey.RIGHT)) - Number(input.isHeld(GameKey.LEFT))
-      const up = Number(input.isHeld(GameKey.UP)) - Number(input.isHeld(GameKey.DOWN))
-      const length = Math.hypot(right, up)
+      this.heldRight = Number(input.isHeld(GameKey.RIGHT)) - Number(input.isHeld(GameKey.LEFT))
+      this.heldUp = Number(input.isHeld(GameKey.UP)) - Number(input.isHeld(GameKey.DOWN))
+
+      const heading = this.headingOf(this.heldRight, this.heldUp)
+      const length = Math.hypot(heading.x, heading.y)
       // A clock set back gives a frame no time rather than a move backwards
       const seconds = Math.max(Math.min(delta, Level.LONGEST_MOVE_SECONDS), 0)
       const distance = (length === 0) ? 0 : SubjectBody.SPEED * seconds / length
       const gate = this.gateOf(chamber, state)
-      const move = this.body.move(right * distance, up * distance, seconds, gate)
+      const funnelled = this.body.funnel(heading.x * distance, heading.y * distance, gate)
+      const move = this.body.move(funnelled.dx, funnelled.dy, seconds, gate)
 
       moved = move.moved
 
-      // A light barrier's band the body pressed into reacts
-      if (!this.reducedMotion.matches) {
-        for (const way of move.pressedInto) {
-          this.reactions.startPressedInto(state, way, time)
-        }
-      }
-
+      this.meetSolid(state, gate, move.pressedInto, time)
       this.followBody(chamber, time)
     }
 
@@ -688,12 +714,84 @@ export class Level {
   }
 
   /**
+   * The way the move keys held move the body: as they say, or, while the
+   * same keys stay held since a portal crossing, turned by the portals it
+   * went through. A change of the held keys ends the carry.
+   * @param right - The keys held: 1 right, -1 left, 0 neither
+   * @param up - 1 up, -1 down, 0 neither
+   * @returns The way, as a step to the right and up
+   */
+  private headingOf(right: number, up: number): PassagePoint {
+    const carry = this.carry
+
+    if ((carry !== null) && (carry.right === right) && (carry.up === up)) {
+      return PortalPassage.turn(right, up, carry.turns)
+    }
+
+    this.carry = null
+
+    return {
+      x: right,
+      y: up,
+    }
+  }
+
+  /**
+   * Reacts to what the body pressed into: a light barrier's band reacts, and
+   * so does one standing in front of the far side of a portal pressed into
+   * that the rules refuse the crossing of, and the error sound plays once
+   * when the body first presses into such a portal, again only once it has
+   * let go.
+   * @param state - The state the body moved in
+   * @param gate - Which tiles around the subject's the body may reach into
+   * @param pressedInto - The ways the body pressed into a solid side neighbour
+   * @param time - The frame's time, in milliseconds on the frame clock
+   */
+  private meetSolid(state: RulesState, gate: TileGate, pressedInto: readonly Direction[], time: number): void {
+    let pressedRefused = false
+
+    for (const way of pressedInto) {
+      const refused = gate.isRefused(way)
+
+      pressedRefused = pressedRefused || refused
+
+      if (this.reducedMotion.matches) {
+        continue
+      }
+
+      if (refused) {
+        this.reactions.startThroughPortal(state, way, time)
+      } else {
+        this.reactions.startPressedInto(state, way, time)
+      }
+    }
+
+    if (pressedRefused && !this.refusedContact) {
+      Sound.ERROR.play()
+    }
+
+    this.refusedContact = pressedRefused
+  }
+
+  /**
+   * Whether the body overlaps the wall tile of an open portal, half inside
+   * it: neither a shot nor interact can be taken then.
+   * @param state - The state now
+   * @returns True when it does
+   */
+  private overlapsPortalWall(state: RulesState): boolean {
+    return PORTAL_COLORS.some((color) => state.isPortalOpen(color) && this.body.overlaps(state.portalX(color), state.portalY(color)))
+  }
+
+  /**
    * Plays each tile edge the body's middle crossed as the rules' plain move
    * that way, across columns first, then rows, each judged on the state the
-   * one before it left. A move the rules refuse, or one after which the game
-   * is paused (a hint shown), brings the middle back inside the subject's
-   * tile; one that slides leaves the body on the tile the slide stops on,
-   * drawn getting there.
+   * one before it left. The middle's tile is the one it is on, or, inside a
+   * portal's wall tile no deeper than its oval, the one in front of that
+   * wall. A move the rules refuse, or one after which the game is paused (a
+   * hint shown), brings the middle back inside the subject's tile; one that
+   * crosses a portal carries the body through to the other portal; one that
+   * slides leaves the body on the tile the slide stops on, drawn getting there.
    * @param chamber - The chamber being played
    * @param time - The frame's time, in milliseconds on the frame clock
    */
@@ -704,8 +802,9 @@ export class Level {
       return
     }
 
-    const columns = this.body.tileX - startState.subjectX
-    const rows = this.body.tileY - startState.subjectY
+    const standing = this.body.standingTile(chamber)
+    const columns = standing.x - startState.subjectX
+    const rows = standing.y - startState.subjectY
     const ways: Direction[] = []
 
     if (columns !== 0) {
@@ -738,6 +837,13 @@ export class Level {
 
       this.applyStep(before, action, result, time)
 
+      // A crossing that comes out on a tile of its own, or on the one it went from, with two portals facing it
+      if (result.events.includes(GameEvent.CROSSED) && (result.path.length === 0) && !after.completed) {
+        this.carryThroughPortal(chamber, before, way, after)
+
+        return
+      }
+
       if ((after.subjectX === before.subjectX) && (after.subjectY === before.subjectY)) {
         this.body.keepInTile(before.subjectX, before.subjectY)
 
@@ -756,6 +862,53 @@ export class Level {
 
         return
       }
+    }
+  }
+
+  /**
+   * Carries the body out of the portal the rules just crossed: its middle goes
+   * to where the other portal puts it, and the move keys held go on moving it
+   * the way it came out, turned further by every portal it crosses while they
+   * stay held.
+   * @param chamber - The chamber being played
+   * @param before - The state before the crossing
+   * @param way - The way the body walked into the portal's wall
+   * @param after - The state after it
+   */
+  private carryThroughPortal(chamber: CompiledChamber, before: RulesState, way: Direction, after: RulesState): void {
+    const entry = portalEntrance(before, before.subjectX + DELTAS[way].dx, before.subjectY + DELTAS[way].dy, way)
+    const exit = (entry === PortalColor.BLUE) ? PortalColor.ORANGE : PortalColor.BLUE
+    const entrySide = (entry === null) ? null : before.portalSide(entry)
+    const exitSide = before.portalSide(exit)
+
+    if ((entry !== null) && (entrySide !== null) && (exitSide !== null)) {
+      const passage = new PortalPassage({
+        x: before.portalX(entry),
+        y: before.portalY(entry),
+        side: entrySide,
+      }, {
+        x: before.portalX(exit),
+        y: before.portalY(exit),
+        side: exitSide,
+      })
+      const mapped = passage.mapPoint(this.body.x, this.body.y)
+
+      this.body.setMiddle(mapped.x, mapped.y)
+
+      if ((this.heldRight !== 0) || (this.heldUp !== 0)) {
+        this.carry = {
+          right: this.heldRight,
+          up: this.heldUp,
+          turns: ((this.carry?.turns ?? 0) + passage.quarterTurns) % 4,
+        }
+      }
+    }
+
+    // The body stands where the rules put the subject, as the crossing leaves the middle on its side of the portal
+    const standing = this.body.standingTile(chamber)
+
+    if ((standing.x !== after.subjectX) || (standing.y !== after.subjectY)) {
+      this.body.place(after.subjectX, after.subjectY)
     }
   }
 
@@ -1028,7 +1181,8 @@ export class Level {
       // A carried box breaks up in the subject's hands: where the body is, or, part way along a slide, which the body
       // already waits at the end of, on the tile the subject is drawn on
       if (sendsBoxesHome(events)) {
-        const onBody = (this.body.tileX === after.subjectX) && (this.body.tileY === after.subjectY)
+        const standing = (this.chamber === null) ? null : this.body.standingTile(this.chamber)
+        const onBody = (standing !== null) && (standing.x === after.subjectX) && (standing.y === after.subjectY)
 
         this.returns.start(before, after, events, time, {
           x: onBody ? this.body.x : after.subjectX + 0.5,

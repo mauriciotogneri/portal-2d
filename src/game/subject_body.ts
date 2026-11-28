@@ -1,4 +1,8 @@
-import {Direction} from '@/game/direction'
+import type {PositionData} from '@/game/chamber_data'
+import {DELTAS, Direction} from '@/game/direction'
+import {OVAL_INSET} from '@/game/portal_openings'
+import type {CompiledChamber} from '@/game/rules/compiled_chamber'
+import {DIRECTIONS} from '@/game/rules/state_layout'
 import type {TileGate} from '@/game/tile_gate'
 
 /**
@@ -7,6 +11,14 @@ import type {TileGate} from '@/game/tile_gate'
 export type BodyMove = {
   readonly moved: boolean // Whether its middle moved
   readonly pressedInto: readonly Direction[] // The ways it pressed into a solid side neighbour of its tile, in the order met
+}
+
+/**
+ * How far the body is moved: right and up, in tiles.
+ */
+export type BodyDelta = {
+  readonly dx: number // How far right, in tiles; left when negative
+  readonly dy: number // How far up, in tiles; down when negative
 }
 
 /**
@@ -66,6 +78,114 @@ export class SubjectBody {
    */
   get tileY(): number {
     return Math.floor(this.middleY)
+  }
+
+  /**
+   * The tile the rules count the body on: the tile under its middle, but for
+   * a middle inside a wall tile no deeper than a portal's oval is inside its
+   * wall (OVAL_INSET), which counts as the floor tile in front of that wall.
+   * @param chamber - The chamber being played
+   * @returns The tile
+   */
+  standingTile(chamber: CompiledChamber): PositionData {
+    const tileX = this.tileX
+    const tileY = this.tileY
+    let standing: PositionData = {
+      x: tileX,
+      y: tileY,
+    }
+
+    if (!chamber.isWall(tileX, tileY)) {
+      return standing
+    }
+
+    let shallowest = OVAL_INSET
+
+    for (const way of DIRECTIONS) {
+      const delta = DELTAS[way]
+
+      if (chamber.isWall(tileX + delta.dx, tileY + delta.dy)) {
+        continue
+      }
+
+      // How far inside the wall tile the middle is from its side towards that neighbour
+      const depth = (delta.dx === 0)
+        ? ((delta.dy > 0) ? tileY + 1 - this.middleY : this.middleY - tileY)
+        : ((delta.dx > 0) ? tileX + 1 - this.middleX : this.middleX - tileX)
+
+      if (depth <= shallowest) {
+        shallowest = depth
+        standing = {
+          x: tileX + delta.dx,
+          y: tileY + delta.dy,
+        }
+      }
+    }
+
+    return standing
+  }
+
+  /**
+   * Whether the body reaches into a tile: its circle overlaps it by more than
+   * a touch, as it does standing against a wall that is solid to it.
+   * @param tileX - Column
+   * @param tileY - Row
+   * @returns True when it does
+   */
+  overlaps(tileX: number, tileY: number): boolean {
+    return SubjectBody.depthIn(this.middleX, this.middleY, tileX, tileY) > SubjectBody.TOUCH
+  }
+
+  /**
+   * Puts its middle at a point, as a portal crossing carries it.
+   * @param x - Distance from the chamber's left edge, in tiles
+   * @param y - Distance from the chamber's bottom edge, in tiles
+   */
+  setMiddle(x: number, y: number): void {
+    this.middleX = x
+    this.middleY = y
+  }
+
+  /**
+   * Adds to a move towards the portals the body can cross, so it walks into
+   * the opening: for each portal on a side neighbour of the tile it stands
+   * on that the move goes towards, a sideways move towards the portal's
+   * centre as long as that part, never past the centre.
+   * @param dx - How far the body is moved right, in tiles
+   * @param dy - How far it is moved up, in tiles
+   * @param gate - Which tiles around the one it stands on are solid, with the portals it can cross
+   * @returns The move to make
+   */
+  funnel(dx: number, dy: number, gate: TileGate): BodyDelta {
+    let sideways = {
+      dx: dx,
+      dy: dy,
+    }
+
+    for (const way of DIRECTIONS) {
+      const delta = DELTAS[way]
+      const towards = (dx * delta.dx) + (dy * delta.dy)
+
+      if (!gate.isCrossable(way) || (towards <= 0)) {
+        continue
+      }
+
+      // A portal on a wall across the columns is centred by moving along the rows, and the other way round
+      const offset = (delta.dx === 0) ? gate.x + 0.5 - this.middleX : gate.y + 0.5 - this.middleY
+      const shift = Math.sign(offset) * Math.min(Math.abs(offset), towards)
+
+      sideways = (delta.dx === 0)
+        ? {
+          dx: sideways.dx + shift,
+          dy: sideways.dy,
+        }
+        : {
+          dx: sideways.dx,
+          dy: sideways.dy + shift,
+        }
+    }
+
+    return sideways
   }
 
   /**
