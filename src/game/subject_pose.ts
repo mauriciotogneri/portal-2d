@@ -1,18 +1,46 @@
 import type {PositionData} from '@/game/chamber_data'
 import {DELTAS, type Direction} from '@/game/direction'
 import {GameEvent} from '@/game/game_event'
+import {PortalPassage} from '@/game/portal_passage'
 import {PORTAL_COLORS, PortalColor} from '@/game/rules/portal_color'
 import type {RulesState} from '@/game/rules/rules_state'
 import {OPPOSITES} from '@/game/rules/portals'
 import type {SlideLeg} from '@/game/rules/step'
 import {legUnits, slideUnits, type StepTransition} from '@/game/step_animation'
+import type {ClipSide} from '@/game/tile_painter'
+
+/**
+ * The body drawn a second time, out of the other portal, while it passes
+ * through one: where it lies and how it is turned through the crossing, shown
+ * only on the room's side of the exit portal's line.
+ */
+export type SubjectCopy = {
+  readonly x: number // Column of its tile, part way between two, as for the pose
+  readonly y: number // Row of its tile
+  readonly angle: number // The angle it is drawn at, in radians clockwise on the canvas from facing up
+  readonly shown: ClipSide // The side of the exit portal's oval's middle line it is shown on
+}
+
+/** How far from a portal's oval line the body's middle can be and still reach it with the sprite, in tiles: half a tile, the sprite's square, a little past the body's radius, which the portal gun's muzzle passes */
+const SPLIT_REACH = 0.5
+
+/** How far past the oval line the middle may be and still count as in front, in tiles, so the rounding of a crossing doesn't hide the body's copy */
+const LINE_SLACK = 1e-6
+
+/** No sides to show the body on: it is shown whole */
+const NO_SIDES: readonly ClipSide[] = []
+
+/** No copies: nothing of the body is through a portal */
+const NO_COPIES: readonly SubjectCopy[] = []
 
 /**
  * Where the subject is drawn in a frame: its tile, part way between two
  * while a step is being drawn, the way it faces, the one tile it shows
  * inside while it slides through a portal, and how many portals it still
  * has to pass through, so its turn (SubjectTurn) can tell coming out of a
- * portal from turning.
+ * portal from turning, and, while the live game's body is at a portal, the
+ * sides of the portal ovals' lines it is shown on and its copies out of the
+ * other portals.
  */
 export type SubjectPose = {
   readonly x: number // Column, part way between two while it glides
@@ -20,6 +48,8 @@ export type SubjectPose = {
   readonly facing: Direction // The way it faces
   readonly clip: PositionData | null // The tile it shows only inside, or null to show it whole
   readonly portalsAhead: number // The portals it has yet to come out of in the step being drawn: 0 at rest
+  readonly sides: readonly ClipSide[] // The sides of the portal ovals' lines the body itself is shown on, one for each portal it is at, none when it is shown whole
+  readonly copies: readonly SubjectCopy[] // The body drawn again out of the other portal of each portal it is at, none when it is at none
 }
 
 /**
@@ -57,6 +87,7 @@ export function subjectPose(state: RulesState, transition: StepTransition | null
     facing: state.facing,
     clip: null,
     portalsAhead: 0,
+    ...splitAt(state, placement),
   }
 
   if ((transition === null) || (transition.to !== state)) {
@@ -83,6 +114,87 @@ export function subjectPose(state: RulesState, transition: StepTransition | null
   }
 
   return glidePose(from, state, 1 - transition.progress, tileSize) ?? rest
+}
+
+/**
+ * Where the live game's body is shown at the portals it is at, and its copies
+ * out of their other portals: for each open portal, with the other open too,
+ * whose oval's middle line the body's middle is in front of, within the
+ * sprite's reach of it and within the portal's width, the body itself is
+ * shown only on the room's side of that line, and drawn again as it lies
+ * through the portal pair, turned, shown only on the room's side of the
+ * other portal's line. Before and after the middle crosses its line, and for
+ * two portals facing one tile, the two halves meet on the seam between the
+ * portals. The line, not the wall tile, bounds them, so a copy never shows
+ * on the walls beside the other portal.
+ * @param state - The state drawn
+ * @param placement - Where the live game has the body, or null when there is none (nothing is shown through a portal)
+ * @returns The sides the body is shown on and its copies, both empty when it is at no portal
+ */
+function splitAt(state: RulesState, placement: SubjectPlacement | null): Pick<SubjectPose, 'sides' | 'copies'> {
+  if (placement === null) {
+    return {
+      sides: NO_SIDES,
+      copies: NO_COPIES,
+    }
+  }
+
+  const sides: ClipSide[] = []
+  const copies: SubjectCopy[] = []
+
+  for (const entryColor of PORTAL_COLORS) {
+    const exitColor = (entryColor === PortalColor.BLUE) ? PortalColor.ORANGE : PortalColor.BLUE
+    const entrySide = state.portalSide(entryColor)
+    const exitSide = state.portalSide(exitColor)
+
+    if ((entrySide === null) || (exitSide === null)) {
+      continue
+    }
+
+    const entry = {
+      x: state.portalX(entryColor),
+      y: state.portalY(entryColor),
+      side: entrySide,
+    }
+    const exit = {
+      x: state.portalX(exitColor),
+      y: state.portalY(exitColor),
+      side: exitSide,
+    }
+    const depth = PortalPassage.distanceInFront(entry, placement.x, placement.y)
+    const middle = PortalPassage.ovalMiddle(entry)
+    // Across the way the portal opens, from the middle of its oval: the portal is as wide as its wall tile
+    const across = Math.abs(((placement.x - middle.x) * DELTAS[entrySide].dy) - ((placement.y - middle.y) * DELTAS[entrySide].dx))
+
+    if ((depth < -LINE_SLACK) || (depth >= SPLIT_REACH) || (across >= 0.5)) {
+      continue
+    }
+
+    const passage = new PortalPassage(entry, exit)
+    const mapped = passage.mapPoint(placement.x, placement.y)
+    const exitMiddle = PortalPassage.ovalMiddle(exit)
+
+    sides.push({
+      x: middle.x,
+      y: middle.y,
+      side: entrySide,
+    })
+    copies.push({
+      x: mapped.x - 0.5,
+      y: mapped.y - 0.5,
+      angle: (Math.PI / 2) - passage.mapHeading(placement.angle),
+      shown: {
+        x: exitMiddle.x,
+        y: exitMiddle.y,
+        side: exitSide,
+      },
+    })
+  }
+
+  return {
+    sides: sides,
+    copies: copies,
+  }
 }
 
 /**
@@ -150,6 +262,8 @@ function glidePose(from: RulesState, to: RulesState, remaining: number, tileSize
     facing: to.facing,
     clip: null,
     portalsAhead: 0,
+    sides: NO_SIDES,
+    copies: NO_COPIES,
   }
 }
 
@@ -173,6 +287,8 @@ function walkOutPose(state: RulesState, way: Direction, beyond: number, tileSize
     facing: way,
     clip: null,
     portalsAhead: 0,
+    sides: NO_SIDES,
+    copies: NO_COPIES,
   }
 }
 
@@ -210,6 +326,8 @@ function crossingPose(from: RulesState, to: RulesState, progress: number, tileSi
         y: from.subjectY,
       },
       portalsAhead: 1,
+      sides: NO_SIDES,
+      copies: NO_COPIES,
     }
   }
 
@@ -225,6 +343,8 @@ function crossingPose(from: RulesState, to: RulesState, progress: number, tileSi
       y: to.subjectY,
     },
     portalsAhead: 0,
+    sides: NO_SIDES,
+    copies: NO_COPIES,
   }
 }
 

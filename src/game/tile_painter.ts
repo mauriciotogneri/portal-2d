@@ -12,6 +12,16 @@ import {quarterRect, RAISED_SPRITES, type SpriteName, type TileQuarter} from '@/
 type PaintPass = 'both' | 'shadows' | 'sprites'
 
 /**
+ * One side of a straight line across the chamber, running along a row or a
+ * column.
+ */
+export type ClipSide = {
+  readonly x: number // Where the line passes, in tiles from the chamber's left edge: the column it runs along, or the point it crosses a row at
+  readonly y: number // In tiles from the chamber's bottom edge
+  readonly side: Direction // The side of the line shown: the way from the line towards what stays, the line itself running across that way
+}
+
+/**
  * A quarter turn on the canvas, as the exact cosine and sine of its angle.
  */
 type QuarterTurn = {
@@ -269,6 +279,48 @@ export class TilePainter {
     try {
       this.context.beginPath()
       this.context.rect(tile.x * this.tileSize, this.tileTop(tile.y), this.tileSize, this.tileSize)
+      this.context.clip()
+      draw()
+    } finally {
+      this.context.restore()
+    }
+  }
+
+  /**
+   * Runs a drawing clipped to one side of a straight line across the chamber,
+   * shadows included, so nothing it draws shows past the line: the line
+   * runs across the way the side faces, at the point given, on a whole
+   * canvas pixel. The clip never outlasts the drawing.
+   * @param shown - The side of the line to draw on
+   * @param draw - The drawing
+   */
+  drawClippedToSide(shown: ClipSide, draw: () => void): void {
+    const lineX = Math.round(shown.x * this.tileSize)
+    const lineY = Math.round(this.canvas.height - (shown.y * this.tileSize))
+
+    this.context.save()
+
+    try {
+      this.context.beginPath()
+
+      switch (shown.side) {
+        case Direction.UP:
+          this.context.rect(0, 0, this.canvas.width, lineY)
+          break
+
+        case Direction.DOWN:
+          this.context.rect(0, lineY, this.canvas.width, this.canvas.height - lineY)
+          break
+
+        case Direction.LEFT:
+          this.context.rect(0, 0, lineX, this.canvas.height)
+          break
+
+        case Direction.RIGHT:
+          this.context.rect(lineX, 0, this.canvas.width - lineX, this.canvas.height)
+          break
+      }
+
       this.context.clip()
       draw()
     } finally {

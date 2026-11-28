@@ -69,7 +69,7 @@ export class PortalPassage {
    * @param face - The portal
    * @returns Its point
    */
-  private static ovalMiddle(face: PortalFace): PassagePoint {
+  static ovalMiddle(face: PortalFace): PassagePoint {
     const delta = DELTAS[face.side]
     const reach = 0.5 - OVAL_INSET
 
@@ -77,6 +77,22 @@ export class PortalPassage {
       x: face.x + 0.5 + (delta.dx * reach),
       y: face.y + 0.5 + (delta.dy * reach),
     }
+  }
+
+  /**
+   * How far in front of a portal's oval a point lies: its distance from the
+   * line across the oval's middle, positive on the room's side of the line,
+   * the way the portal opens, negative inside its wall.
+   * @param face - The portal
+   * @param x - Distance of the point from the chamber's left edge
+   * @param y - Distance of the point from the chamber's bottom edge
+   * @returns The distance, in tiles
+   */
+  static distanceInFront(face: PortalFace, x: number, y: number): number {
+    const middle = PortalPassage.ovalMiddle(face)
+    const delta = DELTAS[face.side]
+
+    return ((x - middle.x) * delta.dx) + ((y - middle.y) * delta.dy)
   }
 
   /**

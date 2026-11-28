@@ -76,9 +76,9 @@ The body is funnelled into a portal's wall, the rules cross when its middle cros
 
 The body is drawn on both sides while it straddles a portal.
 
-- [ ] **Painter.** `src/game/tile_painter.ts`: a way to run a drawing clipped to one side of a line (a half-plane), shadow included.
-- [ ] **Pose and renderer.** `src/game/subject_pose.ts` and `src/game/renderer.ts`: for every open portal whose oval's middle line is within the body's radius (0.3 tile) of its middle, on the middle's side, also draw the body mapped through that portal pair at the mapped angle, clipped to the room's side of the exit portal's line; draw the real body clipped to the room's side of its own portal's line. Clipping at the line, not at the wall tile, keeps a copy off the walls beside the exit portal when the body is off-centre. Works before and after the middle crosses and when two portals face one tile. A carried box and its mirror stroke go with each copy. The home menu's map (`render(state)` with no placement) is unchanged.
-- [ ] **Verify.** Browser frame strips (see Tests) of a crossing for each orientation pair: no gap, no doubled body, no copy outside its side.
+- [x] **Painter.** `src/game/tile_painter.ts`: a way to run a drawing clipped to one side of a line (a half-plane), shadow included.
+- [x] **Pose and renderer.** `src/game/subject_pose.ts` and `src/game/renderer.ts`: for every open portal whose oval's middle line is within the body's radius (0.3 tile) of its middle, on the middle's side, also draw the body mapped through that portal pair at the mapped angle, clipped to the room's side of the exit portal's line; draw the real body clipped to the room's side of its own portal's line. Clipping at the line, not at the wall tile, keeps a copy off the walls beside the exit portal when the body is off-centre. Works before and after the middle crosses and when two portals face one tile. A carried box and its mirror stroke go with each copy. The home menu's map (`render(state)` with no placement) is unchanged.
+- [x] **Verify.** Browser frame strips (see Tests) of a crossing for each orientation pair: no gap, no doubled body, no copy outside its side.
 
 ## Phase 4 — Docs and stage check
 

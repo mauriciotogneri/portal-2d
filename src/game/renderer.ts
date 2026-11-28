@@ -435,13 +435,38 @@ export class Renderer {
   /**
    * Draws the subject turned to the way it faces, or at any angle, holding a
    * box it carries or else its portal gun, at its pose: where it stands, or
-   * part way through the step being drawn.
+   * part way through the step being drawn. While its body is at a portal it
+   * is shown only on the room's side of the portal's line, and drawn again
+   * out of the other portal, so it shows half out of each while it passes.
    * @param painter - Paints on the canvas, or on a layer of its own
    * @param state - The state drawn, which says whether it carries a box
    * @param pose - Where it is drawn, from subjectPose()
    * @param angle - How far it is turned, in radians clockwise on the canvas from facing up, or null to turn it squarely the way its pose faces
    */
   private drawSubject(painter: TilePainter, state: RulesState, pose: SubjectPose, angle: number | null): void {
+    // The body itself, within every portal's line it is at
+    const drawBody = pose.sides.reduceRight((inside: () => void, shown) => () => painter.drawClippedToSide(shown, inside), () => this.drawSubjectAt(painter, state, pose, angle))
+
+    drawBody()
+
+    for (const copy of pose.copies) {
+      painter.drawClippedToSide(copy.shown, () => this.drawSubjectAt(painter, state, {
+        ...pose,
+        x: copy.x,
+        y: copy.y,
+      }, copy.angle))
+    }
+  }
+
+  /**
+   * Draws the subject once, at a pose and an angle, within the tile its pose
+   * clips it to, if any.
+   * @param painter - Paints on the canvas, or on a layer of its own
+   * @param state - The state drawn, which says whether it carries a box
+   * @param pose - Where it is drawn
+   * @param angle - How far it is turned, in radians clockwise on the canvas from facing up, or null to turn it squarely the way its pose faces
+   */
+  private drawSubjectAt(painter: TilePainter, state: RulesState, pose: SubjectPose, angle: number | null): void {
     const sprite = (state.carriedBox === NO_BOX) ? 'subject_holding_gun' : 'subject_holding_box'
     const mirror = (state.carriedBox === NO_BOX) ? null : state.chamber.mirrorOf(state.carriedBox)
     // A carried box keeps its look, laid over the box painted in the subject's hands
