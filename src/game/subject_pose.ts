@@ -64,18 +64,17 @@ export type SubjectPlacement = {
 /**
  * Where the subject is drawn in a frame. In the live game it stands where
  * its body is, but along a slide, through a portal and walking out of the
- * chamber. Without a body, part way through a step that moved it one tile,
- * it glides from the tile it left to the tile it reached.
- * Through a portal, it slides into the entry portal, shown only inside the
- * tile it left, then out of the exit portal, shown only inside the tile it
- * reached, each half one tile's travel at the pace of a glide. Along a
+ * chamber. Through a portal, it slides into the entry portal, shown only
+ * inside the tile it left, then out of the exit portal, shown only inside the
+ * tile it reached, each half one tile's travel at the pace of a glide. Along a
  * slide, it goes the same way leg by leg, gliding onto each tile and passing
  * through each portal on its path, off the line along the tiles by as far as
  * its body stood off it when the slide started, which eases to 0 over the
- * first leg. Walking out of the chamber, it goes on
- * past the exit the way it walks out. The distance still to go, or gone past
- * the exit, is rounded to whole canvas pixels, so its edges stay sharp.
- * Every other step, and a frame drawing no step, shows it where it stands.
+ * first leg. Walking out of the chamber, it goes on from where its body was
+ * onto the exit, eased onto the line the same way, and on past the exit the
+ * way it walks out. The distance still to go, or gone past the exit, is
+ * rounded to whole canvas pixels, so its edges stay sharp. Every other step,
+ * and a frame drawing no step, shows it where it stands.
  * @param state - The state drawn
  * @param transition - The step being drawn, ending on the state drawn, or null
  * @param tileSize - Side of a tile, in canvas pixels
@@ -110,12 +109,19 @@ export function subjectPose(state: RulesState, transition: StepTransition | null
     return crossingPose(from, state, transition.progress, tileSize) ?? rest
   }
 
-  // The body walks on its own
-  if (placement !== null) {
-    return rest
+  // Walking onto the exit and on out of the chamber, from where the body was: the exit's tile is one tile on
+  if (transition.walkOut !== null) {
+    const walking = glidePose(from, state, 1 - transition.progress, tileSize)
+
+    return (walking === null) ? rest : {
+      ...walking,
+      x: walking.x + toWholePixels(transition.offsetX, tileSize),
+      y: walking.y + toWholePixels(transition.offsetY, tileSize),
+    }
   }
 
-  return glidePose(from, state, 1 - transition.progress, tileSize) ?? rest
+  // The body walks on its own
+  return rest
 }
 
 /**

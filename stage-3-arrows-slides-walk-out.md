@@ -61,15 +61,15 @@ A slide starts where the body is and ends centred on the stop tile.
 
 - [x] **Carried slide.** `src/game/step_animation.ts` and `src/game/subject_pose.ts`: a slide starts from the body (half a unit into its first tile, since the middle is at its edge) with the sideways offset eased to 0 over the first leg, and ends with the body centred on the stop tile; crossings inside a slide keep today's slide-crossing drawing.
 - [x] **No shots or interact while carried.** `src/game/level.ts`: while a slide carries the subject, portal and interact presses are dropped without a sound (and the aim line, from stage 1, stays hidden).
-- [ ] **Verify.** Browser on Playground 1's slide room: the button on the slide floor, the fizzler across it, a slide through portals (from stage 2), a slide stopping before a box, a refused slide loop acting as a wall; frame strips of a slide start show no jump.
+- [x] **Verify.** Browser on Playground 1's slide room: the button on the slide floor, the fizzler across it, a slide through portals (from stage 2), a slide stopping before a box, a refused slide loop acting as a wall; frame strips of a slide start show no jump.
 
 ## Phase 3 — The walk-out
 
 Reaching the exit walks the subject out from its body's position.
 
-- [ ] **Walk-out from the body.** `src/game/step_animation.ts` and `src/game/subject_pose.ts`: the walk-out starts from the body's position, along the move's way, at 180 ms per tile, one tile past the exit, its sideways offset eased out; the completion still waits for it.
-- [ ] **Remove the glide.** Remove the one-tile glide (`glidePose`, and `STEP_MILLISECONDS` if nothing else uses it) and anything only it used.
-- [ ] **Verify.** Browser: finish a chamber; the walk-out has no jump; the dialog opens after it; with reduced motion emulated (DevTools rendering, or `matchMedia` overridden before Start) slides jump and there is no walk-out.
+- [x] **Walk-out from the body.** `src/game/step_animation.ts` and `src/game/subject_pose.ts`: the walk-out starts from the body's position, along the move's way, at 180 ms per tile, one tile past the exit, its sideways offset eased out; the completion still waits for it.
+- [x] **Remove the glide.** Remove the one-tile glide (`glidePose`, and `STEP_MILLISECONDS` if nothing else uses it) and anything only it used.
+- [x] **Verify.** Browser: finish a chamber; the walk-out has no jump; the dialog opens after it; with reduced motion emulated (DevTools rendering, or `matchMedia` overridden before Start) slides jump and there is no walk-out.
 
 ## Phase 4 — Docs and stage check
 
