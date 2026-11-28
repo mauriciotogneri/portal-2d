@@ -70,7 +70,9 @@ export type SubjectPlacement = {
  * tile it left, then out of the exit portal, shown only inside the tile it
  * reached, each half one tile's travel at the pace of a glide. Along a
  * slide, it goes the same way leg by leg, gliding onto each tile and passing
- * through each portal on its path. Walking out of the chamber, it goes on
+ * through each portal on its path, off the line along the tiles by as far as
+ * its body stood off it when the slide started, which eases to 0 over the
+ * first leg. Walking out of the chamber, it goes on
  * past the exit the way it walks out. The distance still to go, or gone past
  * the exit, is rounded to whole canvas pixels, so its edges stay sharp.
  * Every other step, and a frame drawing no step, shows it where it stands.
@@ -101,7 +103,7 @@ export function subjectPose(state: RulesState, transition: StepTransition | null
   const from = transition.from
 
   if (transition.path.length > 0) {
-    return slidePose(from, transition.path, transition.progress * slideUnits(transition.path), tileSize) ?? rest
+    return slidePose(from, transition.path, transition.progress * slideUnits(transition.path), tileSize, transition.offsetX, transition.offsetY) ?? rest
   }
 
   if (transition.events.includes(GameEvent.CROSSED)) {
@@ -206,9 +208,11 @@ function splitAt(state: RulesState, placement: SubjectPlacement | null): Pick<Su
  * @param path - Each tile the slide entered, in order, at least one
  * @param travelled - How far along the path the drawing has gone, in units (legUnits)
  * @param tileSize - Side of a tile, in canvas pixels
+ * @param offsetX - How far right of the line along the slide's tiles it is drawn, in tiles
+ * @param offsetY - How far up from that line it is drawn, in tiles
  * @returns The pose, or null when a leg doesn't follow on from the tile before it
  */
-function slidePose(from: RulesState, path: readonly SlideLeg[], travelled: number, tileSize: number): SubjectPose | null {
+function slidePose(from: RulesState, path: readonly SlideLeg[], travelled: number, tileSize: number, offsetX: number, offsetY: number): SubjectPose | null {
   let before = from
   let unitsBefore = 0
 
@@ -225,6 +229,8 @@ function slidePose(from: RulesState, path: readonly SlideLeg[], travelled: numbe
 
       return (pose === null) ? null : {
         ...pose,
+        x: pose.x + toWholePixels(offsetX, tileSize),
+        y: pose.y + toWholePixels(offsetY, tileSize),
         portalsAhead: pose.portalsAhead + portalsAfter,
       }
     }

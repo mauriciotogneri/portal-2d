@@ -1,4 +1,4 @@
-import type {Direction} from '@/game/direction'
+import {DELTAS, type Direction} from '@/game/direction'
 import {GameEvent} from '@/game/game_event'
 import type {RulesState} from '@/game/rules/rules_state'
 import {NO_PATH, type SlideLeg} from '@/game/rules/step'
@@ -17,6 +17,30 @@ export type StepTransition = {
   readonly progress: number // How far the drawing has gone, eased: from 0 up to, never reaching, 1; along a slide, the share of its path's units travelled; for a step the subject walks out of the chamber after, at an even pace, reaching 1 once it is on the exit
   readonly walkOut: Direction | null // The way the subject walks on out of the chamber through the exit after the step, or null when it doesn't
   readonly beyond: number // How far past the step's last tile, the exit's, the subject has walked on, in tiles: 0 until it is on the exit, and for every step it doesn't walk out after
+  readonly offsetX: number // How far right of the line along a slide's tiles the subject is drawn, in tiles: where its body stood off the line when the slide started, eased to 0 over the first leg; 0 for every other step
+  readonly offsetY: number // How far up from that line it is drawn, in tiles
+}
+
+/**
+ * Where a slide's drawing starts: the subject's body is not on the middle of
+ * the tile the move left, but at the edge of the first tile, off the line
+ * along the slide's tiles by how far it walked off the middle.
+ */
+type SlideStart = {
+  readonly units: number // How far along the path the subject is as the drawing starts, in units, from 0 to the first leg's end at 1
+  readonly offsetX: number // How far right of the slide's line the body is, in tiles
+  readonly offsetY: number // How far up from it the body is, in tiles
+}
+
+/**
+ * Where the live game's body was as it made the move that began a slide, and
+ * the way it moved: the way into the first tile, or into the portal when the
+ * move crossed one, which is not the way it comes out.
+ */
+export type SlideEntry = {
+  readonly x: number // The body's middle, in tiles from the chamber's left edge
+  readonly y: number // The body's middle, in tiles from the chamber's bottom edge
+  readonly way: Direction // The way it moved
 }
 
 /**
@@ -29,6 +53,7 @@ type RunningStep = {
   readonly path: readonly SlideLeg[] // Each tile a slide entered, in order; empty when the step didn't slide
   readonly units: number // The slide's length in units (slideUnits), or 0 when it didn't slide
   readonly walkOut: Direction | null // The way the subject walks on out of the chamber through the exit after the step, or null when it doesn't
+  readonly slideStart: SlideStart // Where a slide's drawing starts, no distance and no offset for any other step
   readonly duration: number // How long it takes to draw, in milliseconds
   readonly startTime: number // When the drawing started, in milliseconds on the frame clock
 }
@@ -47,6 +72,13 @@ const WALK_OUT_TILES = 1
 
 /** How far back a step's drawing starts, in milliseconds: one frame at 60 Hz, so the frame that takes the press already shows part of it */
 const FIRST_FRAME_LEAD_MILLISECONDS = 1000 / 60
+
+/** Where the drawing of every step but a slide starts: on the first tile's way in, with nothing to ease out */
+const NO_SLIDE_START: SlideStart = {
+  units: 0,
+  offsetX: 0,
+  offsetY: 0,
+}
 
 /** What a walk-out held at its end still has happening: nothing */
 const NO_EVENTS: readonly GameEvent[] = []
@@ -133,9 +165,11 @@ export function shownState(transition: StepTransition): RulesState {
  * subject on the exit, moving out through the chamber's edge, walks it on
  * out of the chamber, never stopping on the exit: a slide at its own pace,
  * its last unit not eased, any other step at WALK_OUT_TILE_MILLISECONDS a
- * tile, then on WALK_OUT_TILES past the exit at the same pace. Once drawn to
- * its end, a walk-out is held there, the subject out of sight, until the
- * next step starts or finish().
+ * tile, then on WALK_OUT_TILES past the exit at the same pace. A slide the
+ * live game's body started is drawn from where the body was: part way into
+ * its first leg, off its line by as far as the body was, which eases to 0 over
+ * that leg. Once drawn to its end, a walk-out is held there, the subject out
+ * of sight, until the next step starts or finish().
  */
 export class StepAnimation {
   private runningStep: RunningStep | null = null // The step being drawn, null when none is
@@ -168,9 +202,11 @@ export class StepAnimation {
    * @param path - Each tile a slide entered, in order; empty when the step didn't slide
    * @param walkOut - The way the subject walks on out of the chamber through the exit after the step, or null when it doesn't
    * @param time - Now, in milliseconds on the frame clock
+   * @param entry - Where the live game's body was as the move that began a slide was played, and the way it moved, or null (the default) when there is none: a slide is then drawn from the middle of the tile it left
    */
-  start(from: RulesState, to: RulesState, events: readonly GameEvent[], path: readonly SlideLeg[], walkOut: Direction | null, time: number): void {
+  start(from: RulesState, to: RulesState, events: readonly GameEvent[], path: readonly SlideLeg[], walkOut: Direction | null, time: number, entry: SlideEntry | null = null): void {
     const units = slideUnits(path)
+    const slideStart = StepAnimation.slideStartOf(from, path, entry)
     const stepDuration = (path.length === 0) ? STEP_MILLISECONDS : StepAnimation.slideElapsed(units, units)
 
     this.walkedOut = null
@@ -181,8 +217,10 @@ export class StepAnimation {
       path: path,
       units: units,
       walkOut: walkOut,
+      slideStart: slideStart,
       duration: (walkOut === null) ? stepDuration : (StepAnimation.walkLength(path, events) + WALK_OUT_TILES) * StepAnimation.walkPace(path),
-      startTime: time - FIRST_FRAME_LEAD_MILLISECONDS,
+      // A slide that starts part way into its first leg is drawn as one that started that much earlier
+      startTime: time - FIRST_FRAME_LEAD_MILLISECONDS - (slideStart.units * SLIDE_UNIT_MILLISECONDS),
     }
   }
 
@@ -241,6 +279,8 @@ export class StepAnimation {
         progress: 1,
         walkOut: running.walkOut,
         beyond: WALK_OUT_TILES,
+        offsetX: 0,
+        offsetY: 0,
       }
 
       return this.walkedOut
@@ -252,6 +292,8 @@ export class StepAnimation {
       const length = StepAnimation.walkLength(running.path, running.events)
       const travelled = sinceStart / StepAnimation.walkPace(running.path)
 
+      const offsetLeft = StepAnimation.offsetLeft(running, travelled)
+
       return {
         from: running.from,
         to: running.to,
@@ -260,18 +302,76 @@ export class StepAnimation {
         progress: Math.min(travelled / length, 1),
         walkOut: running.walkOut,
         beyond: Math.max(travelled - length, 0),
+        offsetX: running.slideStart.offsetX * offsetLeft,
+        offsetY: running.slideStart.offsetY * offsetLeft,
       }
     }
+
+    const distance = (running.path.length === 0) ? 0 : StepAnimation.slideDistance(sinceStart, running.units)
+    const offsetLeft = StepAnimation.offsetLeft(running, distance)
 
     return {
       from: running.from,
       to: running.to,
       events: running.events,
       path: running.path,
-      progress: (running.path.length === 0) ? StepAnimation.easeOut(sinceStart / STEP_MILLISECONDS) : StepAnimation.slideDistance(sinceStart, running.units) / running.units,
+      progress: (running.path.length === 0) ? StepAnimation.easeOut(sinceStart / STEP_MILLISECONDS) : distance / running.units,
       walkOut: null,
       beyond: 0,
+      offsetX: running.slideStart.offsetX * offsetLeft,
+      offsetY: running.slideStart.offsetY * offsetLeft,
     }
+  }
+
+  /**
+   * Where a slide's drawing starts, from where the body was as the move that
+   * began it was played: its distance along the way it moved from the middle
+   * of the tile it left, so, with the body's middle at the edge of the first
+   * tile, half a unit in, and how far it stood off the line through the middle
+   * of the slide's tiles. A slide that begins with a portal crossing starts
+   * from the same distance along its way into the portal, and with no offset,
+   * since the body was funnelled to the portal's middle.
+   * @param from - The state before the step
+   * @param path - Each tile a slide entered, in order; empty when the step didn't slide
+   * @param entry - Where the body was and the way it moved, or null when there is none
+   * @returns The start; none for a step that didn't slide
+   */
+  private static slideStartOf(from: RulesState, path: readonly SlideLeg[], entry: SlideEntry | null): SlideStart {
+    const first = path[0]
+
+    if ((first === undefined) || (entry === null)) {
+      return NO_SLIDE_START
+    }
+
+    const way = DELTAS[entry.way]
+    const relativeX = entry.x - (from.subjectX + 0.5)
+    const relativeY = entry.y - (from.subjectY + 0.5)
+    const along = (relativeX * way.dx) + (relativeY * way.dy)
+    // A slide along the rows is off its line by how far up the body is, and along the columns by how far right
+    const straight = first.crossed
+
+    return {
+      units: Math.min(Math.max(along, 0), 1),
+      offsetX: (straight || (way.dx !== 0)) ? 0 : relativeX,
+      offsetY: (straight || (way.dy !== 0)) ? 0 : relativeY,
+    }
+  }
+
+  /**
+   * How much of the offset a slide started with is left: all of it as the
+   * drawing starts, none once the subject is through the first leg.
+   * @param running - The step being drawn
+   * @param travelled - How far along the slide's path the drawing has gone, in units
+   * @returns The share left, from 1 down to 0
+   */
+  private static offsetLeft(running: RunningStep, travelled: number): number {
+    const span = 1 - running.slideStart.units
+
+    if ((running.path.length === 0) || (span <= 0)) {
+      return 0
+    }
+
+    return 1 - Math.min(Math.max((travelled - running.slideStart.units) / span, 0), 1)
   }
 
   /**

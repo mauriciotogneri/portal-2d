@@ -584,9 +584,9 @@ export class Level {
   /**
    * Runs one frame: aims, walks the body and plays each tile edge it crossed
    * as a move, turns the rules' facing to the aim, then takes the oldest
-   * waiting press, if any, ends the step being drawn and runs the rules'
-   * step for it; once the chamber is completed, forgets every waiting press
-   * instead. Then forgets which keys went down during the frame, for the
+   * waiting press, if any, and runs the rules' step for it, but drops it,
+   * without a sound, while a slide is drawn carrying the subject; once the
+   * chamber is completed, forgets every waiting press instead. Then forgets which keys went down during the frame, for the
    * clock.
    * @param delta - Seconds since the previous frame
    * @param input - The keyboard, the mouse buttons and the pointer
@@ -615,15 +615,11 @@ export class Level {
         this.subjectMoved = this.updateBody(this.chamber, input, delta, time)
 
         const press = input.takePress()
-        const action = (press === null) ? undefined : this.actionOfPress(press)
+        // A slide being drawn carries the subject, who can neither shoot nor interact until it stops: a press is dropped, without a sound
+        const action = ((press === null) || this.animation.running) ? undefined : this.actionOfPress(press)
 
-        // A press never waits for the step being drawn: it ends it at once,
-        // even when the press itself changes nothing, after playing all that a
-        // slide still has waiting; none is taken once a step this frame paused the game (a hint shown)
+        // None is taken once a step this frame paused the game (a hint shown)
         if ((action !== undefined) && !this.isPaused && (this.state !== null) && !this.state.completed) {
-          this.playSlideBeats(time, true)
-          this.animation.finish()
-
           // Half inside a portal, a shot or interact is refused, without the rules
           if (this.overlapsPortalWall(this.state)) {
             Sound.ERROR.play()
@@ -1041,12 +1037,18 @@ export class Level {
     this.countPortals(result.events)
     this.state = next
 
+    const movement = isAimedShot(action) ? null : MOVEMENTS[action]
+
+    // A slide the body's move began is drawn from where the body was, going the way it moved
     if (drawn && ((result.path.length > 0) || (walkOut !== null))) {
-      this.animation.start(state, next, result.events, result.path, walkOut, time)
+      this.animation.start(state, next, result.events, result.path, walkOut, time, (movement === null) ? null : {
+        x: this.body.x,
+        y: this.body.y,
+        way: movement.direction,
+      })
     }
 
     // A light barrier's band the subject walked into reacts; the rules report nothing for it
-    const movement = isAimedShot(action) ? null : MOVEMENTS[action]
 
     if ((movement !== null) && !this.reducedMotion.matches) {
       this.reactions.startWalkIn(state, next, movement, time)
