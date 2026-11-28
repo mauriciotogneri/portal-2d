@@ -1,0 +1,116 @@
+# Free movement, stage 2: walking through portals
+
+Tick a box when the step is implemented and verified.
+Stage 2 of 5, after stage-1-aimed-shots.md, before stage-3-arrows-slides-walk-out.md
+
+## Goal and scope
+
+When this stage is done, the subject walks through a portal at walking speed, drawn half out of the other portal while it passes, and keeps moving the way it came out while the same keys stay held. A portal whose far side refuses the crossing acts as a wall and plays the error sound once per contact; shooting and interacting while half inside a portal are refused.
+
+The whole plan replaces the game's tile-by-tile movement with free movement: the subject walks anywhere while W/A/S/D are held, faces the mouse pointer, shoots portals where it aims with the mouse buttons and walks through portals continuously; the rules stay discrete, and the live game turns what the body does into the rules' existing actions.
+
+## Out of scope
+
+- Arrow lanes, slides starting from the body and the walk-out from the body (stage 3). A slide that passes through portals keeps today's drawing.
+- The controls legend, the custom controls dialog and the crosshair cursor (stage 4).
+- Removing dead code, the detail mixer pages, the performance pass (stage 5).
+- Changing any rule: the rules' plain move into a portal's wall already crosses.
+- Redesigning or re-checking campaign chambers, re-recording solutions, fixing the solver.
+
+## Decisions
+
+- **Walk through at walking speed**, drawn split across both portals; the subject's rules tile switches when the body's middle crosses the portal's face. No snap-through animation.
+- **Heading carry:** a held key keeps moving the body the way it came out until the held keys change; no keys fixed to the screen after an exit through a turned portal.
+- **Shooting and interacting while the body overlaps a portal's wall tile are refused** with the error sound, without calling the rules.
+- **A refused crossing** (a box, a laser that is on, an open ditch in front of the exit portal): the portal acts as a wall, and the error sound plays once per contact, not every frame.
+- **A portal closing while the body straddles it** (a fizzler turning on), or the crossing back becoming refused: the body is pushed fully onto the side its middle is on.
+- **Only the subject leaves the grid:** portals cover a wall tile's whole face; every element works per tile.
+- **Moves keep their meaning:** a crossing counts as one move, as the rules count it.
+- **Docs:** this stage fixes the lines its work makes untrue.
+- **Work on `main`**, no branch; commit only when the author asks. **Don't deploy** until the author says so; once this stage works, campaign chambers can be finished again, and the author decides when to ship.
+
+## Facts checked in the code
+
+Read on 2026-11-28 at commit `d795f6a`, before stage 1; re-check, since stage 1 changes `src/game/level.ts`, `src/game/renderer.ts` and the effects.
+
+- **Rules:** a plain move into a wall tile holding a portal on the face toward the subject crosses (`crossPortal` in `src/game/rules/step.ts`, private): the subject comes out on the tile in front of the other portal, facing away from it, `crossed`; if it can't arrive there (box, blocking element, wrong-way arrow), `refused` and it stays. `portalExit(state, wallX, wallY, way)` and `portalEntrance` in `src/game/rules/portals.ts` are exported. Two portals can face the same tile. A crossing that lands on slide floor slides on.
+- **`src/game/tile_gate.ts`:** `TileGate` probes each side neighbour with the rules' plain move and throws the result away, but treats every wall tile as solid first (`chamber.isWall`), so a portal's wall is solid to the body today. A probe whose move lands elsewhere than the neighbour (a crossing, a slide) still counts as open for floor tiles.
+- **`src/game/subject_body.ts`:** `SubjectBody.move(dx, dy, seconds, gate)` pushes the body out of solid tiles around the tile it started on, never deeper than it already was, easing out at 2 tiles per second; returns `{moved, pressedInto}` (`pressedInto` lists the solid side neighbours pressed into, by way). `place(x, y)` and `keepInTile(x, y)` exist.
+- **`src/game/level.ts` `followBody`:** for each tile edge the body's middle crossed (columns, then rows) it plays the plain move; when the rules leave the subject elsewhere than the next tile it calls `body.place` on the rules tile (meant for slides), which would teleport the body after a crossing. `updateBody` keeps the body on the rules tile (places it there if not). Presses (portals, interact) are taken in `update` after `updateBody`.
+- **Drawing:** `src/game/subject_pose.ts` `subjectPose(state, transition, tileSize, placement)` returns the body's position unless a slide, a crossing or a walk-out is being drawn by `StepAnimation`; `crossingPose` draws today's two-half crossing clipped to one tile. The comment above `subjectPose` says each half of a crossing is one tile's travel at the pace of a glide; outside a slide a crossing actually covered two tiles in the same 120 ms; don't carry that comment over. Walking doesn't start the step animation (only slides and walk-outs do). `src/game/tile_painter.ts` has `drawClippedToTile(tile, draw)` (clips to one tile, shadow included) and `drawSpriteRotated` (any angle, fractional position, rounded to whole pixels). The renderer's ninth argument is `SubjectPlacement {x, y, angle}`.
+- **Light barrier walk-in:** `LightBarrierReactions.startWalkIn(before, after, movement, time)` in `src/game/light_barrier_reactions.ts` picks the band's face from the subject's tile and the move's way; `startPressedInto(state, x, y, time)` reacts where the body pressed into a band.
+- **Sound:** `Sound.play()` restarts one shared element with no throttle, so a refusal every frame would restart the error sound every frame.
+- **Coordinates:** tile (x, y) spans x to x + 1 and y to y + 1, row 0 at the bottom; angles are radians counter-clockwise from right (`AIM_ANGLES` in `src/game/direction.ts`); the canvas turns clockwise from up, so the renderer draws at π/2 minus the angle.
+
+## What the user sees
+
+1. With both portals open, the subject walks into one portal's face; as it reaches it, the part that has gone in shows coming out of the other portal.
+2. Its middle crosses the face and it is now on the other side, still walking; the part still in the first portal shows there until it is through.
+3. Holding the same key, it keeps walking straight out of the exit portal, even when that portal faces another way; changing keys moves it by the keys again.
+4. Walking into a portal whose exit is blocked feels like a wall, with one error sound.
+5. Stopping half way in and clicking plays the error sound and shoots nothing; Space does nothing but the error sound.
+6. Stepping off a button so a fizzler turns on while half through: the portals close and the body slides back onto the side its middle was on.
+
+## Phase 1 — The mapping between two portals
+
+The rotation between any two portal faces maps points and headings both ways.
+
+- [ ] **Portal passage.** New `src/game/portal_passage.ts`: from two portal faces (wall tile and side), the rotation R that turns the way into the entry face into the way out of the exit face (no mirroring), and functions mapping a point (its offset from the entry face's middle, rotated by R, placed at the exit face's middle) and a heading through it, both ways. Add it to both ban lists in `eslint.config.js` and to `AGENTS.md`'s list.
+- [ ] **Verify.** `npm run lint:fix`, `npm run build`; a throwaway script in the scratchpad (never committed) mapping points and headings for each pair of sides (same wall, opposite walls, perpendicular walls, two portals facing one tile) and back again gives the original values.
+
+## Phase 2 — Crossing with the body
+
+The body walks into a portal's wall, the rules cross when its middle crosses the face, and it comes out the other side.
+
+- [ ] **Gate.** `src/game/tile_gate.ts`: a wall tile holding a portal on the face toward the subject's tile is open through that face exactly when the plain move into it crosses (the probe's events include `crossed`); when it reports `refused`, mark it as a refused portal face. Its neighbours along the wall are diagonals of the subject's tile and stay solid, so the body can only go straight in.
+- [ ] **Crossing.** `src/game/level.ts` (`followBody`) and `src/game/subject_body.ts`: when the body's middle crosses a portal face, play the plain move (the rules cross) and move the body through the mapping instead of placing it on the tile's middle; stop handling other edges that frame; remember the held keys and R for the heading carry: while the same keys stay held and nothing else is pressed, the movement is R applied to the keys' screen direction; any change of held keys drops it. A crossing that lands on slide floor is a slide: keep today's slide handling.
+- [ ] **Refusals and guards.** Play the error sound once when the body first presses into a refused portal face (`pressedInto` plus the gate's refused faces), again only after contact ends. While the body overlaps any portal's wall tile, a portal press or interact plays the error sound and calls no rules. After any step, a face the body overlaps that turned solid (a portal closed, the crossing back refused) pushes it onto its middle's side.
+- [ ] **Light barrier walk-in.** `src/game/light_barrier_reactions.ts`: a crossing refused by a light barrier in front of the exit portal reacts on the band's face toward the exit portal.
+- [ ] **Verify.** `npm run lint:fix`, `npm run build`, `npm run verify`; browser: walk through portal pairs on the same wall, opposite walls and perpendicular walls; the move counter adds one per crossing; Download solution after crossings is accepted.
+
+## Phase 3 — Split drawing
+
+The body is drawn on both sides while it straddles a portal.
+
+- [ ] **Painter.** `src/game/tile_painter.ts`: a way to run a drawing clipped to everything except one tile (an even-odd clip of the whole canvas plus that tile), shadow included.
+- [ ] **Pose and renderer.** `src/game/subject_pose.ts` and `src/game/renderer.ts`: for every open portal face within the body's radius (0.3 tile) of its middle, on the middle's side, also draw the body mapped through that portal pair at the mapped angle, clipped to everything except that portal's wall tile; draw the real body clipped the same way for its own portal. Works before and after the middle crosses and when two portals face one tile. A carried box and its mirror stroke go with each copy. The home menu's map (`render(state)` with no placement) is unchanged.
+- [ ] **Verify.** Browser frame strips (see Tests) of a crossing for each orientation pair: no gap, no doubled body, no copy outside its side.
+
+## Phase 4 — Docs and stage check
+
+Docs describe walking through portals, and the stage is reviewed.
+
+- [ ] **Docs.** `docs/elements.md` "Crossing a portal" (how the game plays it: the crossing happens as the body's middle crosses the face), `docs/sprites.md` (a section for the split drawing; "The subject"), `docs/game_summary.md` "Portals", `docs/interface.md` "Sounds" (the error sound once per contact with a refused portal), `docs/level_design.md` (a `Should` guideline about the heading carry through turned portals if play shows it matters), `AGENTS.md` (ban list).
+- [ ] **Review.** Run the `delta-review` skill on every file this stage changed; re-run the targeted checks after any fix.
+- [ ] **Verify.** `npm run verify`; the browser cases in Tests; tell the author what was and wasn't tested.
+
+## Tests
+
+The project has no test suite by design: the checks are TypeScript, the lint rules and the engine checks.
+
+- After each code change: `npm run lint:fix`, fix what's left, `npm run build`; at each phase's end `npm run verify`.
+- Browser (Chrome tool, when connected): run `npm run dev -- --port 5199 --strictPort` in the background, open a new tab at `http://localhost:5199/playground/1` or `/chamber/N` (N is the play position), and after every page load, before pressing Start, mute it with `const play = HTMLMediaElement.prototype.play; HTMLMediaElement.prototype.play = function () { this.muted = true; return play.call(this) }`. Hold keys by dispatching `keydown` / `keyup` on `window` with `code`; move the pointer with `pointermove` on `window`; the canvas is exactly the chamber (`getBoundingClientRect()`, row 0 at the bottom). To check Download solution without saving, replace `HTMLAnchorElement.prototype.click` with a function that fetches `this.href` into a page variable. Close the tab and stop the server afterwards.
+- Frame strips: in the page, keep a key held while copying a crop of the canvas into a list on every `requestAnimationFrame` for about 30 frames, then draw the crops in a grid with their times onto a canvas, show it as an `img` fixed over the page, take a screenshot and remove it.
+- Cases: walking into a portal on the same wall, opposite walls, perpendicular walls, two portals facing the same tile (split drawing right, mapping right, heading carried); stopping half way and shooting or pressing Space (refused, error sound); a crossing refused by a box or a laser that is on in front of the exit (acts as a wall, error sound once per contact); a crossing that releases a button and turns a fizzler on (portals close, body pushed onto its middle's side); a crossing onto slide floor (slides on); restart mid-crossing (body at the start tile's middle, no copy left).
+- Never tell the author a campaign chamber's layout, key move or route (`docs/spoilers/`).
+
+## Risks
+
+- **Split drawing** at any offset and rotation is the hardest drawing work; check every orientation pair with frame strips.
+- **Desync:** the body must never stand somewhere the rules don't have the subject; `updateBody` places the body on the rules tile when they disagree, which would show as a jump. Watch for jumps after crossings.
+- **Heading carry** may feel wrong; the author judges after play-testing.
+- **Sound spam:** a refusal must not replay every frame.
+- **Unverified:** whether a slide that loops through two portals still acts as a wall when walked into (the probe refuses it today); check in the browser.
+
+## Done when
+
+- [ ] The body walks through every orientation pair, drawn split, and keeps its heading while the keys stay held.
+- [ ] Refused crossings act as walls with one error sound per contact.
+- [ ] Shots and interact are refused while the body overlaps a portal's wall tile.
+- [ ] A portal closing mid-crossing leaves the body whole on its middle's side.
+- [ ] Download solution after crossings is accepted; `npm run verify` passes.
+- [ ] Docs describe walking through portals; the `delta-review` skill ran.
+
+## Go/no-go points
+
+- If the author's play-test finds the heading carry confusing, stage 3 can switch it to keys fixed to the screen after an exit (a small change in `src/game/level.ts`).
