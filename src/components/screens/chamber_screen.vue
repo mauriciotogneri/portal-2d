@@ -932,6 +932,10 @@ onBeforeUnmount(() => {
   background:
     radial-gradient(ellipse closest-side at center, rgba(var(--color-white-rgb), 0.08), rgba(var(--color-white-rgb), 0) 50%),
     radial-gradient(ellipse closest-side at center, var(--color-ink) 50%, var(--color-stage-edge));
+  /* The pointer aims over the stage, so it is the game's portal ring, clicking at its middle, sharp on a 2× screen where
+     image-set() is read; every dialog, the hint's included, lies over the whole window and keeps the normal pointer */
+  cursor: url('@/assets/images/cursor_ring.png') 16 16, crosshair;
+  cursor: image-set(url('@/assets/images/cursor_ring.png') 1x, url('@/assets/images/cursor_ring_2x.png') 2x) 16 16, crosshair;
 }
 
 /* The script sets its size to the drawing alone. No border, so the open exit, which fades the canvas

@@ -13,7 +13,7 @@ src/
   main.ts, app.vue, router.ts     entry, desktop-only and loading gates, routes
   assets/styles.css               design tokens and shared classes
   assets/audio/                   music and sound effects; `music/streamed/` holds the playlist tracks streamed one by one
-  assets/images/                  home photo, logo (its sweeps use `--color-blue` and `--color-orange`: redo them if those change), subject figure, `chamber/` sprites
+  assets/images/                  home photo, logo (its sweeps use `--color-blue` and `--color-orange`: redo them if those change), the stage's pointer (`cursor_ring`, drawn from the favicon: redo it if the favicon changes), subject figure, `chamber/` sprites
   chambers/                       campaign chambers, `chamber_N.json` by permanent id, each with its recorded solution
   components/screens/             the loading, home and chamber screens
   components/                     menu rows, chamber list and map, chamber sign, legend, key caps, dialogs, the hint spotlight and other UI pieces
