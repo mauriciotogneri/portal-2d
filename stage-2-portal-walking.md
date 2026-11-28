@@ -84,9 +84,9 @@ The body is drawn on both sides while it straddles a portal.
 
 Docs describe walking through portals, and the stage is reviewed.
 
-- [ ] **Docs.** `docs/elements.md` "Crossing a portal" (how the game plays it: the body is funnelled to the portal's centre and the crossing happens as its middle crosses the oval's middle line) and "Move or turn" (the body is no longer stopped at a wall holding a portal it can cross, so in play the subject crosses portals walking too, not only along a slide), `docs/sprites.md` (a section for the split drawing at the oval's middle line; "The subject"), `docs/game_summary.md` "Portals", `docs/interface.md` "Sounds" (the error sound once per contact with a refused portal) and "Chamber screen" (the aim line and the interact outline hide while the body is half inside a portal), `docs/sprites.md` "Aim line" and "Interact outline" (the same), `docs/level_design.md` (a `Should` guideline: while a portal at a wall's end is open, the floor tiles beside its wall block the body, so the diagonal shortcut round that wall's end is closed; and one about the heading carry through turned portals if play shows it matters), `AGENTS.md` (ban list; "Game/Vue boundary": the body is funnelled into a portal it can cross, its middle may stand inside the portal's wall tile up to the oval's middle line, and crossing that line plays the plain move into the wall, carrying the body through to the other portal).
-- [ ] **Review.** Run the `delta-review` skill on every file this stage changed; re-run the targeted checks after any fix.
-- [ ] **Verify.** `npm run verify`; the browser cases in Tests; tell the author what was and wasn't tested.
+- [x] **Docs.** `docs/elements.md` "Crossing a portal" (how the game plays it: the body is funnelled to the portal's centre and the crossing happens as its middle crosses the oval's middle line) and "Move or turn" (the body is no longer stopped at a wall holding a portal it can cross, so in play the subject crosses portals walking too, not only along a slide), `docs/sprites.md` (a section for the split drawing at the oval's middle line; "The subject"), `docs/game_summary.md` "Portals", `docs/interface.md` "Sounds" (the error sound once per contact with a refused portal) and "Chamber screen" (the aim line and the interact outline hide while the body is half inside a portal), `docs/sprites.md` "Aim line" and "Interact outline" (the same), `docs/level_design.md` (a `Should` guideline: while a portal at a wall's end is open, the floor tiles beside its wall block the body, so the diagonal shortcut round that wall's end is closed; and one about the heading carry through turned portals if play shows it matters), `AGENTS.md` (ban list; "Game/Vue boundary": the body is funnelled into a portal it can cross, its middle may stand inside the portal's wall tile up to the oval's middle line, and crossing that line plays the plain move into the wall, carrying the body through to the other portal).
+- [x] **Review.** Run the `delta-review` skill on every file this stage changed; re-run the targeted checks after any fix.
+- [x] **Verify.** `npm run verify`; the browser cases in Tests; tell the author what was and wasn't tested.
 
 ## Tests
 
@@ -108,12 +108,12 @@ The project has no test suite by design: the checks are TypeScript, the lint rul
 
 ## Done when
 
-- [ ] The body is funnelled into portals, never past the face beside the opening, walks through every orientation pair, drawn split at the ovals, and keeps its heading while the keys stay held.
-- [ ] Refused crossings act as walls with one error sound per contact.
-- [ ] Shots and interact are refused, and the aim line and the interact outline hidden, while the body overlaps a portal's wall tile.
-- [ ] A portal closing mid-crossing leaves the body whole on its middle's side.
-- [ ] Download solution after crossings is accepted; `npm run verify` passes.
-- [ ] Docs describe walking through portals; the `delta-review` skill ran.
+- [x] The body is funnelled into portals, never past the face beside the opening, walks through every orientation pair, drawn split at the ovals, and keeps its heading while the keys stay held.
+- [x] Refused crossings act as walls with one error sound per contact.
+- [x] Shots and interact are refused, and the aim line and the interact outline hidden, while the body overlaps a portal's wall tile.
+- [x] A portal closing mid-crossing leaves the body whole on its middle's side.
+- [x] Download solution after crossings is accepted; `npm run verify` passes.
+- [x] Docs describe walking through portals; the `delta-review` skill ran.
 
 ## Go/no-go points
 
