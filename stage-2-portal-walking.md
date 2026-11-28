@@ -21,7 +21,8 @@ The whole plan replaces the game's tile-by-tile movement with free movement: the
 
 - **Walk through at walking speed**, drawn split across both portals; the subject's rules tile switches when the body's middle crosses the portal's face. No snap-through animation.
 - **Heading carry:** a held key keeps moving the body the way it came out until the held keys change; no keys fixed to the screen after an exit through a turned portal.
-- **Shooting and interacting while the body overlaps a portal's wall tile are refused** with the error sound, without calling the rules.
+- **Shooting and interacting while the body overlaps a portal's wall tile are refused** with the error sound, without calling the rules; the aim line and the interact outline hide meanwhile, as they do inside a fizzler that is on (decided 2026-11-28).
+- **A new playground chamber, Playground 13,** holds the portal-walking cases no other chamber can set up (decided 2026-11-28): no wall facing a fizzler's field takes portals in Playground 1 to 12, and no blocked wall is linked to a button next to a wall.
 - **A refused crossing** (a box, a laser that is on, an open ditch in front of the exit portal): the portal acts as a wall, and the error sound plays once per contact, not every frame.
 - **A portal closing while the body straddles it** (a fizzler turning on), or the crossing back becoming refused: the body is pushed fully onto the side its middle is on.
 - **Only the subject leaves the grid:** portals cover a wall tile's whole face; every element works per tile.
@@ -48,7 +49,7 @@ Read on 2026-11-28 at commit `d795f6a`, before stage 1; re-check, since stage 1 
 2. Its middle crosses the face and it is now on the other side, still walking; the part still in the first portal shows there until it is through.
 3. Holding the same key, it keeps walking straight out of the exit portal, even when that portal faces another way; changing keys moves it by the keys again.
 4. Walking into a portal whose exit is blocked feels like a wall, with one error sound.
-5. Stopping half way in and clicking plays the error sound and shoots nothing; Space does nothing but the error sound.
+5. Stopping half way in and clicking plays the error sound and shoots nothing; Space does nothing but the error sound. The aim line and the interact outline are hidden until the body is clear of the portal.
 6. Stepping off a button so a fizzler turns on while half through: the portals close and the body slides back onto the side its middle was on.
 
 ## Phase 1 — The mapping between two portals
@@ -64,9 +65,10 @@ The body walks into a portal's wall, the rules cross when its middle crosses the
 
 - [ ] **Gate.** `src/game/tile_gate.ts`: a wall tile holding a portal on the face toward the subject's tile is open through that face exactly when the plain move into it crosses (the probe's events include `crossed`); when it reports `refused`, mark it as a refused portal face. Its neighbours along the wall are diagonals of the subject's tile and stay solid, so the body can only go straight in.
 - [ ] **Crossing.** `src/game/level.ts` (`followBody`) and `src/game/subject_body.ts`: when the body's middle crosses a portal face, play the plain move (the rules cross) and move the body through the mapping instead of placing it on the tile's middle; stop handling other edges that frame; remember the held keys and R for the heading carry: while the same keys stay held and nothing else is pressed, the movement is R applied to the keys' screen direction; any change of held keys drops it. A crossing that lands on slide floor is a slide: keep today's slide handling.
-- [ ] **Refusals and guards.** Play the error sound once when the body first presses into a refused portal face (`pressedInto` plus the gate's refused faces), again only after contact ends. While the body overlaps any portal's wall tile, a portal press or interact plays the error sound and calls no rules. After any step, a face the body overlaps that turned solid (a portal closed, the crossing back refused) pushes it onto its middle's side.
+- [ ] **Refusals and guards.** Play the error sound once when the body first presses into a refused portal face (`pressedInto` plus the gate's refused faces), again only after contact ends. While the body overlaps any portal's wall tile, a portal press or interact plays the error sound and calls no rules, and the aim line and the interact outline hide (where `src/game/level.ts` decides whether to show them). After any step, a face the body overlaps that turned solid (a portal closed, the crossing back refused) pushes it onto its middle's side.
 - [ ] **Light barrier walk-in.** `src/game/light_barrier_reactions.ts`: a crossing refused by a light barrier in front of the exit portal reacts on the band's face toward the exit portal.
-- [ ] **Verify.** `npm run lint:fix`, `npm run build`, `npm run verify`; browser: walk through portal pairs on the same wall, opposite walls and perpendicular walls; the move counter adds one per crossing; Download solution after crossings is accepted.
+- [ ] **Playground 13.** New `src/dev/playground/playground_13.json` (format 2, edited by hand), listed at the end of `src/services/playground_catalogue.ts`: small rooms for walking through portals, each with its antlines: a button next to a blocked wall it links, so crossing off the button through a portal on that wall closes it under the body; a fizzler's field with a wall across it that takes portals, the field held off by a button next to another wall, so crossing off the button into the field turns it on and closes both portals while the body straddles the exit. `AGENTS.md` ("Chambers": N from 1 to 13, what Playground 13 is for), `docs/interface.md` (the Playground section's rows, 1 to 13), `docs/sprites.md` (the gallery's list, Playground 1 to 13). Check: `npm run chamber:check`, `npm run smoke:engine`, `npm run random:walk`; it opens at `/playground/13`.
+- [ ] **Verify.** `npm run lint:fix`, `npm run build`, `npm run verify`; browser: walk through portal pairs on the same wall, opposite walls and perpendicular walls; the aim line and the interact outline hide while the body overlaps a portal's wall tile; the move counter adds one per crossing; Download solution after crossings is accepted.
 
 ## Phase 3 — Split drawing
 
@@ -80,7 +82,7 @@ The body is drawn on both sides while it straddles a portal.
 
 Docs describe walking through portals, and the stage is reviewed.
 
-- [ ] **Docs.** `docs/elements.md` "Crossing a portal" (how the game plays it: the crossing happens as the body's middle crosses the face), `docs/sprites.md` (a section for the split drawing; "The subject"), `docs/game_summary.md` "Portals", `docs/interface.md` "Sounds" (the error sound once per contact with a refused portal), `docs/level_design.md` (a `Should` guideline about the heading carry through turned portals if play shows it matters), `AGENTS.md` (ban list).
+- [ ] **Docs.** `docs/elements.md` "Crossing a portal" (how the game plays it: the crossing happens as the body's middle crosses the face), `docs/sprites.md` (a section for the split drawing; "The subject"), `docs/game_summary.md` "Portals", `docs/interface.md` "Sounds" (the error sound once per contact with a refused portal) and "Chamber screen" (the aim line and the interact outline hide while the body is half inside a portal), `docs/sprites.md` "Aim line" and "Interact outline" (the same), `docs/level_design.md` (a `Should` guideline about the heading carry through turned portals if play shows it matters), `AGENTS.md` (ban list).
 - [ ] **Review.** Run the `delta-review` skill on every file this stage changed; re-run the targeted checks after any fix.
 - [ ] **Verify.** `npm run verify`; the browser cases in Tests; tell the author what was and wasn't tested.
 
@@ -91,7 +93,7 @@ The project has no test suite by design: the checks are TypeScript, the lint rul
 - After each code change: `npm run lint:fix`, fix what's left, `npm run build`; at each phase's end `npm run verify`.
 - Browser (Chrome tool, when connected): run `npm run dev -- --port 5199 --strictPort` in the background, open a new tab at `http://localhost:5199/playground/1` or `/chamber/N` (N is the play position), and after every page load, before pressing Start, mute it with `const play = HTMLMediaElement.prototype.play; HTMLMediaElement.prototype.play = function () { this.muted = true; return play.call(this) }`. Hold keys by dispatching `keydown` / `keyup` on `window` with `code`; move the pointer with `pointermove` on `window`; the canvas is exactly the chamber (`getBoundingClientRect()`, row 0 at the bottom). To check Download solution without saving, replace `HTMLAnchorElement.prototype.click` with a function that fetches `this.href` into a page variable. Close the tab and stop the server afterwards.
 - Frame strips: in the page, keep a key held while copying a crop of the canvas into a list on every `requestAnimationFrame` for about 30 frames, then draw the crops in a grid with their times onto a canvas, show it as an `img` fixed over the page, take a screenshot and remove it.
-- Cases: walking into a portal on the same wall, opposite walls, perpendicular walls, two portals facing the same tile (split drawing right, mapping right, heading carried); stopping half way and shooting or pressing Space (refused, error sound); a crossing refused by a box or a laser that is on in front of the exit (acts as a wall, error sound once per contact); a crossing that releases a button and turns a fizzler on (portals close, body pushed onto its middle's side); a crossing onto slide floor (slides on); restart mid-crossing (body at the start tile's middle, no copy left).
+- Cases: walking into a portal on the same wall, opposite walls, perpendicular walls, two portals facing the same tile (split drawing right, mapping right, heading carried); stopping half way and shooting or pressing Space (refused, error sound); a crossing refused by a box or a laser that is on in front of the exit (acts as a wall, error sound once per contact); on Playground 13, a crossing off a button that closes a blocked wall's portal, and one that turns a fizzler on (portals close, body pushed onto its middle's side); a crossing onto slide floor (slides on); restart mid-crossing (body at the start tile's middle, no copy left).
 - Never tell the author a campaign chamber's layout, key move or route (`docs/spoilers/`).
 
 ## Risks
@@ -106,7 +108,7 @@ The project has no test suite by design: the checks are TypeScript, the lint rul
 
 - [ ] The body walks through every orientation pair, drawn split, and keeps its heading while the keys stay held.
 - [ ] Refused crossings act as walls with one error sound per contact.
-- [ ] Shots and interact are refused while the body overlaps a portal's wall tile.
+- [ ] Shots and interact are refused, and the aim line and the interact outline hidden, while the body overlaps a portal's wall tile.
 - [ ] A portal closing mid-crossing leaves the body whole on its middle's side.
 - [ ] Download solution after crossings is accepted; `npm run verify` passes.
 - [ ] Docs describe walking through portals; the `delta-review` skill ran.
