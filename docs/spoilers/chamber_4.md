@@ -2,7 +2,7 @@
 
 Spoilers: the author reads this only after playing the chamber cold.
 
-Status: redesigned for free aim on 2026-11-29 from a layout the author drew, so the author's play won't be cold; not yet played. The drawing had a ditch at (4, 2). The checks and an independent review found two aimed shots through it that skipped the key move, so the author chose steel there the same day, after the checks (Variants tried, A). Checked again, and played through in the real game, on the layout below. File: `src/chambers/chamber_4.json`, fourth in the play order; permanent id 4, kept from the first design (below), so stored progress and best times carry over. The first design's recorded solution was deleted with the redesign, so `npm run replay:check` and `npm run solver:check` fail on this chamber until the author's run is recorded.
+Status: redesigned for free aim on 2026-11-29 from a layout the author drew, so the author's play wasn't cold. The drawing had a ditch at (4, 2). The checks and an independent review found two aimed shots through it that skipped the key move, so the author chose steel there the same day, after the checks (Variants tried, A). Checked again, and played through in the real game, on the layout below, then kept by the author the same day, their run its recorded solution (Playtests). File: `src/chambers/chamber_4.json`, fourth in the play order; permanent id 4, kept from the first design (below), so stored progress and best times carry over. The first design's recorded solution was deleted with the redesign.
 
 ## Entry
 
@@ -169,7 +169,7 @@ The free-aim search is a scratch script, not in the repo, adapted from chamber 1
 - Engine checks:
   - `npm run smoke:engine` and `npm run chamber:check` pass.
   - `npm run random:walk` passes: 100,000 steps with 13 completions, and 20,000 with aimed shots, 2 completions.
-  - `npm run replay:check` and `npm run solver:check` fail on this chamber only, for want of a recorded solution.
+  - With the author's run recorded, `npm run replay:check` (14 moves, 5 portals) and `npm run solver:check` (key 18 bits, 100,046 states) pass too.
 - Played through in the real game, on this layout: headless Chrome via Playwright, a throwaway profile, the dev server on a port of its own, a 1600 × 900 window, sound muted, held keys, pointer aim and mouse clicks. No error or warning in the console.
   - The intended route, with wrong tries 1, 3 and 2 on the way, completed the chamber: 10 moves (two from the step on and off the button) and 4 portals. The refused shots gave the error sound with no ripple and no aim line, and the shot at s from (7, 1) flew over the box on (6, 1).
   - The two shots variant A allowed now miss. From the corner of (3, 1) the body reaches, (3.7, 1.3), blue at 31°, 33°, 35.4° and 37°: each a miss ripple on the bottom face of the steel at (4, 2), no portal. From the ledge at (7.5, 3.3), before the pick-up, blue at 192°, 194°, 195.5°, 197° and 199°: each a miss ripple on the east face of the steel at (4, 2), no portal.
@@ -186,6 +186,9 @@ The free-aim search is a scratch script, not in the repo, adapted from chamber 1
 
 | # | Who | Date | What the run shows |
 |---|-----|------|--------------------|
+| 1 | The author, not cold (they drew the layout) | 2026-11-29 | The intended idea with some detours. Right twice, over the button (the door opened and shut, wrong try 1) to (3, 1). From there, blue right onto r and orange left onto s, then back left into s and out of r on the island. Blue up onto b, which took the island's portal away (wrong try 7). Orange at 39° missed on the steel at (8, 2), just above r, then went onto r. Through r onto the ledge, the box picked up, back up through b onto the island. One step left to (6, 1), the box put down on (5, 1), blue moved from b to s, the box picked up again. Right through r, out of s, the box put down on the button. Up, right and up twice out through the exit. 14 moves and 5 portals, against the fewest 8 and 4. No shot was pressed while the box was carried, so the refused shot never sounded, as in the first design's play. "i like it". Recorded as `chamber_4.solution.json`; kept |
+
+Lesson (guideline 107): none for the handbook. As in the first design, the author put the box down before trying to shoot, so their run doesn't show how a player meets the refused shot. Friends' cold play on the island will show that.
 
 ## First design (2026-11-23 to 2026-11-29)
 

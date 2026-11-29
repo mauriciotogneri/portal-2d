@@ -5,7 +5,6 @@ https://bruno-simon.com
 
 ## Level design
 
-- 4: redesign using image
 - 5: redesign using image
 - 6: remove. it doesn't teach anything new
 - 7: redesign using paper
