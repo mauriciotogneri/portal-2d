@@ -2,7 +2,7 @@
 
 Spoilers: the author reads this only after playing the chamber cold.
 
-Status: redesigned for free aim on 2026-11-29. The first design (below), built for straight shots, played in 4 moves and 3 portals under free aim; the author found it "ok but a little bit too simple", asked for alternatives a little more complex, and picked this one, B, from the three drafted (https://claude.ai/artifact/YcQN8GeYXKJ3v6jdcE5Gr1; the other two are ideas 5 and 6 of `ideas.md`, "Portals (basics)"). Checked, independently reviewed and played through in the real game; not yet played by the author, so it has no recorded solution yet. File: `src/chambers/chamber_2.json`, second in the play order; permanent id 2, kept from the first design, so stored progress and best times carry over.
+Status: redesigned for free aim on 2026-11-29. The first design (below), built for straight shots, played in 4 moves and 3 portals under free aim; the author found it "ok but a little bit too simple", asked for alternatives a little more complex, and picked this one, B, from the three drafted (https://claude.ai/artifact/YcQN8GeYXKJ3v6jdcE5Gr1; the other two are ideas 5 and 6 of `ideas.md`, "Portals (basics)"). Checked, independently reviewed and played through in the real game, then kept by the author the same day, their run its recorded solution. File: `src/chambers/chamber_2.json`, second in the play order; permanent id 2, kept from the first design, so stored progress and best times carry over.
 
 ## Entry
 
@@ -120,7 +120,7 @@ The free-aim search: a scratch script, not in the repo, that explores every stat
 - `npm run solve -- --baseline --par`: the chamber loads (5 portal wall sides, key 13 bits) and is unsolvable with straight shots, both searches, since the key shot is diagonal. Every key copy is unsolvable from it too.
 - The repo's solver check logic (`scripts/check_solver.ts`, run from a scratch copy on this file with the designer's route as its solution): key 13 bits, 100,013 states survive it; 352 moves and turns agree with the walk graph, 352 shots with the shot lines, 253 skips change nothing, 44 tiles agree with the regions.
 - The designer's route replays to completion through the rules' step: 7 moves, 4 portals. Each shot's margin before it lands elsewhere: r ±6.0°, f ±45°, c 2.6° to the other ceiling tile (also plain) and 4.9° to steel, x ±6.0°.
-- `npm run chamber:check`, `npm run smoke:engine`, `npm run random:walk` and `npm run build` pass.
+- `npm run chamber:check`, `npm run smoke:engine`, `npm run random:walk` and `npm run build` pass; with the author's run recorded, `npm run replay:check` (9 moves, 4 portals) and `npm run solver:check` (key 13 bits, 100,030 states) pass too.
 - An independent check (a fresh agent with only the file and the plan's entry, no notes) named the key step and found no `Must` breached, no shortcut (its own copy with the river's middle steel: 144 states, none completed; by hand, no point of the start room reaches c or x) and no dead end (764 states). Its notes, answered:
   - The key shot: about 12.5° from the middle of (4, 1), about 10° from where the walk out of r stops at the river's edge, none from the middles of (5, 2), (5, 1) and (4, 2), so where the subject stands matters within the room too. It is the first angled shot any route needs (chamber 1 plays with straight shots) and a steep one: watch it in the cold play. Kept: it is what the redesign is for.
   - "Either portal can be the way in": forced as faces, twice (each later crossing walks into the portal just come out of, since neither room can walk into another face), only offered as colours, one more shot per crossing for a player who keeps one colour as the way in. Guideline 109 says walls and ditches can't force more. Kept; the entry stands.
@@ -131,7 +131,11 @@ The free-aim search: a scratch script, not in the repo, that explores every stat
 
 ## Playtests
 
-None yet.
+| # | Who | Date | What the run shows |
+|---|-----|------|--------------------|
+| 1 | The author, not cold (they had seen the layout on the alternatives page) | 2026-11-29 | The intended route with no wasted press: from the start, blue down onto f and orange across onto r; down into blue, out of r and on left to the river's edge; a step down to (4, 1), then blue from its top edge, (4.34, 1.97), at 116.5°, onto (2, 6), the right-hand ceiling tile; back round to r and into it, out under the ceiling; orange across onto x; up into blue, out beside x, and up and right out through the exit (9 moves, 4 portals, every shot a hit). The key shot came from just below the river's edge, where the right-hand ceiling tile is in the window, so the miss the play-through found at the edge itself didn't happen. Blue was the way in once and orange twice. "i like it". Recorded as `chamber_2.solution.json`; kept |
+
+Lesson (guideline 107): a chamber built for straight shots can lose its aiming lesson under free aim, and walls, steel and ditches alone bring it back with a gap: the handbook's guideline 132.
 
 ## First design (2026-11-22 to 2026-11-29)
 
