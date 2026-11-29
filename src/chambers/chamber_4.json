@@ -5,9 +5,9 @@
         "height": 5
     },
     "subject": {
-        "x": 6,
+        "x": 1,
         "y": 1,
-        "direction": "UP"
+        "direction": "RIGHT"
     },
     "exit": {
         "x": 2,
@@ -94,7 +94,7 @@
     ],
     "buttons": [
         {
-            "x": 3,
+            "x": 2,
             "y": 1,
             "links": [
                 1
@@ -112,10 +112,6 @@
         {
             "link": 1,
             "path": [
-                {
-                    "x": 3,
-                    "y": 1
-                },
                 {
                     "x": 2,
                     "y": 1

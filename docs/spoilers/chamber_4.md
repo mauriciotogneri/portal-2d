@@ -2,15 +2,196 @@
 
 Spoilers: the author reads this only after playing the chamber cold.
 
-Status: kept by the author on 2026-11-23, their cold run its recorded solution. File: `src/chambers/chamber_4.json`, fourth in the play order; permanent id 4.
+Status: redesigned for free aim on 2026-11-29 from a layout the author drew, so the author's play won't be cold; not yet played. The drawing had a ditch at (4, 2). The checks and an independent review found two aimed shots through it that skipped the key move, so the author chose steel there the same day, after the checks (Variants tried, A). Checked again, and played through in the real game, on the layout below. File: `src/chambers/chamber_4.json`, fourth in the play order; permanent id 4, kept from the first design (below), so stored progress and best times carry over. The first design's recorded solution was deleted with the redesign, so `npm run replay:check` and `npm run solver:check` fail on this chamber until the author's run is recorded.
 
 ## Entry
 
-Run 1, chamber 4, combine, and the tutorial run's last chamber. Elements: a box, a button, a door, a ditch; walls, steel and the exit are known from chambers 1.1 to 1.3. The player knows chambers 1 to 3: portals, crossing over a ditch, steel taking no portal and aiming by row and column (1.1 and 1.2), and a button opening the door its antline leads to while something stands on it, which a box carried there holds for the subject (1.3). It should teach carrying a box through portals, and that the portal keys don't shoot while a box is carried. Hint: none.
+Run 1, chamber 4, combine, and the tutorial run's last chamber. Elements: a box, a button, a door, a ditch; walls, steel and the exit are known from chambers 1.1 to 1.3. The player knows chambers 1 to 3: portals, crossing over a ditch and steel taking no portal (1.1), that a shot flies in a straight line, so where the subject stands decides which walls it can hit (1.2), and that a button opens the door its antline leads to while something stands on it, which a box carried there holds for the subject (1.3). It should teach carrying a box through portals, and that the portal keys don't shoot while a box is carried. Hint: none. Designed for free movement and shots at any angle.
 
 ## Layout
 
-9 × 5. Three parts in an L around a steel block, each split from the next by a ditch: the exit room (3 × 2, bottom left), with the door in its top wall, the exit right behind it, and the button on its bottom row; the island (3 × 1, bottom right), where the subject starts; and the ledge (2 × 1, over the island across a row of ditch), where the box lies. One ditch tile splits the exit room's bottom row from the island. Every wall is steel but three plain wall tiles, one per part: the exit room's left wall at (0, 1) and the island's right wall at (8, 1), facing each other along the bottom row, and the ledge's top wall at (7, 4). An antline runs from the button left to (2, 1) and up into the door.
+9 × 5, the first design's frame. Three parts round a steel block:
+
+- The exit room (3 × 2, bottom left), where the subject starts. The button is on its bottom row, the door straight above it in the room's top wall, and the exit right behind the door.
+- The island (3 × 1, bottom right).
+- The ledge (2 × 1, over the island), where the box lies.
+
+Ditches split the parts: one tile between the exit room's bottom row and the island, and a row of three under the ledge. A steel corner at (4, 2) stands between them. Every wall is steel but three plain wall tiles, one per part: the exit room's left wall at (0, 1), the island's right wall at (8, 1), facing each other along the bottom row, and the ledge's top wall at (7, 4). An antline runs from the button straight up into the door.
+
+```
+y4  ■ ■ E ■ ■ ■ ■ W ■
+y3  ■ ■ D ■ ■ ■ b . ■
+y2  ■ . . . ■ ~ ~ ~ ■
+y1  W S o . ~ . . . W
+y0  ■ ■ ■ ■ ■ ■ ■ ■ ■
+    0 1 2 3 4 5 6 7 8
+```
+
+`■` steel, `W` plain wall, `~` open ditch, `S` the subject's start (facing right), `o` the button, `b` the box, `D` the door (linked to the button, so it starts closed), `E` the exit (open).
+
+Changes from the first design: the start moved from (6, 1), facing up, to (1, 1), facing right; the button moved from (3, 1) to (2, 1); and the antline now runs straight. Everything else is unchanged.
+
+The faces, named in the rest of these notes:
+
+- **s**, the east face of (0, 1), the exit room's only face.
+- **r**, the west face of (8, 1), the island's only face.
+- **b**, the south face of (7, 4), the ledge's only face.
+
+Each part is entered and left only through its own face, the only plain one it can walk into.
+
+What each part can see, from the points of its tiles the body's middle can reach in play, over every reachable state (the free-aim search under Checks):
+
+- The exit room sees s and r from every tile, but not b.
+- The island sees all three faces.
+- The ledge sees b, and r at an angle, but not s.
+- The doorway sees s. Past the open door there is no face that takes portals.
+
+The only other sightline is rules-only: shots from anywhere in the tile also reach b from the bottom right corner of (3, 1), a point the body can't reach (Checks).
+
+## Idea
+
+The ledge sees no face of the exit room, and the exit room none of the ledge, so the portal pair that fetches the box brings it back only to the island. There the subject, which can't shoot while carrying it, puts the box down, shoots the exit room's face, picks it up again and crosses.
+
+## Purpose
+
+Teaching, as run 1's combine: the box carried through portals, twice, and the portal keys refused while it is carried, met at the one moment that needs a shot, with the answer (put the box down, shoot, pick it up) the only way on. It puts together 1.1's crossing over a ditch, 1.2's hop from part to part sending on the portal left behind, and 1.3's box on the button. The start now faces the button one tile ahead, with the door and the exit straight above it, so 1.3's mechanism is the first thing in view.
+
+Gem, a gentle one: one key step, the put-down on the island to free the hands for the shot at s, with a short route around it.
+
+## Intended route
+
+1. From the start, shoot one colour straight ahead along the bottom row, over the button and the ditch, onto r. Turn and shoot the other colour onto s.
+2. Walk left into s; come out of r on the island at (7, 1), facing left.
+3. Shoot the colour on s up onto b.
+4. Walk right into r; come out of b on the ledge at (7, 3), facing down. Pick up the box from (6, 3).
+5. Walk up into b; come out of r onto (7, 1), facing left, carrying the box.
+6. Put the box down on (6, 1). Shoot the colour on b left, over the box, the ditch and the exit room, onto s. Pick the box up again.
+7. Walk right into r; come out of s onto (1, 1), facing right, with the button right in front, and put the box down on it. The door opens and its antline lights.
+8. Walk up, right and up twice, through the door and out through the exit.
+
+Either colour can go on either face, and either face of the first pair first (guideline 31). On the island, the box can go down on any free tile beside the subject, and the shot at s flies over it wherever it lies. This route is 8 moves and 4 portals, both the fewest, in the free-aim search (from the points the body reaches) and in the solver (straight shots), whose routes are this one.
+
+## Lure and where the player should get stuck
+
+The box is in view from the start, across the ditches on the ledge, and the obvious plan is to fetch it and carry it to the button in front of the start. The trip out works with a pair on the island's face and the ledge's. The trip back works too, through the same pair, and lands the subject on the island carrying the box, facing the exit room, with s in line. The natural next press is a shot at s. It is refused, whichever key and whichever way, with the error sound, no ripple and no aim line, which hides while the box is carried (played). That is the lure (guideline 3): a plan built from real rules that walks the player into the catch, and fails at once and plainly (guideline 4).
+
+Where the player should get stuck: on the island, carrying the box, working out that the hands must be free to shoot, and that the box can go down right there and come back up after the shot.
+
+A player who thinks ahead meets the same catch from the other end. The ledge sees no face of the exit room, and the exit room none of the ledge, so a shot at s can come only once the box is back on the island. A shot at s from the ledge, or at b from the exit room, stops on the steel at (4, 2) with a miss ripple, the aim line showing where (played). So the refused shot isn't forced, as in the first design (guideline 108): a player who puts the box down before shooting never hears it. What every route forces is putting the box down on the island to re-aim.
+
+A player who steps right from the start meets 1.3's button again: the door opens, its antline lights, and it shuts on the step off (played).
+
+## Restrictions
+
+| # | Restriction | What it blocks |
+|---|-------------|----------------|
+| 1 | The ditches: the tile between the exit room and the island, and the row under the ledge | Walking between the parts: every trip is a crossing |
+| 2 | The L: the ledge over the island, the exit room beside it, with the steel corner at (4, 2) between the ditches | A pair joining the ledge and the exit room, and so a trip with the box that needs no new shot: the key move. The steel corner blocks the angled lines: with a ditch there, the ledge saw s and the exit room saw b (Variants tried, A). Only from a corner of (3, 1) that the body can't reach do the rules still see b, a route the game can't play |
+| 3 | One plain face per part, every other wall steel | A box left on the tile in front of a part's only face sealing that part off (guideline 67): with one face per part, the subject can leave a part only from that tile, so it can't leave while the box is there. No reachable state is dead |
+| 4 | The island three tiles wide | Nothing under free aim: the subject faces any free tile, so two tiles would do. Kept from the first design, where it served the turn key (variant B, below) |
+| 5 | The button on the exit room's bottom row, in front of s's tile | Nothing: the subject comes out of s facing it, so the box goes down at once, and the start faces it too |
+| 6 | The door two tiles above the button, right in front of the exit | The shot through the open door (guideline 40, below), and stepping off the button onto the door's tile (guideline 59) |
+| 7 | The exit room two rows tall | A door beside its button (guideline 59), and the box on the button barring the only way to the door. The second row is the way round the box to the door's column |
+| 8 | The start at (1, 1), facing right | Nothing: the button, the door's column and r are straight ahead, and the first shot lands on r |
+
+Guideline 40, the shot through the open door, is a cheat here, and nothing is left for it to hit. The button's tile sees up the door's column, but past the door there is only the open exit, which the shot leaves through, and the steel frame at (1, 3), (3, 3), (1, 4) and (3, 4). The walls beside a door or the exit take no portal anyway. Checked: no point of any tile, with the door open or shut, opens a portal past the door.
+
+## Facts that must never be possible
+
+- Reaching the exit without the box resting on the button. Checked: the copies with the box removed, with the button's link and antline removed, and with the button and antline removed are unsolvable in the free-aim search (both modes). No completed state has the box off the button.
+- The box reaching the exit room without being put down to free the hands for a shot (the key move). Checked from the points the body reaches: no route completes when every shot fired after the first pick-up is refused while the box rests off the button, nor when every put-down but onto the button is refused. A copy with the island cut to the tile in front of r, where the box can't go down, is unsolvable. From whole tiles, one rules-only route skips it, from a corner of (3, 1) the body can't reach (Checks); the game can't play it.
+- A crossing between the ledge and the exit room, either way, with or without the box. Checked: from the points the body reaches, every crossing joins the island to the ledge or to the exit room. From whole tiles, only that rules-only corner shot joins them.
+- A portal on any face but s, r and b. Checked: the walk sees only those three open, and the solver counts 3 portal wall sides.
+- The door open with nothing on the button, or shut with something on it; the subject in the shut doorway. Checked: every reachable state.
+- The box in the doorway, or destroyed, or sent home (so guideline 65's case never arises). Checked: the box rests on 11 tiles, none the doorway, and no step reports `boxDestroyed`, `carriedBoxDestroyed` or `boxSentBack`.
+- A state from which the chamber can't be finished. Checked: all 1,354 states reachable in play, and all 2,574 the rules reach from whole tiles, can still be finished.
+
+## Guidelines broken on purpose
+
+None.
+
+Weighed, not broken:
+
+- Guideline 127 (`Must`, check each face against every tile): checked at every point of every tile. The one sightline that skips the key move leaves from a point the body can't reach, and shots leave from the body's middle, so no route the game can play uses it.
+- Guideline 49 (take the training wheels off at the end of a run): each part keeps a single plain face, the cue run 1 has used throughout, since more plain faces open dead ends (the first design's variant G). What the chamber drops is 1.3's box beside the door it opens: here the box starts two crossings from its button.
+- Guideline 9 (don't make a refused action look possible): shooting while carrying, which it names, is the lesson here. It is refused the same way each time, and the aim line hides while the box is carried.
+- Guideline 109 (force which portal moves, and which is the way in): the ledge is left only through b, the portal come out of, as in the first design. Under free aim it also sees r at an angle, but r always holds the pair's other end while the subject stands there, since the ledge is reached only through r. So every shot from inside still misses.
+
+## Near misses and wrong tries
+
+None is a dead end: every reachable state can still be finished. Every part is reached only by portal once the subject has left it, and none can be left without a way back. The exit room and the island see their own face, and the ledge sees b from both tiles. A box put down in front of a part's only face, on (1, 1), (7, 1) or (7, 3), keeps the subject in that part until it picks the box up, so it never cuts the subject off from the box.
+
+| # | Wrong try | What the game shows |
+|---|-----------|---------------------|
+| 1 | Stepping right from the start onto the button | The door opens and its antline lights; it shuts on the step off: 1.3 again (played) |
+| 2 | Coming back to the island with the box and shooting at s | The error sound, no shot, no ripple, whichever colour: the lure (played) |
+| 3 | Shooting while carrying the box on the ledge or in the exit room | The same refusal (played on the ledge) |
+| 4 | From the ledge, before picking up the box, aiming at s | A miss ripple on the steel at (4, 2), the aim line stopping there (played, 192° to 199° from where a held key stops the body) |
+| 5 | From the exit room's bottom row, aiming at b | A miss ripple on the steel at (4, 2) (played, 31° to 37° from the corner of (3, 1)) |
+| 6 | Shooting on coming out of a portal, before the body is clear of its wall | The error sound and no shot, as in every chamber; a step on fixes it. The play-through met it on the island when the key was let go at the crossing |
+| 7 | From the island, shooting b with the colour that is on r | r closes, so the island's face holds no portal and the subject can walk into none; shooting r again fixes it |
+| 8 | From the ledge, shooting r | A miss: r already holds the pair's other end |
+| 9 | Carrying the box onto the button | The door opens, held by the subject; the box can go down beside it, and the door shuts on the step off |
+| 10 | Putting the box down facing a ditch or a wall | Refused, with the error sound |
+| 11 | Carrying the box to (5, 1), facing the ditch, and pressing a portal key, then interact (or the other way round) | Both are refused with the same error sound: the shot because the box is carried, the put-down because the ditch is in front. Aiming at a free tile on the island lets the box go down |
+| 12 | Putting the box down in front of r, s or b | It bars the one tile from which the subject can walk into that part's face, so the subject stays in the part until it picks the box up from beside it; nothing outside is cut off |
+| 13 | Walking into a ditch | The body stops at its edge, silently |
+| 14 | Walking into a portal while only one is open | Nothing, silently, as in chambers 1.1 and 1.2 |
+
+## Variants tried
+
+- A: a ditch at (4, 2), so one moat of ditches wraps the island, as the author drew it. Cut on 2026-11-29, the author's call after the checks: under free aim it opened two shots that skipped the key move.
+  - From the ledge, before picking up the box, a shot reached s. The window was 8.2° from where a held key stops the body at the ditch's edge, and 2.6° from the middle of the tile. The box then went from the ledge straight to the exit room (7 moves, 4 portals).
+  - From the exit room's (3, 1), a shot reached b: 4.3° from the corner the body reaches, 1.9° from the tile's middle, and a 0.5° sliver from the button's tile. The pair s and b then joined the exit room and the ledge, and r was never used (2 portals, 8 moves).
+  - Both were played in the real game. The variant had 2,574 states, none dead, but the put-down was only offered, which breached guideline 38 (`Must`) and failed 108 and 128.
+  - Steel at (4, 2) closes both lines in play: the layout above. It is the first design's corner variant E undone again, which with straight shots played the same as steel.
+- The first design and its variants: below.
+
+## Checks
+
+The free-aim search is a scratch script, not in the repo, adapted from chamber 1.2's. It explores every state the rules reach with moves, turns, straight shots and aimed shots sampled every 0.1° from a 9 × 9 grid of points of the subject's tile. It runs in two modes: only the points the body's middle can reach in play (the body kept off walls, ditches and a resting box), or the whole tile (what the rules accept). Unlike chamber 1.2's, it keys each tile's shot outcomes on the door's state and the body's neighbours, since this chamber has a door and a box. It reports the fewest moves and portals, every dead state, and for each floor tile every face it can open a portal on, with the widest window. Run with filters, it checks the key moves.
+
+- Free-aim search, body points: 1,354 states, 2 completed, 0 dead; fewest moves 8 (4 portals), fewest portals 4 (8 moves).
+- Free-aim search, whole tiles: 2,574 states, 6 completed, 0 dead; fewest moves 8 (4 portals), fewest portals 2 (10 moves). The 2-portal route shoots b from (3.94, 1.06), the bottom right corner of (3, 1), with a 5.8° window, and joins the exit room to the ledge. The body's middle can't come within 0.3 of the ditch to the right or the steel below, so it never stands there, and the game can't play this route.
+- Face windows, widest per tile, body points:
+  - s: 25.6° to 104.3° from the exit room, 9.5° to 13.0° from the island, 18.7° from the doorway.
+  - r: 8.3° to 13.0° from the exit room, 27.3° to 104.3° from the island, 12.6° to 15.3° from the ledge.
+  - b: 16.9° to 23.7° from the island, 61.5° to 104.3° from the ledge.
+  - From whole tiles, the only face added is b from (3, 1), 5.8°.
+- Key moves, from the points the body reaches:
+  - Refusing every crossing made while carrying the box: no completion (400 states), so carrying the box through portals is forced.
+  - Refusing shots fired after the first pick-up while the box rests off the button: no completion (408 states).
+  - Refusing every put-down but onto the button: no completion (288 states).
+  - From whole tiles, the first finds no completion either (720 states). The other two complete only by the rules-only corner route (10 moves, 2 portals).
+- Copies, free-aim search, body points, all unsolvable: the box removed (256 states), the button's link and antline removed (1,344), the button and antline removed (1,344), s steel (72), r steel (72), b steel (192), and the island cut to the tile in front of r (232). From whole tiles, all are unsolvable but r steel and the island cut, each solved only by the corner route.
+- `npm run solve -- --baseline --par --max-states=40000000` (straight shots only): 8 moves and 4 portals in both searches, both pars; 17 tiles, 3 portal wall sides, key 18 bits. Its routes are the intended one.
+- The first design under free aim (from git, the same search): see below.
+- Engine checks:
+  - `npm run smoke:engine` and `npm run chamber:check` pass.
+  - `npm run random:walk` passes: 100,000 steps with 13 completions, and 20,000 with aimed shots, 2 completions.
+  - `npm run replay:check` and `npm run solver:check` fail on this chamber only, for want of a recorded solution.
+- Played through in the real game, on this layout: headless Chrome via Playwright, a throwaway profile, the dev server on a port of its own, a 1600 × 900 window, sound muted, held keys, pointer aim and mouse clicks. No error or warning in the console.
+  - The intended route, with wrong tries 1, 3 and 2 on the way, completed the chamber: 10 moves (two from the step on and off the button) and 4 portals. The refused shots gave the error sound with no ripple and no aim line, and the shot at s from (7, 1) flew over the box on (6, 1).
+  - The two shots variant A allowed now miss. From the corner of (3, 1) the body reaches, (3.7, 1.3), blue at 31°, 33°, 35.4° and 37°: each a miss ripple on the bottom face of the steel at (4, 2), no portal. From the ledge at (7.5, 3.3), before the pick-up, blue at 192°, 194°, 195.5°, 197° and 199°: each a miss ripple on the east face of the steel at (4, 2), no portal.
+  - On variant A, before the fix, the same harness played both shortcuts to completion (7 moves, 4 portals; and 10 moves, 2 portals).
+- An independent check (a fresh agent with only the file and the plan's entry, no notes) ran on variant A. It named the key step as the put-down on the island to re-shoot s. Its counts matched the search here: 2,574 states with aimed shots and 1,354 with straight shots only, 0 dead in every mode, no refused crossing, and the box never destroyed or sent home. With aimed shots it found 7 moves and 4 portals, or 2 portals and 8 moves. Forbidding crossings while carrying left no route in any mode, while forbidding any shot after the first pick-up still completed in 7 moves. Its findings, answered:
+  - Two aimed shots skipped the put-down, both over the ditch at (4, 2). From the ledge before the pick-up, 8° from (7.5, 3.3); from (3, 1) onto b, about 2.9° from (3.7, 1.5) and 4.3° from (3.7, 1.3). It verified the fix, steel at (4, 2): only straight-shot routes remain (8 moves, 4 portals), the put-down is forced and no state is dead. Fixed: the author chose that steel, and the search here confirms it from the points the body reaches.
+  - Slivers: aimed at the middle of b from (3.7, 1.5), the shot clipped the steel corner at (5, 3) by about 0.2°. From the button's tile, a 0.1° to 0.8° sliver from its bottom right corner gave the 2-portal route. Both are gone with the steel at (4, 2).
+  - Guideline 40 is decided: lines through the open doorway reach only the steel at (1, 3), (1, 4), (3, 3) and (3, 4), or leave by the open exit. Agreed, and unchanged by the fix.
+  - Guidelines 59 and 60, 64 and 65, 67, 78 and 79 hold. Agreed.
+  - Guideline 108 said 1.4 forces the put-down to shoot, untrue of variant A; with the fix it is true again, and the line says so. Guidelines 78 and 109 cite 1.4's ledge as a part that sees only the face it was entered by, which holds in neither design under free aim, since the ledge sees r at an angle. Done: both now cite the first design while shots flew only along rows and columns.
+  - The shot at s from (7, 1) passes over the box put down on (6, 1): legal, and it is step 6 of the intended route (played).
+
+## Playtests
+
+| # | Who | Date | What the run shows |
+|---|-----|------|--------------------|
+
+## First design (2026-11-23 to 2026-11-29)
+
+Built for tile-by-tile movement and straight shots, and kept by the author on 2026-11-23, their cold run its recorded solution (deleted with this redesign). Replaced on 2026-11-29 by the layout above. Its full notes are in git history (`docs/spoilers/chamber_4.md` before 2026-11-29); what the handbook and other notes still cite is kept here.
+
+9 × 5, the same three parts and faces, with the subject starting on the island under the box and the button one tile further right, at (3, 1):
 
 ```
 y4  ■ ■ E ■ ■ ■ ■ W ■
@@ -21,128 +202,27 @@ y0  ■ ■ ■ ■ ■ ■ ■ ■ ■
     0 1 2 3 4 5 6 7 8
 ```
 
-`■` steel, `W` plain wall, `~` open ditch, `S` the subject's start (facing up), `o` the button, `b` the box, `D` the door (linked to the button, so it starts closed), `E` the exit (open).
+The island saw all three faces (s and r along the bottom row, b up its right column). The exit room saw s and r, and the ledge, along its rows and columns, saw only b, the face it was entered by. So the ledge was left only through the portal the subject came out of, and every shot from inside it missed. The catch: the pair that fetched the box brought it back only to the island, where the subject, which can't shoot while carrying it, put it down, shot s, picked it up and crossed. The solver found 8 moves and 3 portals. All 1,318 reachable states could be finished, all 916 reached without the turn key could be finished without it, and refusing every shot while the box rested on the island, or every put-down but onto the button, left no completion.
 
-The faces, named in the rest of these notes: **s**, the east face of (0, 1), the exit room's only face; **r**, the west face of (8, 1), the island's only face; **b**, the south face of (7, 4), the ledge's only face. The island sees all three (s and r along the bottom row, b up its right column); the exit room sees s and r; the ledge sees only b.
+Under free aim, it still worked in play. Run through the free-aim search from git, from body points: the same 1,318 states, none dead, 8 moves and 3 portals. Refusing shots after the first pick-up while the box rested off the button left no completion, and so did refusing every put-down but onto the button. Its ledge also saw r at an angle (12.6° to 15.3°), which was harmless: r held the pair's other end whenever the subject stood there, and the steel at (4, 2) kept s out of the ledge's sight and b out of the exit room's. Only from whole tiles did the rules reach b from the exit room: from the bottom right corner of (3, 1), at (3.94, 1.06), with 5.8°, a point the body can't reach. That gave 2,490 states, none dead, and a 12-move route with no put-down, which the game can't play.
 
-## Idea
-
-The ledge sees no face of the exit room and the exit room none of the ledge, so the portal pair that fetches the box brings it back only to the island, and the subject, which can't shoot while carrying it, puts the box down on the island, shoots the exit room's face, picks the box up again and crosses.
-
-From the idea pool, where it was sketched before run 1's teach chambers (guideline 51) as "the box beyond the ditch": the box out of reach beyond a ditch, the button and its door on the other side, and the catch that the portal keys don't shoot while a box is carried. The sketch's worry was that the pair that brought the subject to the box would also take it back with the box, so the catch would never bite; its answer was two islands in a row, the box on the second. Built, that line becomes this L (shots fly over ditches, so a straight line lets the box's island see the button's side), and the subject starts on the middle part rather than beside the button, which saves a crossing that only repeats chamber 1.1 (variant C). The pair that fetches the box still takes it back, but only to the island, which isn't where the button is.
-
-The sketch, as it stood in the idea pool:
+The sketch it was built from, as it stood in the idea pool:
 
 > **Run 1, chamber 4: the box beyond the ditch** (combine). The button, and the door it opens on the way to the exit, are on the subject's side; the box lies beyond a ditch, reached only by portal. The catch: carrying the box, the subject must cross by a portal it hasn't placed yet, and the portal keys don't shoot while a box is carried, so it puts the box down, shoots, picks it up and crosses (or places that portal before picking the box up). The lure: walk to the box, pick it up, head back. The layout must keep the portal pair that brought the subject over from being the way back with the box, or the catch never bites: portals work both ways, a carried box crosses with the subject, and run 1 has no arrow or switched wall to shut that way. One way with run 1's elements alone: the far side is two islands split by a second ditch, the box on the second, whose only face that takes portals is in line only from the first, so reaching the box moves one end of the pair and the subject's side is out of reach until a new shot. Plants: crossing and shots over a ditch (chambers 1 and 2), a box on a button (3). _Check:_ guideline 78 (a face to shoot back from), guideline 79 (a tile beyond the ditch to put the box down), guideline 40 (what the button's tile sees through the open door), guideline 66 (a run-up to the button, since turning in place is taught only in run 3), guideline 102 (no route brings the box back through the pair that brought the subject to it; check with `--par` or by hand, since `--solvable` misses routes that put a box down to shoot).
 
-## Purpose
+Its variants, all built for straight shots:
 
-Teaching, as run 1's combine: the box carried through portals, twice, and the portal keys refused while it is carried, met at the one moment that needs a shot, with the answer (put the box down, shoot, pick it up) the only way on. It puts together 1.1's crossing over a ditch, 1.2's move of sending the portal left behind on to the next part, and 1.3's box on the button.
-
-Gem, a gentle one: one key step, the put-down on the island to free the hands for the shot at s, with a short route around it.
-
-## Intended route
-
-1. Step right to (7, 1). Shoot one colour at r (facing right), then walk up into the ditch to face up and shoot the other colour up the column, over the ditch, onto b.
-2. Walk right into r; come out on the ledge at (7, 3), facing down. Walk left into the box, which turns the subject to face it, and pick it up.
-3. Walk up into b; come out of r onto (7, 1), facing left across the ditch towards s, carrying the box.
-4. Put the box down in front, on (6, 1); shoot the colour that is on b left, over the box, the ditch and the exit room, onto s; pick the box up again.
-5. Walk right into r; come out of s onto (1, 1), facing right. Step right to (2, 1), facing the button, and put the box down on it: the door opens and its antline lights.
-6. Walk up three times, through the door and out through the exit.
-
-Either colour can go on either face, and either face of the first pair first (guideline 31). On the island the box can go down on either side of the subject: from (7, 1) or (5, 1) onto (6, 1), or from (6, 1) onto either end, each without the turn key, and the shot at s flies over it wherever it lies. Solver: 8 moves and 3 portals, both the fewest; its routes are this one.
-
-## Lure and where the player should get stuck
-
-The box is the first thing in view: the subject starts right under it, across the ditch, facing it, and the obvious plan is to fetch it and carry it to the button. The trip out works with one portal on the island's face and one on the ledge's. The trip back works too, through the same pair, and lands the subject on the island carrying the box, facing the exit room, with s in line. The natural next press is a shot at s: refused, with the error sound and no ripple, whichever key and whichever way. That is the lure (guideline 3): a plan built from real rules that walks the player into the catch, and fails at once and plainly (guideline 4), with the error sound and nothing on the wall where every earlier shot opened a portal or left a ripple, right where the answer is.
-
-Where the player should get stuck: on the island, carrying the box, working out that the hands must be free to shoot, and that the box can go down right there and come back up after the shot. The shot flies over the box put down in front; a player who shot from the start, straight up over the box on the ledge, has already seen a shot pass a box.
-
-A player who thinks ahead meets the same catch from the other end: two portals can't hold the way to the ledge and the way to the exit room at once, and the ledge sees no face of the exit room, so the shot at s can come only after the box is on the island. So the refused shot itself isn't forced: a player who puts the box down before shooting never hears it. What every route forces is putting the box down on the island to re-aim.
-
-A player who visits the exit room first (s and r are in line from the island) meets 1.3's button again, and comes back through the same pair; nothing is lost.
-
-## Restrictions
-
-| # | Restriction | What it blocks |
-|---|-------------|----------------|
-| 1 | The ditch tile between the exit room and the island, and the ditch row between the island and the ledge | Walking between the parts: every trip is a crossing |
-| 2 | The L: the ledge over the island, the exit room beside it, so the ledge's rows and columns miss every wall of the exit room and the exit room's miss every wall of the ledge | A pair joining the ledge and the exit room, and so a trip with the box that needs no new shot: the key move. The room's shape does this, not steel (guideline 7): the copy with every wall plain still can't be finished without a shot fired while the box rests on the island |
-| 3 | One plain face per part, every other wall steel | A box left on the tile in front of a part's only face sealing that part off (guideline 67): with one face per part, the subject can leave a part only from that tile, so it can't leave while the box is there. The copy with every wall plain has 3,192 states that can't be finished, the box resting in front of s or r while the subject is out of that part (variant G) |
-| 4 | The island three tiles wide | Nothing: from any of its tiles a carried box goes down within one step, without the turn key (guideline 66), including after a held key has turned the subject up on coming out of r. Two tiles wide, a player without the turn key could face a free tile there only on coming out of r (variant B) |
-| 5 | The button on the exit room's bottom row, two tiles from s's tile | Nothing: the subject comes out of s facing its way, and one step on faces it from the tile beside it; the two tiles before it are its run-up (guideline 66), and its only one, since above it is a tile and then steel |
-| 6 | The door right in front of the exit, in the exit room's top wall, off every line the button's tile sees | The shot through the open door (guideline 40, below), and stepping off the button onto the door's tile (guideline 59) |
-| 7 | The exit room two rows tall | Nothing: room to walk round after carrying the box onto the button, and a room, not a corridor, around the door |
-| 8 | The subject's start under the box, facing it | Nothing: the first shot, before any step, flies over the box and lands on steel one column off b: the near miss that points at the column (guideline 4, as in chambers 1.1 and 1.2), and the box shown passing a shot |
-
-Guideline 40, the shot through the open door: a cheat here, and nothing is left for it to hit. The button's tile sees neither the door's column nor its row, and from the door's column the line through the open doorway runs on out through the open exit. The walls beside a door or the exit take no portal, so no face past the door can hold one, whatever it is made of.
-
-## Facts that must never be possible
-
-- Reaching the exit without the box resting on the button. Checked: copies with the box removed, with the button's link and its antline removed, and with the button and its antline removed are unsolvable from `--par` and `--baseline`; the state walk finds no completion without the box on the button.
-- The box reaching the exit room without being put down on the island and a shot fired while it rests there (the key move). Checked: the walk, refusing every shot while the box rests on the island, reaches no completion; refusing every put-down but onto the button reaches none either; a copy with the island cut to the one tile in front of r, where the box can't go down, is unsolvable from `--par` and `--baseline`.
-- A crossing between the ledge and the exit room, either way, with or without the box. Checked: the walk; every crossing joins the island to the ledge or to the exit room.
-- A portal on any face but s, r and b. Checked: the solver counts 3 portal wall sides; the walk sees only those three open.
-- The door open with nothing on the button, or shut with something on it; the subject in the shut doorway. Checked: every reachable state.
-- The box in the doorway, or destroyed, or sent home (so guideline 65's case never arises). Checked: the walk; the box rests on 11 tiles, none the doorway, and no step reports `boxDestroyed`, `carriedBoxDestroyed` or `boxSentBack`.
-- A state from which the chamber can't be finished, and, for a player who never holds the turn key, a state reached without it that can't be finished without it. Checked: all 1,318 reachable states can still be finished, and all 916 reached without the turn key can be finished without it.
-
-## Guidelines broken on purpose
-
-- Guideline 4 (a near miss): the start's first shot lands one column off b, on steel beside it. Here the near miss is the clue, as in chambers 1.1 and 1.2, and the game shows the reason at once: a ripple on steel, beside the plain face.
-
-Weighed, not broken:
-
-- Guideline 49 (take the training wheels off at the end of a run): each part keeps a single plain face, the cue run 1 has used throughout, since more plain faces open dead ends here (restriction 3). What the chamber drops is 1.3's cue of the box beside the door it opens and the button in front of the start: here the box starts two crossings from its button, out of sight of any face of the exit room. The independent check agreed: nothing else is dropped at the end of the run, and keeping the faces few follows guideline 75.
-- Guideline 9 (don't make a refused action look possible): shooting while carrying, which it names, is the lesson here, and is refused the same way each time, with the error sound and no ripple.
-
-## Near misses and wrong tries
-
-None is a dead end: every reachable state can still be finished, without the turn key too, and there is no one-way step. Every part is reached only by portal once the subject has left it, and none can be left without its way back: s and r are in line from the island, r from the exit room, and from the ledge, which sees only b, the pair the subject came by always stands, since nothing on the ledge can move either end. A box put down in front of a part's only face (on (1, 1), (7, 1) or (7, 3)) keeps the subject in that part until it is picked up, so it never cuts the subject off from the box.
-
-| # | Wrong try | What the game shows |
-|---|-----------|---------------------|
-| 1 | Shooting from the start, facing up | The shot flies over the box and leaves a miss ripple on steel at (6, 4), beside b |
-| 2 | Coming back to the island with the box and shooting at s | The error sound, no shot, no ripple, whichever colour: the lure |
-| 3 | Shooting while carrying the box on the ledge or in the exit room | The same refusal |
-| 4 | From the island, shooting b with the colour that is on r | The portal leaves r, so no portal stands on the island's face and the subject can walk into none; shooting r again fixes it |
-| 5 | Visiting the exit room first and stepping on the button | The door opens, its antline lit, and shuts on the step off: 1.3 again. Back through s to the island |
-| 6 | Carrying the box onto the button | The door opens, held by the subject. Interact there is refused with the error sound, since the subject faces the ditch (come along the bottom row) or the bottom wall (come down from the top row); in 1.3 the box went down beside the button instead. The door shuts as the subject steps off with the box still in hand. Coming back at it along the bottom row from two tiles away (left, left, right) faces it again, and the box goes down; the game run stepped up off it and came round by the top row (up, left, left, down, right) |
-| 7 | Holding the key that crosses back from the ledge | A repeat after the crossing turns the subject up, facing the ditch, where the put-down is refused with the error sound. One step left faces a free tile on the island, and the box goes down there |
-| 8 | Putting the box down facing a ditch or a wall | Refused, with the error sound |
-| 9 | Putting the box down in front of r, s or b (b's tile only with the turn key) | It bars the one tile from which the subject can walk into that part's face, so the subject stays in the part until it picks the box up from beside it; nothing outside is cut off |
-| 10 | On the ledge, shooting anything but b | A miss ripple on steel; the other colour at b misses too, since a face holds one portal |
-| 11 | Walking into a ditch | The subject stops facing it, silently |
-| 12 | Walking into a portal while only one is open | Nothing, silently, as in chambers 1.1 and 1.2 |
-| 13 | Carrying the box to (5, 1), facing the ditch, and pressing a portal key, then interact (or the other way round) | Both are refused with the same error sound: the shot because the box is carried, the put-down because the ditch is in front. It muddies what the sound meant (guidelines 4 and 9), and this is the first chamber with a box beside a ditch, so a player may try to fill the ditch with it. It recovers at once: one step right faces a free tile on the island |
-
-## Variants tried
-
-- A: the button on the exit room's top row, at (3, 2) (8 moves). Cut: its run-up runs along the top row while the subject comes out of s on the bottom row, so the way out of the portal doesn't point at the button.
-- B: the island two tiles wide (8 × 5, 8 moves). Cut: in a room two tiles long, stepping towards the other tile moves onto it, so a player without the turn key faces a free tile there only on coming out of r; 12 states reached without the turn key can't be finished without it.
-- C: the sketch's order, the subject starting in the exit room (8 moves, 4 portals). Cut: the first crossing only repeats chamber 1.1, the catch comes later (guideline 34), and a restart replays more (guideline 33).
-- D: the ledge three tiles wide, a tidy 3 × 3 block with the island and the ditch (8 moves). Cut: a ledge tile no route uses (convention 6).
-- E: the corner at (4, 2) a ditch, so one moat wraps the island (8 moves, the same states). Not chosen: kept the look of chamber 1.2's first design, a ditch per gap and a steel corner, which reads as three parts, not one island in a moat.
-- F: the box on the subject's side and the button beyond one ditch, chamber 1.1's two rooms (9 × 6, 7 moves, 2 portals). Cut: a player who shoots before picking the box up never needs a free hand again; the walk finishes it with the box put down only on the button.
-- G: every wall plain, to take the training wheels off (guideline 49; 8 moves, 3 portals). Cut: the key move still holds (restriction 2), but 3,192 states can't be finished: a box left in front of s or r while the subject leaves that part by another face seals it off; and 2,542 states reached without the turn key can't be finished without it.
-- Not built: the sketch's two islands in a straight line from the button's side. Shots fly over ditches, so along a straight line the box's island sees the button's side; stepping the islands off the line gives this L.
-
-## Checks
-
-- `npm run solve -- --baseline --par --max-states=40000000`: 8 moves, 3 portals, both searches (the reference search keeps 1,096 states for fewest moves and 940 for fewest portals); 3 portal wall sides; key 18 bits. `--solvable` finds 10 moves and 3 portals, since its limited box drops allow a put-down in front of a portal.
-- Copies with the box removed, with the button's link and its antline removed, with the button and its antline removed, with s, r or b steel, and with the island cut to the tile in front of r (the key move made impossible): all unsolvable from `--baseline` and `--par`. The copy with every wall plain: 8 moves and 3 portals; with the box removed too, unsolvable.
-- Every reachable state (1,318, two completed) explored through the rules' step: each can still be finished, and none breaks a fact above. The same walk with the turn key never pressed (916 states) finishes from each. Refusing every shot while the box rests on the island (340 states), every step from a state with the box resting there (268), or every put-down but onto the button (252) reaches no completion. On the copy with every wall plain, the walk finds the dead states of variant G, so the check can fail.
-- `npm run chamber:check`, `npm run smoke:engine` and `npm run random:walk` pass (the walk: 100,000 steps, 16 completions). `npm run replay:check` and `npm run solver:check` fail on chambers 3 and 4 only, for want of a recorded solution.
-- Played through in the real game (headless Chrome, a throwaway profile, the dev server on a port of its own, sound muted), each run completing the chamber with no console error:
-  - The intended route, with the start's shot and the refused shot on the island on the way (8 moves, 3 portals).
-  - Wrong tries 5, 3 (on the ledge), 2 and 6, with the recovery from 6, then the exit.
-- An independent check (a fresh agent with only the file and the plan's entry, no notes) found no `Must` breached, no shortcut and no dead end. It walked 1,318 states with the turn key and 916 without, none of them unfinishable either way. Its copy with the box removed is unsolvable in all four searches. Forbidding crossings while carrying leaves the exit out of reach, and so does forbidding every put-down but onto the button: a route needs at least two put-downs. A copy with the ditch tile at (4, 1) made floor gets a 2-portal route with no put-down to shoot, so that ditch is load-bearing. Guideline 40 holds: the button doesn't line up with the door, and a shot through the door leaves by the exit. It flagged wrong try 13 (the same error sound for two refusals), that nothing is dropped at the end of the run (guideline 49, weighed above), and that the refused shot isn't forced, only the put-down to re-aim (the lure section); all three were accepted with no change to the layout.
-
-## Playtests
+- A: the button on the exit room's top row, at (3, 2). Cut: the way out of s didn't point at it.
+- B: the island two tiles wide (8 × 5, 8 moves). Cut: in a room two tiles long, stepping towards the other tile moves onto it, so a player without the turn key faced a free tile there only on coming out of r. 12 states reached without the turn key couldn't be finished without it: the walk of every state found them (guideline 104).
+- C: the sketch's order, the subject starting in the exit room (8 moves, 4 portals). Cut: the first crossing only repeated chamber 1.1, the catch came later (guideline 34), and a restart replayed more (guideline 33). The redesign starts there again, at the author's call.
+- D: the ledge three tiles wide. Cut: a ledge tile no route used (convention 6).
+- E: the corner at (4, 2) a ditch, so one moat wraps the island (8 moves, the same states with straight shots). Not chosen then, for the look of three parts. The redesign's drawing took it again; under free aim it opened two shortcuts, so it was cut again (Variants tried, A).
+- F: the box on the subject's side and the button beyond one ditch (7 moves, 2 portals). Cut: a player who shot before picking the box up never needed a free hand again.
+- G: every wall plain, to take the training wheels off (guideline 49; 8 moves, 3 portals). Cut: the key move still held, but 3,192 states couldn't be finished. A box left in front of s or r while the subject left that part by another face sealed it off (guideline 67). And 2,542 states reached without the turn key couldn't be finished without it.
 
 | # | Who | Date | What the run shows |
 |---|-----|------|--------------------|
-| 1 | The author, cold | 2026-11-23 | The intended route with no wasted press: right, blue onto r, up (a turn at the ditch), orange onto b, through r onto the ledge, the box picked up, back through b, the box put down on the island at once, orange moved from b to s, the box picked up again, through r, the box onto the button from (2, 1), then up three times out through the exit (8 moves, 3 portals, both the fewest). No shot missed, so the near miss beside b never fired: the third chamber with shots in a row where the author never shot steel. They put the box down before any shot, so the refused shot (wrong try 2, the lure) never sounded, the case the lure section says isn't forced. Blue was the way in twice and orange once, the way back from the ledge, which its single face forces in every route, so chamber 1.2's lesson that either portal can be the way in is met here. Recorded as `chamber_4.solution.json`; kept |
+| 1 | The author, cold | 2026-11-23 | The intended route with no wasted press: right, blue onto r, up (a turn at the ditch), orange onto b, through r onto the ledge, the box picked up, back through b, the box put down on the island at once, orange moved from b to s, the box picked up again, through r, the box onto the button from (2, 1), then up three times out through the exit (8 moves, 3 portals, both the fewest). No shot missed, so the near miss beside b never fired: the third chamber with shots in a row where the author never shot steel. They put the box down before any shot, so the refused shot (the lure) never sounded, the case the lure section said isn't forced. Blue was the way in twice and orange once, the way back from the ledge, which its single face forced in every route, so chamber 1.2's lesson that either portal can be the way in was met here. Recorded as `chamber_4.solution.json`; kept |
 | 2 | A friend, cold | 2026-11-23 | Played it through with the rest of run 1 and was fine with it: nothing confused them, by the author's account. Their route wasn't recorded |
 
-Lesson (guideline 107): none for the handbook yet. The author knows the rules, so their run skipping the refused shot says little about players who don't; what friends do on the island in step 3.6 will. A friend's cold play (row 2) raised no confusion, but with no route recorded it doesn't show whether they met the refused shot.
+Lesson (guideline 107): none for the handbook. The author knows the rules, so their run skipping the refused shot said little about players who don't. A friend's cold play raised no confusion, but with no route recorded it doesn't show whether they met the refused shot.

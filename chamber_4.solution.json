@@ -1,0 +1,85 @@
+{
+    "chamberHash": "323abbbe",
+    "actions": [
+        "right",
+        "right",
+        {
+            "shot": "blue",
+            "x": 3.7,
+            "y": 1.5,
+            "angle": 0.007788004534631632
+        },
+        "turnLeft",
+        {
+            "shot": "orange",
+            "x": 3.7,
+            "y": 1.5,
+            "angle": -3.1214503337135104
+        },
+        "left",
+        "left",
+        "left",
+        "turnUp",
+        {
+            "shot": "blue",
+            "x": 7.083593750000002,
+            "y": 1.5,
+            "angle": 1.428700658196963
+        },
+        "turnRight",
+        {
+            "shot": "orange",
+            "x": 7.083593750000002,
+            "y": 1.5,
+            "angle": 0.6822268288903444
+        },
+        {
+            "shot": "orange",
+            "x": 7.083593750000002,
+            "y": 1.5,
+            "angle": 0.04740349482534339
+        },
+        "turnUp",
+        "right",
+        "turnUp",
+        "turnDown",
+        "turnLeft",
+        "interact",
+        "up",
+        "turnUp",
+        "left",
+        "turnUp",
+        "turnRight",
+        "turnDown",
+        "turnLeft",
+        "interact",
+        {
+            "shot": "blue",
+            "x": 6.883593750000001,
+            "y": 1.5,
+            "angle": -3.1170253087584197
+        },
+        "turnRight",
+        "turnLeft",
+        "interact",
+        "turnRight",
+        "right",
+        "right",
+        "interact",
+        "up",
+        "turnRight",
+        "right",
+        "turnDown",
+        "turnLeft",
+        "up",
+        "turnLeft",
+        "turnUp",
+        "up"
+    ],
+    "expected": {
+        "completed": true,
+        "moves": 14,
+        "portals": 5,
+        "finalHash": "7232a01b"
+    }
+}
