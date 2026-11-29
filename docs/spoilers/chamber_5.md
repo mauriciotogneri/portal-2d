@@ -1,16 +1,139 @@
-# Chamber 5 (run 2, chamber 2.4, the run's only chamber)
+# Chamber 5 (run 2, chamber 2.4)
 
 Spoilers: the author reads this only after playing the chamber cold.
 
-Status: kept by the author on 2026-11-23, their cold run its recorded solution. File: `src/chambers/chamber_5.json`, fifth in the play order; permanent id 5. It was built as 2.4, the last of four, with id 8; the other three, 2.1 to 2.3 (ids 5 to 7), were cut on the same play (the idea pool, "Cut drafts"), so it is now run 2's only chamber and comes straight after chamber 1.4, and it took id 5, the id after the last chamber's, so none is skipped (the author's rule, 2026-11-23; `AGENTS.md`, "Chambers"); the cut drafts' ids were never deployed.
+Status: redesigned for free aim on 2026-11-29 from a layout the author drew, so the author's play won't be cold. The redesign also takes in the lesson of chamber 3.1 (id 6), cut the same day at the author's call ("the idea was to include chamber 6 lesson into and remove chamber 6"; the idea pool, "Cut drafts"). Checked, and played through in the real game, on 2026-11-29 (Checks); it awaits the author's play and verdict, and their run as its recorded solution. File: `src/chambers/chamber_5.json`, fifth in the play order; permanent id 5, kept from the first design (below), so stored progress and best times carry over. The first design's recorded solution was deleted with the redesign. The first design was built as 2.4, the last of four, with id 8; the other three, 2.1 to 2.3 (ids 5 to 7), were cut on the author's first play (the idea pool, "Cut drafts"), and it took id 5, the id after the last chamber's (`AGENTS.md`, "Chambers").
 
 ## Entry
 
-Run 2, its only chamber, a combine, built as 2.4. Elements: a box, a button, a door, ditches. The player knows run 1 (when it was designed, 2.1 to 2.3 too; see Purpose). It should teach that a door shutting closes no portal, and that either portal can be the way in. Hint: none.
+Run 2, its only chamber, a combine, built as 2.4. Elements: a box, a button, a door, ditches. The player knows run 1. It should teach that a door shutting closes no portal, and that either portal can be the way in; and, since the redesign, chamber 3.1's lesson: a box bars its tile, so a box for a button in a one-tile passage goes down on it from beyond, the subject facing back. Hint: none.
 
 ## Layout
 
-10 × 5. The room (4 × 3, left), where the subject starts in the bottom right corner, beside the door's wall, with the button in its middle row, two tiles in from the door; every wall of the room is plain. The door (5, 2) is in the room's right wall, which is steel. Past it, the far side: (6, 2) and (6, 3), with the exit (6, 4) above them. Then a ditch column (x = 7), and past it the pocket: the landing (8, 2), in front of the pocket's face **P**, the west face of (9, 2), and the box (8, 1) below the landing. Every wall right of the room is steel but P. An antline runs from the button right into the door.
+10 × 5. The room (2 × 3, left), where the subject starts in its left column's middle, facing right along the middle row. From the room's middle row a one-tile corridor runs right: the button (3, 2), the floor tile **T** (4, 2) past it, then the door (5, 2). Past the door, the far side, a column of three tiles (6, 1) to (6, 3), with the exit (6, 4) above it. Then a ditch column (x = 7), and past it the pocket, (8, 1) to (8, 3): the landing (8, 2), in front of the pocket's face **P**, the west face of (9, 2), with the box (8, 1) below the landing. The room's walls are plain; every other wall is steel but P. An antline runs from the button right into the door.
+
+```
+y4  W W W # # # E # # #
+y3  W . . # # # . ~ . #
+y2  W S . o T D . ~ . P
+y1  W . . # # # . ~ b #
+y0  W W W # # # # # # #
+    0 1 2 3 4 5 6 7 8 9
+```
+
+`W` plain wall, `P` the pocket's face (a plain wall), `#` steel, `~` open ditch, `S` the subject's start (facing right), `o` the button, `T` floor past the button, `b` the box, `D` the door (linked to the button, so it starts closed), `E` the exit (open).
+
+The room sees past its walls only along the corridor and through the open door, over the far side, the ditch and the landing to P. The pocket sees P and, with the door shut, nothing else that takes a portal. T's only open sides are the button and the door, so the subject reaches it only over the button.
+
+## Idea
+
+The first design's (below): the box lies in a pocket beyond the door and a ditch, and the pocket's only face is in line only through the doorway held open from the button, so the subject holds the door itself, shoots through it onto that face, steps off (the door shuts, the portal stays), crosses, and brings the box back through the same pair, walking into the colour it came out of.
+
+The redesign, the author's drawing, narrows the button's side to a one-tile corridor, so a box put on the button from the room bars the only way to the door. The box must be carried over the button to T and put down on it from there, facing back: chamber 3.1's move. Both key moves sit on the corridor: the shot from the button, and the put-down from T.
+
+## Purpose
+
+Combine, and the run's end: a door held open by the subject itself as a window, which takes the training wheels off (guideline 49); the pocket left through the colour come out of (1.4); carrying the box through portals (1.4); landing in front of a face beyond a ditch (1.1 to 1.4); and, since the redesign, a box barring its tile, put down on its button from beyond, which chamber 3.2 then builds on (its parking, `chamber_7.md`). Every route makes all three lessons happen: the door shuts as the subject steps off the button with the portal on P; the pocket is entered through the room's portal and left through P's, so the subject walks into both colours; and the box goes down on the button from T.
+
+Flow, by the merge: two key steps, the shot from the button through the door it holds open and the put-down from T, with a short, plain route around them.
+
+## Intended route
+
+1. Walk right onto the button: the door opens, its antline lit, with P straight ahead along the corridor.
+2. Shoot one colour through the open door, over the far side, the ditch and the landing, onto P.
+3. Step back left off the button, to (2, 2): the door shuts, the portal on P stays. Shoot the other colour onto a wall of the room, say the left one (0, 2).
+4. Walk into it; come out on the landing (8, 2), facing left. Face the box below and pick it up.
+5. Walk right into P, the colour come out of; come out in the room.
+6. Carry the box right over the button (the door opens, held by the subject) to T (the door shuts as the subject steps off). Face back and put the box down on the button: the door opens.
+7. Walk right through the door to the far side, and up out through the exit.
+
+Either colour can go on either face, and the room's portal on any wall of the room. Solver (straight shots): 13 moves and 2 portals, both the fewest; every route it finds ends with the put-down from T.
+
+## Lure and where the player should get stuck
+
+Two lures. The first design's: stepping off the button shuts the door, as in chamber 1.3, and the box is out of reach beyond the door and the ditch; P is in view only from the button. Here the start faces the corridor, so the first walk right lands on the button with the door open and P straight ahead: the first design moved its start off this line (its restriction 9, variant B), but under free aim the shot is one move of the mouse away wherever the subject stands on the button, and the author's drawing keeps the start in line.
+
+The second is chamber 3.1's: run 1's habit, box to button from the near side (chamber 1.3). Carried back and put down on the button from (2, 2), the box opens the door and bars the corridor, the door standing open beyond a box the subject can't pass (guideline 67). Interact picks it up again.
+
+Where the player should get stuck: seeing that the subject can hold the door open itself and shoot through it, trusting that the portal stays when the door shuts, and then seeing that the box must go down on the button from T, facing back.
+
+## Restrictions
+
+| # | Restriction | What it blocks |
+|---|-------------|----------------|
+| 1 | The ditch column | Walking between the far side and the pocket: from the pocket straight to the exit, skipping the box on the button |
+| 2 | The corridor's, the door's and the far side's walls steel | A face past the door that the subject, through the open door, could put a portal on and then carry the box past the door by (guideline 111; the first design's variant A), and a face beside the corridor or T that a portal could bring the subject out by, past the button, skipping the put-down from T |
+| 3 | The pocket's walls steel but P | A second face in the pocket, or one over the ditch, that one wrong shot would strand the subject by (guideline 78), and any face on the far side in line from the pocket, which would skip the door |
+| 4 | The button in the one-tile corridor, on the door's row | The shot through the door (guideline 40), and the put-down from T: a box on the button bars the only way to the door. A copy with the button's link removed is unsolvable |
+| 5 | T between the button and the door | The put-down from beyond needs a tile past the button; and with the button beside the door, stepping off it onto the door would shut it under the subject (guideline 59) |
+| 6 | The box beside the landing, not on it | A box start in front of P would refuse the first crossing (guideline 67) |
+| 7 | The exit off the door's row | The door's line running out through the exit, which would leave nothing to hit |
+| 8 | The room's walls plain | Nothing: the room sees past its walls only through the corridor and the door (guideline 49) |
+| 9 | Floor at (6, 1) and (8, 3), steel in the first design | Nothing: neither tile is beside a face that takes portals, and the walks with and without them reach no dead state and no shortcut (Checks) |
+
+## Facts that must never be possible
+
+- Reaching the exit without the box on the button. Checked: copies with the box removed, with the button's link and its antline removed, and with P steel are unsolvable in the free-aim walk.
+- Finishing without a shot from the button. Checked: the walk that refuses every shot from the button reaches no completion (1,824 states).
+- Finishing without the put-down from T. Checked: the walk that refuses interact on T reaches no completion (20,280 states).
+- The box on the far side or in the doorway, destroyed or sent home; the subject in the shut doorway. Checked: in every reachable state the box rests only on the room's 6 tiles, the button, T or the pocket's 3 tiles, or is carried, never absent, and the subject is never in a shut doorway.
+- A state from which the chamber can't be finished. Checked: all 21,456 reachable states can still be finished, with aimed shots from the points the body reaches or from the whole tile.
+
+## Guidelines broken on purpose
+
+- 11 (one key move): two key moves, the shot from the button and the put-down from T, by the author's merge of chamber 3.1 into this chamber.
+- 24 (first contact is forced, safe and unambiguous): chamber 3.1's move, a box put down on its button from beyond, was its own teach; here it is first met in a combine with the run's other key move.
+
+Guideline 40's shot through an open door from the button is the lesson here, not a break.
+
+## Near misses and wrong tries
+
+None is a dead end: every reachable state can still be finished. While the door is shut the pocket's pair always stands with the subject in it, since nothing in the pocket can move either end but P itself; once the box holds the door open, a shot left from the pocket reaches the room's left wall over the box, and P can be shot again from the landing.
+
+| # | Wrong try | What the game shows |
+|---|-----------|---------------------|
+| 1 | Shooting along the corridor from the room, or from T, while the door is shut | A miss ripple on the shut door |
+| 2 | Walking past the button to T without the box | The door shuts as the subject steps off the button; nothing past T but the shut door |
+| 3 | Shooting from the button, then stepping off | The door shuts; the portal on P stays, in view across the ditch |
+| 4 | In the pocket, shooting anything | While the door is shut, P only: every other line from the pocket ends on steel or the shut door |
+| 5 | Coming back with the box and putting it down on the button from (2, 2) | The door opens, and the box bars the corridor: the door stands open beyond it (played). Picked up again from (2, 2) |
+| 6 | Standing on the button with the box and putting it down on T | The door stays open while the subject stands there, and the box bars T (played). Picked up again from the button |
+| 7 | Putting the box down on the landing, in front of P | It bars the crossing; picked up again from beside it |
+| 8 | Shooting while carrying the box | Refused, with the error sound |
+| 9 | Walking into a ditch | The subject stops at its edge |
+
+## Variants tried
+
+- A: the author's drawing, as built.
+- B: the button in the room at (1, 2), the end of the door's row, with the start at (2, 2), so the box on the button bars nothing and the put-down from T isn't needed. Offered before the build to keep one key move (21,480 states, none dead; the shot from the button forced; 10 moves and 2 portals with straight shots). Not chosen: the author wanted chamber 3.1's lesson merged here.
+
+## Checks
+
+The free-aim walk is a scratch script, not in the repo, built like chamber 1.4's: it explores every state the rules reach with moves, turns, straight shots, interact and aimed shots every 0.1° from a 9 × 9 grid of the points the body's middle can reach (the body, radius 0.3, kept off walls, ditches, the shut door and a resting box), or from the whole tile. It keys each tile's shot outcomes on the door's state and the body's neighbours. It reports the states, the completions, every dead state and, for each tile, the faces a shot from it opens a portal on.
+
+- Free-aim walk, body points: 21,456 states, 56 completed, 0 dead. Whole tiles: the same. Straight shots only: 21,240 states, 0 dead.
+- Faces, body points: from every room tile, the room's seven faces, and P too while the box holds the door open, over the box. From the button, the seven and P. From T, the left wall's three faces and the room's (1, 0) and (1, 4) faces, and P while the door is open. From the far side and the pocket while the door is open, P and the room's left wall. With the door shut, no shot from the pocket opens a portal: P alone is in view, and it holds the pair's end.
+- Key moves, body points and whole tiles alike: refusing every shot from the button, no completion (1,824 states); refusing interact on T, no completion (20,280 states).
+- Copies, body points, all unsolvable: the box removed (2,504 states), the button's link and its antline removed (1,824), P steel (1,824).
+- `npm run solve -- --baseline --par --max-states=40000000` (straight shots only): 13 moves and 2 portals in both searches, both pars; 19 tiles, 8 portal wall sides, key 22 bits. Every route ends with the put-down from T.
+- Engine checks: `npm run chamber:check` and `npm run smoke:engine` pass (start 30 bytes, hash dc244c0f); `npm run random:walk` passes (100,000 steps, 3 completions; 20,000 with aimed shots, none). `npm run replay:check` and `npm run solver:check` fail on this chamber only, for its missing recorded solution, until the author's run is recorded.
+- Played through in the real game: the user's Chrome, the dev server on a port of its own (so the author's stored progress is untouched), sound muted, held keys, pointer aim and clicks dispatched as page events. Blue from the button onto P; stepping back to (2, 2) shut the door and the portal stayed; orange onto (0, 2), walked into, out on the landing; the box picked up and carried back through P; wrong tries 6, then 5; the box carried over the button to T and put down behind; out through the door and the exit: "Chamber 5 complete", no error or warning in the console. The sign read 05/29, and Next chamber opened chamber 3.2, now sixth.
+- An independent check (a fresh agent with only the file and the entry, no notes) found no shortcut, no dead end and no `Must` breached (it checked 31, 33, 38, 40, 59, 60, 63 to 67, 69, 72, 74, 76, 78, 79, 98, 102, 111, 124, 125 and 127). Its own walk, with aimed shots sampled at 720 angles and just either side of every tile corner, found the same counts as the walk here: 21,240 states with straight shots only, and 21,456 with aimed shots from the whole tile or from the body's points, 56 completed, none dead, 13 moves and 2 portals. Every copy that refused one key move came back unsolvable: P steel; any portal on P opened from the button; any portal on P unless the box held the door; never walking into P's portal; never walking into the room's; the put-down from T; walking onto the button carrying the box; the box removed. Its judgment calls, answered:
+  - On the easy side for run 2: P is the one plain face among steel, in view from the start. Accepted: the author's layout.
+  - A box barring its tile shows only on the room-side try from (2, 2): a player who walks the box over the button, sees the door shut behind and turns back never sees the corridor plugged (guideline 108). Accepted: the put-down from T is forced either way, as in chamber 3.1, where the same lesson was offered to the wrong try.
+  - The put-down from T is a new trick after the key move (guideline 34, `Should`), cheap here since the wrong try needs no restart. Accepted, with guidelines 11 and 24 (Guidelines broken on purpose).
+  - The floor at (6, 1) only mirrors (6, 3), and (8, 3) is spare room in the pocket (guideline 56's noise test, `Should`; convention 6). Left as the author drew them; the author's call whether to make them steel again.
+  - From the button, with the door open, every face of the room can be hit, so both portals can be placed without leaving it; the step off still comes before the crossing. Harmless, and P from the room or the far side only once the box holds the door.
+
+## Playtests
+
+None yet on this design: the author's play is next.
+
+## First design (2026-11-23 to 2026-11-29)
+
+Built for tile-by-tile movement and straight shots, and kept by the author on 2026-11-23, their cold run its recorded solution (deleted with this redesign). Replaced on 2026-11-29 by the layout above. Its full notes are in git history (`docs/spoilers/chamber_5.md` before 2026-11-29); what the handbook and other notes still cite is kept here.
+
+10 × 5, the same pocket, ditch column and door, with a 4 × 3 room on the left, the subject starting in its bottom right corner facing up, and the button in its middle row, two tiles in from the door:
 
 ```
 y4  W W W W W # E # # #
@@ -21,108 +144,18 @@ y0  W W W W W # # # # #
     0 1 2 3 4 5 6 7 8 9
 ```
 
-`W` plain wall, `P` the pocket's face (a plain wall), `#` steel, `~` open ditch, `S` the subject's start (facing up), `o` the button, `b` the box, `D` the door (linked to the button, so it starts closed), `E` the exit (open).
+Its one key move was the shot from the button through the door it held open onto P; the box then went onto the button from the room's side, which barred nothing. Gem: one key step with a short, plain route around it. Solver: 11 moves and 2 portals; 87,732 states, none unfinishable. Under free aim, from the free-aim walk above run on it from git: 88,212 states, none dead, and refusing every shot from the button left no completion (6,384 states), so it still forced its lesson.
 
-The room sees past its walls only through the open door, along the middle row, where the line runs over the far side, the ditch and the landing to P. The pocket sees P and, with the door shut, nothing else that takes a portal.
+It was sketched in the idea pool as run 2's combine, "the box beyond the window": the button and the door on the subject's side, the box in a pocket past the door and a ditch whose only face lines up with the doorway, seen from the subject's side only through the open door along the button's line.
 
-## Idea
+Its variants:
 
-From the idea pool, where it was sketched before run 2's other chambers (guideline 51): the box lies in a pocket beyond the door and a ditch, and the pocket's only face is in line only through the open doorway from the button, so the subject holds the door open itself, shoots through it from the button onto that face, steps off (the door shuts, the portal stays), crosses with a portal on its own side, and brings the box back through the same pair, walking into the colour it came out of.
+- A: the door's wall and the far side's walls plain (the same pars). Cut: from the far side, through the open door, a face there could hold a portal by which the box was carried past the door and left, 8,944 states that couldn't be finished with the turn key (guideline 111).
+- B: the subject starting in the room's bottom left corner, facing up. Changed: its natural first walk ended on the button facing the door, so the key shot could be stumbled on.
 
-The sketch, as it stood in the idea pool:
-
-> **Run 2, chamber 4: the box beyond the window** (combine; sketched 2026-11-23, its run detailed in `docs/campaign.md` the same day). The button, and the door it opens on the way to the exit, are on the subject's side; the box lies beyond the door, past a ditch, in a pocket whose only face that takes portals lines up with the doorway, so the subject's side sees that face only through the open door, and only along the button's line. The catch: the door must be held open to reach the box, and the box is what would hold it. It resolves by the subject holding the door itself: it walks onto the button towards the door, shoots one portal through the open doorway onto the pocket's face, steps off (the door shuts, the portal stays), shoots the other on its own side and crosses; it takes the box and comes back through the same pair, walking into the colour it came out of, since the pocket sees no other face; then the box goes on the button and the subject walks out through the door. One key move, the shot from the button; the trip to the box and back stays plain (the pair stands, no re-aim), so nothing else is hard (guidelines 11 and 24). The lure: run 1's habit, box to button, with the box out of reach; stepping off the button shuts the door, as in 1.3, and a shot at the shut door misses on it. It takes the training wheels off (guideline 49): for the first time no box is within reach of the button, so the subject holds it to shoot, and the subject's room can have every wall plain, since it sees the pocket and the exit's side only through the doorway; the pocket keeps its single face (guideline 78, below). Plants: 2.2, a door as a window, held open by the box, with the button off the doorway's line, so the subject never holds the door to shoot there; 1.3, standing on the button holds the door open and the step off shuts it (its lure); 1.4, or 2.3 if a redo of 1.4 loses it, a pocket left through the colour come out of; 2.3, carrying the box through portals, brought back just before (guideline 48); 2.1, where the subject comes out of a portal. Keep it unrehearsed (guideline 47): no earlier chamber lets the subject shoot through a door it holds open itself onto a face that takes portals (guideline 40 decides it as a cheat in 2.2 and 2.3; 1.3 and 1.4 already leave it nothing to hit). Idea 3 below, "Hold the door with a shot", is this move with no box; the proposal leaves it out as a chamber of its own so as not to rehearse this one (its decision 1). If the author picks five chambers, idea 3 goes between 2.2 and 2.3, and this chamber's catch then rests on seeing that a known move reaches the box, which makes it easier. _Check:_ guideline 40 (the move is the lesson here); 59 (the button not beside the door); 66 (the subject reaches the button moving towards the door, so the shot needs no turn key, and the box goes onto the button with a run-up); 67 (the box's start off the tile in front of the pocket's face, where it would refuse the crossing); 78 (the pocket sees no face but its own, so the portal come out of can't be lost from inside: a second face there, or one over the ditch, lets one wrong shot strand the subject); 74 and 102 (the pocket sees no face on the exit's side, or a route skips the box; linking the exit to the button too, the campaign's first closed exit, is the fallback if the room's shape can't do it); 28 (the portal stays in view as the door shuts, so nothing looks lost). Feasibility, 2026-11-23: a throwaway prototype in a scratch folder, not a draft (7 × 9, the subject's room's walls all plain, the pocket's other walls steel), came out at 11 moves and 2 portals, every route the solver found shooting from the button through the open door, and copies with the pocket's face steel, with the box removed, with the door's link removed, or with the button moved off the doorway's line all came back unsolvable from `--baseline` and `--par`.
-
-Built, the sketch holds as written; the room's shape keeps the pocket from seeing the exit's side, so the exit stays open (no fallback needed). The one change: the door's wall and the far side's walls are steel, since a face there lets the box be carried past the door and stranded (variant A).
-
-## Purpose
-
-Combine, and the run's end: a door held open by the subject itself as a window, which takes the training wheels off (guideline 49); the pocket left through the colour come out of (1.4); carrying the box through portals (1.4); landing in front of a face beyond a ditch (1.1 to 1.4). It was designed with 2.2's window, held by the box, and 2.3's carry through portals planted just before it (the sketch's plants); with them cut, only chamber 1.3 plants the door it builds on (standing on the button opens it, the step off shuts it), and a shot through an open door is met here for the first time, so it may be harder cold than it was for the author, who played it after 2.1 to 2.3. The friends' cold play (Playtests, below) will show whether it needs a warm-up. Every route makes both of the entry's lessons happen: the door shuts as the subject steps off the button with the portal on P, and the way back from the pocket is the colour come out of.
-
-Gem: one key step, the shot from the button through the door it holds open, with a short, plain route around it.
-
-## Intended route
-
-1. Step up to (4, 2) and left onto the button: the door opens behind the subject, its antline lit. Step left again to (2, 2) and back right onto the button, now facing the door.
-2. Shoot one colour through the open door, over the far side, the ditch and the landing, onto P.
-3. Step off the button, up to (3, 3): the door shuts, the portal on P stays. Shoot the other colour up onto the room's top wall (3, 4).
-4. Walk up into it; come out on the landing (8, 2), facing left. Walk down into the box; pick it up.
-5. Walk right into P, the colour come out of; come out at (3, 3) facing down, the button right below. Put the box down on it: the door opens.
-6. Walk round to the door, through it and the far side, and up out through the exit.
-
-Either colour can go on either face, and the room's portal on any wall of the room (guideline 31); one above, below or left of the button's row brings the subject back facing a tile from which the box goes onto the button at once or after one step, and any other after a short walk. Solver: 11 moves and 2 portals, both the fewest (with the turn key, facing the door on the button with a turn); without it the state walk's fewest presses (18) are this route, 13 moves.
-
-## Lure and where the player should get stuck
-
-Run 1's habit: box to button, with the box out of reach beyond the door and the ditch. The subject starts beside the door's wall, so its natural first steps reach the button from the right, facing away from the door: stepping on opens the door, as in chamber 1.3, and the step off shuts it; from the tile in front of the shut door a shot misses on it, since a door never holds a portal. Every wall of the room takes portals, so every shot from the room opens a portal in the room: nothing past the room is in reach. P is in view through the open door only from the button.
-
-Where the player should get stuck: seeing that the subject can stand on the button facing the door, hold it open itself and shoot through it, and trusting that the portal stays when the door shuts (it stays in view across the ditch, guideline 28).
-
-## Restrictions
-
-| # | Restriction | What it blocks |
-|---|-------------|----------------|
-| 1 | The ditch column | Walking between the far side and the pocket: from the pocket straight to the exit, skipping the box on the button |
-| 2 | The door's wall and the far side's walls steel | A face past the door that the subject, through the open door, could put a portal on and then carry the box past the door by: variant A, with them plain, has 8,944 states that can't be finished with the turn key (the box left on the far side, its portal moved; guideline 111, added from this draft and a cut one of run 2's) |
-| 3 | The pocket's walls steel but P | A second face in the pocket, or one over the ditch, that one wrong shot would strand the subject by (guideline 78), and any face on the far side in line from the pocket, which would skip the door |
-| 4 | The button on the door's row, two tiles in | The shot through the door, the lesson (guideline 40); not beside the door (guideline 59). A copy with the button moved off the door's row is unsolvable |
-| 5 | The room four tiles wide | The button's run-up from the left, which faces the door from the button and the box onto it without the turn key (guideline 66) |
-| 6 | The box beside the landing, not on it | A box start in front of P would refuse the first crossing (guideline 67) |
-| 7 | The exit off the door's row | The door's line running out through the exit, which would leave nothing to hit |
-| 8 | The room's walls plain | Nothing: the room sees past its walls only through the door (guideline 49) |
-| 9 | The start in the room's bottom right corner | Nothing: the natural way onto the button is from the right or below, facing away from the door, so facing it from the button takes a choice (guideline 8). From the first draft's start, in the bottom left corner, the natural first walk (up, right, right) ended on the button facing the door, the shot one press away (variant B) |
-
-## Facts that must never be possible
-
-- Reaching the exit without the box on the button. Checked: copies with the box removed, with the button's link and its antline removed, with P steel, and with the button moved off the door's row are unsolvable from `--baseline` and `--par`.
-- Finishing without a shot from the button. Checked: the state walk that refuses every shot from the button reaches no completion (6,384 states).
-- Finishing without walking into each colour. Checked: the walks that refuse every crossing into blue, or into orange, reach no completion.
-- The box on the far side, (6, 2) and (6, 3), in the doorway, destroyed or sent home; the subject in the shut doorway; the door out of step with its button. Checked: every reachable state; the box rests only on the room's 12 tiles and the pocket's 2.
-- A state from which the chamber can't be finished, with or without the turn key. Checked: all 87,732 reachable states (67,109 without the turn key) can still be finished.
-
-## Guidelines broken on purpose
-
-None. Guideline 40's shot through an open door from the button is the lesson here.
-
-## Near misses and wrong tries
-
-None is a dead end: every reachable state can still be finished, and while the door is shut the pocket's pair always stands with the subject in it, since nothing in the pocket can move either end but P itself; once the box holds the door open, a shot left from the landing reaches the room's west wall, and P can be shot again from the landing.
-
-| # | Wrong try | What the game shows |
-|---|-----------|---------------------|
-| 1 | Shooting at the door from the room | A miss ripple on the shut door |
-| 2 | Stepping onto the button from above or below and shooting | The shot hits the room's top or bottom wall; stepping right moves off the button and shuts the door. The button faces the door only from the left |
-| 3 | Shooting from the button, then stepping off | The door shuts; the portal on P stays, in view across the ditch |
-| 4 | In the pocket, shooting anything | While the door is shut, P only: from the landing every other line ends on steel or the shut door |
-| 5 | Coming back with the box and carrying it onto the button | The door opens, held by the subject; interact puts the box down on the tile faced, beside the button, as in chamber 1.3, and the step off shuts the door. Coming back at the button from two tiles left faces it |
-| 6 | Putting the box down on the landing, in front of P | It bars the crossing; picked up again from beside it |
-| 7 | Shooting while carrying the box | Refused, with the error sound |
-| 8 | Walking into a ditch | The subject stops facing it, silently |
-
-## Variants tried
-
-- A: the door's wall and the far side's walls plain (the same pars). Cut: from the far side, through the open door, a face there can hold a portal by which the box is carried past the door and left, 8,944 states that can't be finished with the turn key (none without it).
-- B: the subject starting in the room's bottom left corner, facing up (12 moves, the same states), the first draft, which the independent check saw. Changed: its natural first walk ended on the button facing the door, so the key shot could be stumbled on.
-- The sketch's prototype, 7 × 9, on its side (not kept): this layout is the same chamber laid along the screen's width, at run 1's 9 × 5 scale.
-
-## Checks
-
-- `npm run solve -- --baseline --par --max-states=40000000`: 11 moves and 2 portals, both searches; 12 portal wall sides; key 22 bits.
-- Copies with the box removed, with the button's link and its antline removed, with P steel, and with the button moved off the door's row: all unsolvable from `--baseline` and `--par`.
-- Every reachable state (87,732, and 67,109 without the turn key) explored through the rules' step: each can still be finished, and none breaks a fact above.
-- `npm run chamber:check`, `npm run smoke:engine` and `npm run random:walk` pass (the walk: 100,000 steps, 4 completions).
-- Played through in the real game (the user's Chrome, the dev server on a port of its own, so the author's stored progress is untouched): on variant B, then on this layout, the shot from the button lands on P, the portal stays as the door shuts, and the rest of the route completes the chamber with no console error. On this layout the subject first stepped onto the button from the right, facing away, then came back at it from the left.
-- An independent check (a fresh agent with only the file and the plan's entry, no notes), on variant B, found no shortcut, no dead end and no `Must` breached: its own walk found 87,732 states (67,109 without the turn key), none unfinishable, and refusing each in turn the door shutting on a portal on P, walking into blue, walking into orange, walking into P and a shot through the open doorway leaves no completion. Its findings, judgment calls:
-  - Probably easy: the natural first walk ended on the button facing the door, the key shot the next thing to try. Changed: the start moved (restriction 9, variant B).
-  - "Either portal can be the way in" is forced as on the ledge of chamber 1.4's first design, a part that saw only the face it was entered by while shots flew along rows and columns, so here it reinforces rather than adds; the new lesson is the self-held window and the door shutting on its portal. Accepted.
-  - The ditches at (7, 1) and (7, 3) block nothing steel wouldn't (they must not be plain walls: (7, 3) would give a face onto the far side, (7, 1) a second face to the pocket). Kept: the moat reads as one column, as in chambers 1.2 and 1.4.
-  - Without the turn key, the box goes down in the pocket only straight back onto (8, 1) right after the pickup; coming in carrying it, every put-down there is refused. Never a stuck state, since walking into P always leads out (guideline 79 holds in purpose, not in letter). Accepted: nothing sends a player there with the box.
-
-## Playtests
+Its playtests:
 
 | # | Who | Date | What the run shows |
 |---|-----|------|--------------------|
-| 1 | The author, cold | 2026-11-23 | Played after the cut drafts 2.1 to 2.3, so with the window and the carry through portals freshly planted. Left and up onto the button from below, turned to face the door with the turn key, blue through the open door onto P; turned left and shot orange along the button's row onto the room's west wall (0, 2), walked into it, took the box, back through P, out at (1, 2), the box onto the button from (2, 2), then round to the door and out (15 moves, 2 portals; the fewest are 11 and 2). The turn key, which run 3 teaches, did what a step left and back would have. Kept: "this one is ok because it forces the player to shoot a portal through an open door". Recorded as `chamber_5.solution.json` (Download solution, while it still had id 8) |
-| 2 | Friends, cold | 2026-11-23 | Played it and found it ok, by the author's account: so far no sign it needs a warm-up for the shot through an open door now that 2.2 is gone (Purpose). Their routes, and how many friends played, weren't recorded, so whether each met the lesson can't be shown (guideline 105) |
-
-Lesson (guideline 107): its three companions, cut on the same play, gave guideline 113: keep only chambers whose every route does something the last combine didn't, and that doesn't look like an old move. This one's forced, new key move is what kept it.
+| 1 | The author, cold | 2026-11-23 | Played after the cut drafts 2.1 to 2.3. Blue from the button through the open door onto P, orange onto the room's west wall, the box fetched and put on the button from (2, 2), then out (15 moves, 2 portals; the fewest were 11 and 2). Kept: "this one is ok because it forces the player to shoot a portal through an open door" |
+| 2 | Friends, cold | 2026-11-23 | Played it and found it ok, by the author's account; their routes weren't recorded |

@@ -2,7 +2,7 @@
 
 Spoilers: the author reads this only after playing the chamber cold.
 
-Status: kept by the author on 2026-11-24, after their cold play; their cold run its recorded solution. File: `src/chambers/chamber_14.json`, fourteenth in the play order; permanent id 14. Designed together with chamber 6.1 (id 13), both before the author plays either (the author's call, 2026-11-24, as for runs 2 to 5).
+Status: kept by the author on 2026-11-24, after their cold play; their cold run its recorded solution. File: `src/chambers/chamber_14.json`, thirteenth in the play order; permanent id 14. Designed together with chamber 6.1 (id 13), both before the author plays either (the author's call, 2026-11-24, as for runs 2 to 5).
 
 ## Entry
 

@@ -2,7 +2,7 @@
 
 Spoilers: the author reads this only after playing the chamber cold.
 
-Status: built 2026-11-24 from its sketch, checked and independently reviewed; kept by the author after their cold play, 2026-11-24; their cold run its recorded solution. File: `src/chambers/chamber_18.json`, eighteenth in the play order; permanent id 18. Run 9's first chamber (`docs/campaign.md`, "Run 9 in detail").
+Status: built 2026-11-24 from its sketch, checked and independently reviewed; kept by the author after their cold play, 2026-11-24; their cold run its recorded solution. File: `src/chambers/chamber_18.json`, seventeenth in the play order; permanent id 18. Run 9's first chamber (`docs/campaign.md`, "Run 9 in detail").
 
 ## Entry
 

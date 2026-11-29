@@ -2,7 +2,7 @@
 
 Spoilers: the author reads this only after playing the chamber cold.
 
-Status: first built 2026-11-27; after the author's cold play the same day its top area was redone (Playtests), checked and independently reviewed, then played cold by the author, who kept it, and by friends, who liked it; the author's cold run its recorded solution. File: `src/chambers/chamber_29.json`, twenty-ninth in the play order; permanent id 29, kept since the first version was never recorded. Run 13's first chamber (`docs/campaign.md`, "Run 13 in detail").
+Status: first built 2026-11-27; after the author's cold play the same day its top area was redone (Playtests), checked and independently reviewed, then played cold by the author, who kept it, and by friends, who liked it; the author's cold run its recorded solution. File: `src/chambers/chamber_29.json`, twenty-eighth in the play order; permanent id 29, kept since the first version was never recorded. Run 13's first chamber (`docs/campaign.md`, "Run 13 in detail").
 
 ## Entry
 

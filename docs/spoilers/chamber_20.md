@@ -2,7 +2,7 @@
 
 Spoilers: the author reads this only after playing the chamber cold.
 
-Status: built 2026-11-24 from its sketch, checked and independently reviewed; kept by the author after their cold play, 2026-11-24; their cold run its recorded solution. Its entry's lesson, the slide out of a portal, is met on every route but not tested (Checks, its fresh reviewer): watch whether the author's play ever expects to stop where it comes out. File: `src/chambers/chamber_20.json`, twentieth in the play order; permanent id 20. Run 9's third chamber (`docs/campaign.md`, "Run 9 in detail").
+Status: built 2026-11-24 from its sketch, checked and independently reviewed; kept by the author after their cold play, 2026-11-24; their cold run its recorded solution. Its entry's lesson, the slide out of a portal, is met on every route but not tested (Checks, its fresh reviewer): watch whether the author's play ever expects to stop where it comes out. File: `src/chambers/chamber_20.json`, nineteenth in the play order; permanent id 20. Run 9's third chamber (`docs/campaign.md`, "Run 9 in detail").
 
 ## Entry
 

@@ -2,7 +2,7 @@
 
 Spoilers: the author reads this only after playing the chamber cold.
 
-Status: kept by the author on 2026-11-23, their cold run its recorded solution. File: `src/chambers/chamber_11.json`, eleventh in the play order; permanent id 11. Designed together with chambers 5.2 (built as id 12, cut on the author's play: the idea pool, "Cut drafts") and 5.3 (built as id 13, now id 12), all three before the author played any (the author's call, 2026-11-23, as for runs 2 to 4).
+Status: kept by the author on 2026-11-23, their cold run its recorded solution. File: `src/chambers/chamber_11.json`, tenth in the play order; permanent id 11. Designed together with chambers 5.2 (built as id 12, cut on the author's play: the idea pool, "Cut drafts") and 5.3 (built as id 13, now id 12), all three before the author played any (the author's call, 2026-11-23, as for runs 2 to 4).
 
 ## Entry
 

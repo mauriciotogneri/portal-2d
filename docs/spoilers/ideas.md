@@ -209,7 +209,7 @@ Run 12's two sketches, drafted 2026-11-25 from a proposal two fresh reviewers ch
 
 ## Boxes, buttons and doors
 
-5. **Solved but trapped** (box twist) became chamber 3.1, bent at the far tile; its text moved to `chamber_6.md`.
+5. **Solved but trapped** (box twist) became chamber 3.1, bent at the far tile, cut 2026-11-29 when its lesson moved into chamber 2.4 ("Cut drafts", below; its notes are in commit `6bc0d1d`).
 6. **Hands full** (box test). The button sits in a room reached only by portal. Carrying the box, the subject can't shoot, so it must shoot first, or put the box down, shoot and pick it up again. Harder: the only tile that sees the right wall is one the subject reaches while carrying. _Check:_ guideline 79 (a tile to put the box down on wherever the subject can arrive carrying it).
 7. **One box, two buttons in turn** (box combine). One box must hold button A (opens door A) and later button B (bridges a ditch or opens door B); taking it off A closes door A behind the subject, so the order and a portal placed while A was held decide the route. To make it hard, the route must also go back to the box after placing a portal while A is held (guideline 10). _Teaches:_ nothing new; it's a test of planning. _Check:_ guideline 65 (the box doesn't start on tiles where it could land under the subject), guideline 59.
 8. **Counterintuitive first move** (box twist). The box starts beside its button, but putting it there first blocks the corridor to the only wall the subject needs to shoot. The answer carries it away, shoots, then comes back. _Check:_ guideline 67 (a reachable tile beside the box wherever it rests).
@@ -304,6 +304,19 @@ Chambers built, checked and played cold by the author, then cut, kept here so th
   ```
 
   The room sees only the ledge's top tile, the button, in front of (6, 4); the box put on it shuts the portal the subject came out of, so the subject leaves by moving that portal onto (5, 1), under the ledge, while sending on the portal left behind, chambers 1.2 and 1.4's habit, is refused with the box in view. 11 moves and 3 portals; no dead state among 54,318; no route finishes without moving the portal off (6, 4). The author's verdict: "again, very similar to chamber 4". Why: carrying the box through a portal onto a button on an island is chamber 1.4's route, and the twist shows only as a refusal the player avoids by moving the right portal first, or by scouting the ledge before fetching the box (guideline 108).
+- **Run 3's 3.1: the box put down from beyond** (teach; a box, a button, a door, an antline; built as id 6, kept by the author on 2026-11-23 and cut 2026-11-29). 5 × 6, every wall steel, the button linked to the door, an antline from the button down and right into the door:
+
+  ```
+  y5  # # # # #
+  y4  # . S . #
+  y3  # . b . #
+  y2  # # o # #
+  y1  # # . D E
+  y0  # # # # #
+      0 1 2 3 4
+  ```
+
+  The subject starts facing the box, with the button below it in a one-tile neck that bends at (2, 1) into the door. A box put on the button from the room bars the neck with the door open beyond it, so the box is carried over the button to the bend, the subject faces back and puts it down on the button, then walks out. It taught turning in place, where the turn key was the only way through, and a box barring its tile. 5 moves and 0 portals; all 261 reachable states could be finished. The author's cold play kept it. Why cut: since the subject faces the pointer (2026-11-28), facing back takes only a move of the mouse, so its turn-key lesson was gone, and its other move, the put-down from beyond a button in a one-tile passage, moved into chamber 2.4's free-aim redesign (`chamber_5.md`), at the author's call: "the idea was to include chamber 6 lesson into and remove chamber 6". Its id, 6, stays unused until the redesign's renumbering (`docs/campaign.md`, assumption 4). Its chamber file, recorded solution and full notes are in commit `6bc0d1d`.
 - **Run 4's first 4.3: the switch that shuts the door behind** (combine; a box, two buttons, two doors, a switch; built as id 10 and cut 2026-11-23; its file and notes, as played, are in commit `1761581`). 9 × 6, every wall steel but the two faces `W` and the plain walls `w` carrying the switch's line to D1, none of which faces floor; B (`o`, the box on it) linked to D1 (`d`), B2 (`p`) to D2 (`D`), the switch (`s`) to D1 and the box:
 
   ```

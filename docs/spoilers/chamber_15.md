@@ -2,7 +2,7 @@
 
 Spoilers: the author reads this only after playing the chamber cold.
 
-Status: kept by the author on 2026-11-24, after their cold play; their cold run its recorded solution. File: `src/chambers/chamber_15.json`, fifteenth in the play order; permanent id 15. Designed together with chamber 7.2 (id 16), both before the author plays either (approved with the plan, 2026-11-24, as for runs 2 to 6); a third, 7.3, was built with them and cut before the author played it (the idea pool, "Sketched for a run").
+Status: kept by the author on 2026-11-24, after their cold play; their cold run its recorded solution. File: `src/chambers/chamber_15.json`, fourteenth in the play order; permanent id 15. Designed together with chamber 7.2 (id 16), both before the author plays either (approved with the plan, 2026-11-24, as for runs 2 to 6); a third, 7.3, was built with them and cut before the author played it (the idea pool, "Sketched for a run").
 
 ## Entry
 

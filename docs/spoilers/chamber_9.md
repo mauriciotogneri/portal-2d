@@ -2,7 +2,7 @@
 
 Spoilers: the author reads this only after playing the chamber cold.
 
-Status: kept by the author on 2026-11-23, their cold run its recorded solution. File: `src/chambers/chamber_9.json`, ninth in the play order; permanent id 9. Designed together with chambers 4.1 (id 8) and 4.3 (id 10), all three before the author played any (the author's call, 2026-11-23).
+Status: kept by the author on 2026-11-23, their cold run its recorded solution. File: `src/chambers/chamber_9.json`, eighth in the play order; permanent id 9. Designed together with chambers 4.1 (id 8) and 4.3 (id 10), all three before the author played any (the author's call, 2026-11-23).
 
 ## Entry
 

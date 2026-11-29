@@ -2,11 +2,11 @@
 
 Spoilers: the author reads this only after playing the chamber cold.
 
-Status: kept by the author on 2026-11-23, their cold run its recorded solution. File: `src/chambers/chamber_7.json`, seventh in the play order; permanent id 7. Designed together with chamber 3.1 (id 6), both before the author played either (the author's call, 2026-11-23, as for 1.3 and 1.4).
+Status: kept by the author on 2026-11-23, their cold run its recorded solution. File: `src/chambers/chamber_7.json`, sixth in the play order; permanent id 7. Designed together with chamber 3.1 (id 6), both before the author played either (the author's call, 2026-11-23, as for 1.3 and 1.4). Chamber 3.1 was cut on 2026-11-29 and its put-down from beyond the button moved into chamber 2.4's free-aim redesign (`chamber_5.md`), so this chamber now comes straight after 2.4, which plants that move.
 
 ## Entry
 
-Run 3, chamber 2, combine, and the run's last chamber. Elements: two boxes, two buttons, a door both link, two antlines; walls, steel and the exit are known from run 1. The player knows runs 1 and 2, and 3.1 (turning in place). It should teach that a door several buttons link opens only while all of them are held, each antline lighting as its own button goes down, and that a box bars the tile it rests on. Hint: none.
+Run 3, chamber 2, combine, and the run's last chamber. Elements: two boxes, two buttons, a door both link, two antlines; walls, steel and the exit are known from run 1. The player knows runs 1 and 2, the put-down from beyond a button in a one-tile passage included (chamber 2.4 since its free-aim redesign; chamber 3.1, cut on 2026-11-29, taught it with the turn key before). It should teach that a door several buttons link opens only while all of them are held, each antline lighting as its own button goes down, and that a box bars the tile it rests on. Hint: none.
 
 ## Layout
 

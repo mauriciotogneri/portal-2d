@@ -5,8 +5,6 @@ https://bruno-simon.com
 
 ## Level design
 
-- 5: redesign using image
-- 6: remove. it doesn't teach anything new
 - 7: redesign using paper
 - 8: should be included as a step in another chamber
 - 9: should be included as a step in another chamber

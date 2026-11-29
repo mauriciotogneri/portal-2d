@@ -2,7 +2,7 @@
 
 Spoilers: the author reads this only after playing the chamber cold.
 
-Status: kept by the author on 2026-11-23, their cold run its recorded solution. File: `src/chambers/chamber_12.json`, twelfth in the play order; permanent id 12. Designed as id 13 together with chambers 5.1 (id 11) and 5.2 (id 12), all three before the author played any (the author's call, 2026-11-23). The author cut 5.2 on their play the same day (the idea pool, "Cut drafts"), so this chamber took id 12, the id after the last chamber's, so none is skipped (the author's rule), as run 2's kept chamber took 5; neither id had been deployed (the author's word, 2026-11-23). Its name in the plan stays 5.3, as run 2's kept chamber stayed 2.4.
+Status: kept by the author on 2026-11-23, their cold run its recorded solution. File: `src/chambers/chamber_12.json`, eleventh in the play order; permanent id 12. Designed as id 13 together with chambers 5.1 (id 11) and 5.2 (id 12), all three before the author played any (the author's call, 2026-11-23). The author cut 5.2 on their play the same day (the idea pool, "Cut drafts"), so this chamber took id 12, the id after the last chamber's, so none is skipped (the author's rule), as run 2's kept chamber took 5; neither id had been deployed (the author's word, 2026-11-23). Its name in the plan stays 5.3, as run 2's kept chamber stayed 2.4.
 
 ## Entry
 

@@ -2,7 +2,7 @@
 
 Spoilers: the author reads this only after playing the chamber cold.
 
-Status: kept by the author on 2026-11-24, after their cold play; their cold run its recorded solution. File: `src/chambers/chamber_17.json`, seventeenth in the play order; permanent id 17. Run 8's one chamber (`docs/campaign.md`, "Run 8 in detail"). On 2026-11-29 the author had its light barrier L made a door on the same tile, linked the same way, and the recorded run was replayed on it unchanged (same moves, portals and final state). The walls above and below L are steel, so the door plays the light barrier's rules there: these notes still call it L, and the checks below, made with the light barrier, hold for the door.
+Status: kept by the author on 2026-11-24, after their cold play; their cold run its recorded solution. File: `src/chambers/chamber_17.json`, sixteenth in the play order; permanent id 17. Run 8's one chamber (`docs/campaign.md`, "Run 8 in detail"). On 2026-11-29 the author had its light barrier L made a door on the same tile, linked the same way, and the recorded run was replayed on it unchanged (same moves, portals and final state). The walls above and below L are steel, so the door plays the light barrier's rules there: these notes still call it L, and the checks below, made with the light barrier, hold for the door.
 
 ## Entry
 
