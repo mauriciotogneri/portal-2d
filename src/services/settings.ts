@@ -1,8 +1,7 @@
 /**
  * Sound effects and music volumes, kept in localStorage and applied to the
- * game audio, the background music each screen plays, with the chamber
- * playlist's place kept the same way, and whether the chamber screen's controls
- * legend is open, kept the same way too.
+ * game audio, and the background music each screen plays, with the chamber
+ * playlist's place kept the same way.
  */
 import {ref, watch} from 'vue'
 import type {Ref} from 'vue'
@@ -28,7 +27,6 @@ export const VOLUME_MAX = 100 // Full volume: as loud as the game played before 
 const SOUND_VOLUME_STORAGE_KEY = 'portal-2d.sound-volume'
 const MUSIC_VOLUME_STORAGE_KEY = 'portal-2d.music-volume'
 const MUSIC_TRACK_STORAGE_KEY = 'portal-2d.music-track'
-const LEGEND_STORAGE_KEY = 'portal-2d.legend-open'
 
 const VOLUME_SETTLE_TIME = 1000 // Milliseconds a volume must stay put before analytics hears of it, so a run of steps counts once
 
@@ -39,32 +37,6 @@ const MUSIC_TRACKS: Record<MusicTrack, Music | MusicPlaylist> = {
 
 let currentTrack: MusicTrack | null = null // Track of the open screen; none until a screen opens
 let chamberMusicStarted = false // Whether a chamber has started its music this visit, so the next one moves the playlist on
-
-/**
- * Reads an on/off preference. Missing or unreadable values count as on.
- * @param key - localStorage key
- * @returns The stored preference
- */
-function readPreference(key: string): boolean {
-  try {
-    return localStorage.getItem(key) !== 'false'
-  } catch (_error) {
-    return true
-  }
-}
-
-/**
- * Persists an on/off preference.
- * @param key - localStorage key
- * @param value - Preference to store
- */
-function writePreference(key: string, value: boolean): void {
-  try {
-    localStorage.setItem(key, String(value))
-  } catch (_error) {
-    // Storage blocked: the preference lasts for this visit only
-  }
-}
 
 /**
  * Whether a number is a volume the menus can set.
@@ -239,12 +211,6 @@ watch(musicVolume, (volume) => {
   writeVolume(MUSIC_VOLUME_STORAGE_KEY, volume)
   applyMusic()
   reportVolume('music', volume)
-})
-
-export const legendOpen = ref(readPreference(LEGEND_STORAGE_KEY)) // Whether the chamber screen shows its controls, or has them folded away under their heading
-
-watch(legendOpen, (open) => {
-  writePreference(LEGEND_STORAGE_KEY, open)
 })
 
 /**
