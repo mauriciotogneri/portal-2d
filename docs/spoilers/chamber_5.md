@@ -51,7 +51,7 @@ Either colour can go on either face, and the room's portal on any wall of the ro
 
 ## Lure and where the player should get stuck
 
-Two lures. The first design's: stepping off the button shuts the door, as in chamber 1.3, and the box is out of reach beyond the door and the ditch; P is in view only from the button. Here the start faces the corridor, so the first walk right lands on the button with the door open and P straight ahead: the first design moved its start off this line (its restriction 9, variant B), but under free aim the shot is one move of the mouse away wherever the subject stands on the button, and the author's drawing keeps the start in line.
+Two lures. The first design's: stepping off the button shuts the door, as in chamber 1.4 (in 1.3 the exit), and the box is out of reach beyond the door and the ditch; P is in view only from the button. Here the start faces the corridor, so the first walk right lands on the button with the door open and P straight ahead: the first design moved its start off this line (its restriction 9, variant B), but under free aim the shot is one move of the mouse away wherever the subject stands on the button, and the author's drawing keeps the start in line.
 
 The second is chamber 3.1's: run 1's habit, box to button from the near side (chamber 1.3). Carried back and put down on the button from (2, 2), the box opens the door and bars the corridor, the door standing open beyond a box the subject can't pass (guideline 67). Interact picks it up again.
 

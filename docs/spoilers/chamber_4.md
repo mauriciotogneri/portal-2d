@@ -6,7 +6,7 @@ Status: redesigned for free aim on 2026-11-29 from a layout the author drew, so 
 
 ## Entry
 
-Run 1, chamber 4, combine, and the tutorial run's last chamber. Elements: a box, a button, a door, a ditch; walls, steel and the exit are known from chambers 1.1 to 1.3. The player knows chambers 1 to 3: portals, crossing over a ditch and steel taking no portal (1.1), that a shot flies in a straight line, so where the subject stands decides which walls it can hit (1.2), and that a button opens the door its antline leads to while something stands on it, which a box carried there holds for the subject (1.3). It should teach carrying a box through portals, and that the portal keys don't shoot while a box is carried. Hint: none. Designed for free movement and shots at any angle.
+Run 1, chamber 4, combine, and the tutorial run's last chamber. Elements: a box, a button, a door, a ditch; walls, steel and the exit are known from chambers 1.1 to 1.3. The player knows chambers 1 to 3: portals, crossing over a ditch and steel taking no portal (1.1), that a shot flies in a straight line, so where the subject stands decides which walls it can hit (1.2), and that a button opens what its antline leads to while something stands on it, which a box carried there holds for the subject (1.3, where it opens the exit; since 1.3's redesign on 2026-11-29 the door is new here, opened by its button the same way). It should teach carrying a box through portals, and that the portal keys don't shoot while a box is carried. Hint: none. Designed for free movement and shots at any angle.
 
 ## Layout
 
@@ -79,7 +79,7 @@ Where the player should get stuck: on the island, carrying the box, working out 
 
 A player who thinks ahead meets the same catch from the other end. The ledge sees no face of the exit room, and the exit room none of the ledge, so a shot at s can come only once the box is back on the island. A shot at s from the ledge, or at b from the exit room, stops on the steel at (4, 2) with a miss ripple, the aim line showing where (played). So the refused shot isn't forced, as in the first design (guideline 108): a player who puts the box down before shooting never hears it. What every route forces is putting the box down on the island to re-aim.
 
-A player who steps right from the start meets 1.3's button again: the door opens, its antline lights, and it shuts on the step off (played).
+A player who steps right from the start meets 1.3's button again, opening a door this time: the door opens, its antline lights, and it shuts on the step off (played).
 
 ## Restrictions
 
@@ -113,7 +113,7 @@ None.
 Weighed, not broken:
 
 - Guideline 127 (`Must`, check each face against every tile): checked at every point of every tile. The one sightline that skips the key move leaves from a point the body can't reach, and shots leave from the body's middle, so no route the game can play uses it.
-- Guideline 49 (take the training wheels off at the end of a run): each part keeps a single plain face, the cue run 1 has used throughout, since more plain faces open dead ends (the first design's variant G). What the chamber drops is 1.3's box beside the door it opens: here the box starts two crossings from its button.
+- Guideline 49 (take the training wheels off at the end of a run): each part keeps a single plain face, the cue run 1 has used throughout, since more plain faces open dead ends (the first design's variant G). What the chamber drops is 1.3's box beside the exit it opens: here the box starts two crossings from its button.
 - Guideline 9 (don't make a refused action look possible): shooting while carrying, which it names, is the lesson here. It is refused the same way each time, and the aim line hides while the box is carried.
 - Guideline 109 (force which portal moves, and which is the way in): the ledge is left only through b, the portal come out of, as in the first design. Under free aim it also sees r at an angle, but r always holds the pair's other end while the subject stands there, since the ledge is reached only through r. So every shot from inside still misses.
 
@@ -123,7 +123,7 @@ None is a dead end: every reachable state can still be finished. Every part is r
 
 | # | Wrong try | What the game shows |
 |---|-----------|---------------------|
-| 1 | Stepping right from the start onto the button | The door opens and its antline lights; it shuts on the step off: 1.3 again (played) |
+| 1 | Stepping right from the start onto the button | The door opens and its antline lights; it shuts on the step off: 1.3's exit again, as a door (played) |
 | 2 | Coming back to the island with the box and shooting at s | The error sound, no shot, no ripple, whichever colour: the lure (played) |
 | 3 | Shooting while carrying the box on the ledge or in the exit room | The same refusal (played on the ledge) |
 | 4 | From the ledge, before picking up the box, aiming at s | A miss ripple on the steel at (4, 2), the aim line stopping there (played, 192° to 199° from where a held key stops the body) |

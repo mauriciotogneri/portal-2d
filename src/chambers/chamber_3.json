@@ -1,7 +1,7 @@
 {
     "version": 2,
     "size": {
-        "width": 8,
+        "width": 7,
         "height": 5
     },
     "subject": {
@@ -10,20 +10,20 @@
         "direction": "RIGHT"
     },
     "exit": {
-        "x": 7,
+        "x": 6,
         "y": 2,
-        "blocked": false
+        "id": 1
     },
     "blockedWalls": [
         {
             "xFrom": 0,
-            "xTo": 7,
+            "xTo": 6,
             "yFrom": 4,
             "yTo": 4
         },
         {
             "xFrom": 0,
-            "xTo": 7,
+            "xTo": 6,
             "yFrom": 0,
             "yTo": 0
         },
@@ -34,16 +34,12 @@
             "yTo": 3
         },
         {
-            "xFrom": 6,
-            "xTo": 7,
-            "yFrom": 3,
-            "yTo": 3
+            "x": 6,
+            "y": 3
         },
         {
-            "xFrom": 6,
-            "xTo": 7,
-            "yFrom": 1,
-            "yTo": 1
+            "x": 6,
+            "y": 1
         }
     ],
     "boxes": [
@@ -59,13 +55,6 @@
             "links": [
                 1
             ]
-        }
-    ],
-    "doors": [
-        {
-            "x": 6,
-            "y": 2,
-            "id": 1
         }
     ],
     "antlines": [

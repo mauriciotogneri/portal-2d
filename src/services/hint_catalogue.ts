@@ -77,7 +77,7 @@ export const CHAMBER_HINTS: Readonly<Record<number, readonly Hint[]>> = {
         y: 2,
       },
       cancelledBy: 'boxPutDown',
-      text: 'A button opens its door while something stands on it.',
+      text: 'A button activates what it\'s linked to while something stands on it.',
     },
     {
       id: 'box',

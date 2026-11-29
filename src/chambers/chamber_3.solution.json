@@ -1,21 +1,26 @@
 {
-    "chamberHash": "a2570f25",
+    "chamberHash": "d5f92dc2",
     "actions": [
+        "turnLeft",
+        "turnDown",
+        "turnRight",
         "right",
         "right",
+        "turnDown",
         "right",
-        "down",
+        "turnDown",
         "interact",
+        "turnLeft",
         "left",
         "interact",
         "right",
-        "right",
+        "turnLeft",
         "right"
     ],
     "expected": {
         "completed": true,
-        "moves": 7,
+        "moves": 6,
         "portals": 0,
-        "finalHash": "a228fd1c"
+        "finalHash": "2a5180d5"
     }
 }

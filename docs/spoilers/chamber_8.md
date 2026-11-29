@@ -57,7 +57,7 @@ Either colour can go on either face, and either face first, even before the swit
 
 A teach chamber has no lure (guideline 24). The switch is drawn as the button's yellow twin, so the first try is chamber 1.3's: step onto it and expect the door to open. Nothing happens, and the door stays shut across the ditch, its line unlit. Where the player may stall: on the switch, expecting a button, until they press interact, which the controls legend names. A player who crosses first finds the door shut and comes back through the portal they came out of: the ledge sees no face but F, so no shot there can strand them.
 
-What the chamber shows, on every route: stepping off the used switch, the door stays open and its line lit, where chamber 1.3's door shut on the step off its button, and the subject then goes as far from the switch as a ditch and a portal crossing take it.
+What the chamber shows, on every route: stepping off the used switch, the door stays open and its line lit, where chamber 1.3's exit shut on the step off its button, and the subject then goes as far from the switch as a ditch and a portal crossing take it.
 
 ## Restrictions
 
