@@ -69,11 +69,10 @@
             "direction": "V"
         }
     ],
-    "lightBarriers": [
+    "doors": [
         {
             "x": 3,
             "y": 2,
-            "direction": "V",
             "id": 1
         }
     ],
