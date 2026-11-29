@@ -1,105 +1,99 @@
 {
     "version": 2,
     "size": {
-        "width": 8,
-        "height": 6
+        "width": 5,
+        "height": 5
     },
     "subject": {
-        "x": 1,
+        "x": 2,
         "y": 1,
-        "direction": "RIGHT"
+        "direction": "UP"
     },
     "exit": {
-        "x": 5,
-        "y": 5,
-        "blocked": false
+        "x": 2,
+        "y": 4,
+        "id": 1
     },
-    "walls": [
+    "blockedWalls": [
         {
-            "x": 1,
-            "y": 5
+            "xFrom": 0,
+            "xTo": 1,
+            "yFrom": 4,
+            "yTo": 4
         },
         {
-            "x": 3,
-            "y": 5
+            "xFrom": 3,
+            "xTo": 4,
+            "yFrom": 4,
+            "yTo": 4
         },
         {
-            "x": 7,
-            "y": 4
+            "x": 0,
+            "y": 3
         },
         {
-            "xFrom": 1,
-            "xTo": 6,
+            "x": 4,
+            "y": 3
+        },
+        {
+            "xFrom": 0,
+            "xTo": 1,
+            "yFrom": 1,
+            "yTo": 1
+        },
+        {
+            "xFrom": 3,
+            "xTo": 4,
+            "yFrom": 1,
+            "yTo": 1
+        },
+        {
+            "xFrom": 0,
+            "xTo": 4,
             "yFrom": 0,
             "yTo": 0
         }
     ],
-    "blockedWalls": [
+    "emitters": [
         {
-            "xFrom": 0,
-            "xTo": 0,
-            "yFrom": 0,
-            "yTo": 5
-        },
-        {
-            "x": 2,
-            "y": 5
-        },
-        {
-            "x": 4,
-            "y": 5
-        },
-        {
-            "xFrom": 6,
-            "xTo": 7,
-            "yFrom": 5,
-            "yTo": 5
-        },
-        {
-            "xFrom": 7,
-            "xTo": 7,
-            "yFrom": 0,
-            "yTo": 3
+            "x": 0,
+            "y": 2,
+            "direction": "RIGHT"
         }
     ],
-    "slideFloors": [
-        {
-            "xFrom": 1,
-            "xTo": 6,
-            "yFrom": 4,
-            "yTo": 4
-        }
-    ],
-    "ditches": [
-        {
-            "x": 1,
-            "y": 3
-        },
-        {
-            "x": 2,
-            "y": 3
-        },
-        {
-            "x": 3,
-            "y": 3
-        },
+    "receivers": [
         {
             "x": 4,
-            "y": 3
-        },
-        {
-            "x": 5,
-            "y": 3
-        },
-        {
-            "x": 6,
-            "y": 3
+            "y": 2,
+            "direction": "LEFT",
+            "links": [
+                1
+            ]
         }
     ],
     "boxes": [
         {
             "x": 2,
-            "y": 1
+            "y": 2
+        }
+    ],
+    "antlines": [
+        {
+            "link": 1,
+            "path": [
+                {
+                    "x": 4,
+                    "y": 2
+                },
+                {
+                    "x": 4,
+                    "y": 4
+                },
+                {
+                    "x": 2,
+                    "y": 4
+                }
+            ]
         }
     ]
 }

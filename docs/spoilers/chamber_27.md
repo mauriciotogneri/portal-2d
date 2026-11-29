@@ -1,140 +1,161 @@
-# Chamber 27 (run 12, chamber 12.1)
+# Chamber 27 (run 13, chamber 13.1)
 
 Spoilers: the author reads this only after playing the chamber cold.
 
-Status: built 2026-11-26 from its sketch, as drawn; checked and independently reviewed; kept by the author after their cold play, 2026-11-26; their cold run its recorded solution. File: `src/chambers/chamber_27.json`, twenty-sixth in the play order; permanent id 27. Run 12's first chamber, its twist (`docs/campaign.md`, "Run 12 in detail").
+Status: first built 2026-11-27; after the author's cold play the same day its top area was redone (Playtests), checked and independently reviewed, then played cold by the author, who kept it, and by friends, who liked it; the author's cold run its recorded solution. File: `src/chambers/chamber_27.json`, twenty-seventh in the play order; permanent id 27 (29, kept since the first version was never recorded, until 2026-11-29, when chamber 4.1 was cut and the ids after it moved down). Run 13's first chamber (`docs/campaign.md`, "Run 13 in detail").
 
 ## Entry
 
-Run 12, chamber 1, twist. Elements: an emitter, a receiver, a mirror box and the exit, with an antline; every wall steel but four plain walls. The player knows runs 1 to 11. It should teach that standing in a ray shuts what it holds open, even right in front of it, so the light that opens the exit must reach its receiver by a way that misses the tile in front of the exit; and that which way a mirror box turns a ray depends on the side the ray comes from. Hint: none (convention 7).
+Run 13, chamber 1, combine. Elements: slide floor, ditches, a laser over slide floor and the exit, which one receiver switches together, two emitters, a mirror box, with antlines; every wall steel but three plain walls. The player knows runs 1 to 12. It should teach that a receiver linking two elements switches both at once, so the light one of them needs the other can't have, and that a portal pair carries a light a mirror box turns to a receiver out of reach. Hint: none (convention 7).
 
 ## Layout
 
-6 × 6. The emitter **e** (2, 5), in the top wall, fires down column 2 into the plain wall (2, 0). The receiver **r** (4, 0), in the bottom wall, listens up column 4 and links the exit **E** (5, 2), in the right wall, so the tile in front of the exit, **T** (4, 2), lies on the receiver's line; **M** (4, 1) is the tile below it, in front of the receiver. Four plain walls: (2, 0), the end of the emitter's line; (4, 5), the far end of the receiver's line; (0, 1) and (5, 1), the two ends of row 1, M's row, (5, 1) just below the exit. The mirror box (1, 4), in the top left corner, slants `\`. The start (3, 4) faces left, across the ray, at the box.
+16 × 12, in two areas: the seed below, the top room above.
 
 ```
-y5  ■ ■ e ■ W ■
-y4  ■ \ . S . ■
-y3  ■ . . . . ■
-y2  ■ . . . T E
-y1  W . . . M W
-y0  ■ ■ W ■ r ■
-    0 1 2 3 4 5
+y11 ■ ■ ■ X ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■
+y10 ■ ■ ■ . . . . . ■ ■ ■ ■ ■ ■ ■ ■
+y9  ■ ■ ■ . . . . . ■ ■ ■ ■ ■ ■ ■ ■
+y8  ■ ■ ■ . . . . . _ _ _ F ■ ■ ■ ■
+y7  ■ ■ ■ . . . . . ■ ■ ■ ■ ■ ■ ■ ■
+y6  ■ ■ ■ . . . . . ■ ■ ■ ■ ■ ■ ■ ■
+y5  ■ ■ ■ ■ ~ ■ ■ e ■ ■ ■ ■ ■ ■ ■ ■
+y4  ■ _ _ _ ~ _ _ _ _ _ ■ ■ ■ ■ ■ ■
+y3  P _ _ _ ~ _ _ _ _ _ _ . . . / R
+y2  ■ . . Z j ~ ~ ~ ~ ~ ~ . . . . ■
+y1  Q _ _ _ _ _ _ _ _ _ _ . S . . ■
+y0  ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ a ■
+    0 1 2 3 4 5 6 7 8 9 10 ...    15
 ```
 
-`■` steel, `W` a plain wall, `S` the subject's start (3, 4), facing left, `\` the mirror box (1, 4), its mirror from top left to bottom right, `e` the emitter (2, 5), firing down, `r` the receiver (4, 0), listening up, linked to `E` (5, 2), closed while the receiver is dark; `T` (4, 2) the one tile the exit is entered from, `M` (4, 1) the tile between T and the receiver.
+`■` steel; `P`, `Q` and `F` the plain walls; `~` slide floor; `_` an open ditch.
 
-One antline: the receiver to the exit, (4, 0), (3, 0), (3, 2), (5, 2): left along the bottom wall, up column 3 and right along row 2 through T into the exit. It crosses each ray a route makes at right angles (column 4 at T, row 1 at (3, 1)), runs over no face that takes portals and under no box start (guideline 112).
+**Area A, the seed (bottom), the author's idea:**
+
+- **The bridge:** slide floor along row 2, from (4, 2) to (10, 2), with ditches above and below. Its head, (11, 2), is plain floor in the east room; its far end, (1, 2) and (2, 2), a plain landing.
+- **The laser Z** (3, 2), drawn `V`, lies over slide floor.
+- **The receiver R** (15, 3) links both Z and the exit **X** (3, 11). The emitter **a** (14, 0) fires up into the mirror box `/` (14, 3), in the east room's far corner, which turns it right into R. So the chamber starts with the laser off and the exit open.
+- **The junction j** (4, 2): from it, slide floor runs up column 4, through the gap (4, 5), into the top room.
+- **The start S** (12, 1) faces up.
+- **The plain walls P** (0, 3), at the far end of R's row, and **Q** (0, 1), two rows below. Both are shot from the east room, along their rows, over the ditches.
+
+**Area B, the top room** (x 3–7, y 6–10), entered at (4, 6):
+
+- **The emitter e** (7, 5), in the room's floor wall, fires up column 7 into the steel (7, 11).
+- **The plain wall F** (11, 8), at the end of row 8, behind the ditches (8, 8) to (10, 8).
+- **The exit X** (3, 11), in the room's top wall.
+
+Two antlines, leaving R in opposite directions:
+
+| # | From | To | Path | Note |
+|---|---|---|---|---|
+| 1 | R | Z | (15, 3), (15, 2), (3, 2) | Along the bridge's row, crossing a's light at right angles at (14, 2) |
+| 2 | R | X | (15, 3), (15, 11), (3, 11) | Over steel only |
 
 ## Idea
 
-Every ray into the receiver comes down column 4, so only one turned into it at M, below the doorstep, lets the subject stand on T with the exit open: the box on M, with the light brought along row 1 from the left by a pair from (2, 0) to (0, 1), which `\` turns down into the receiver.
+**Area A:** the slide must stop mid-bridge at the junction, but R holds the laser off, so it runs past. Lift the mirror box out of a's light and the next slide stops in front of the laser.
 
-From the idea pool, where it was sketched with the run (`docs/campaign.md`, "Run 12 in detail"):
+**Area B:** lifting the box also shut the exit, since R links both. So once upstairs the subject must give R light again from up there, where none of the bottom faces can be shot:
 
-> - **Run 12, chamber 1: the light across the doorstep** (twist; an emitter, a receiver, a mirror box, the exit). 6 × 6, every wall steel but four plain walls:
->
->   ```
->   y5  # # e # W #
->   y4  # \ . S . #
->   y3  # . . . . #
->   y2  # . . . . E
->   y1  W . . . . W
->   y0  # # W # r #
->       0 1 2 3 4 5
->   ```
->
->   `e` (2, 5) fires down column 2 into the plain (2, 0); `r` (4, 0) listens up column 4 and links the exit `E` (5, 2), in the right wall, so the tile in front of the exit, T (4, 2), lies on the receiver's line. Plain walls: (4, 5), the far end of the receiver's line; (2, 0), the end of the emitter's; (0, 1) and (5, 1), the two ends of row 1, (5, 1) just below the exit. The box `\` starts at (1, 4); the subject at (3, 4), facing left. Antline: (4, 0), (3, 0), (3, 2), (5, 2), along the bottom wall, up column 3 and along row 2 through T into the exit, crossing each ray at right angles and no face that takes portals (guideline 112). Idea: every ray into the receiver comes down column 4, so only one turned into it at M (4, 1), below T, misses the doorstep: the box at M, with the light brought along row 1 from the left through a pair from (2, 0) to (0, 1), which `\` turns down into the receiver. Lure: chamber 10.2's habit, a portal where the ray hits, (2, 0), and one at the far end of the receiver's line, (4, 5): the light runs down column 4, the receiver lights and the exit opens, and stepping onto T, the only tile the exit is entered from, cuts the light, so the exit shuts in front of the subject. The likely second try, the natural next press once the box is put on M from (3, 1): the other portal on (5, 1), beside the exit: the light enters M from the right, and `\` turns it up column 4, back through T. Forced: the box on M; portals on (0, 1) and (2, 0); the box's mirror (each copy unsolvable). No route needs (5, 1) or (4, 5): they are the flip's wrong try and the lure. Shown: which way a mirror box turns a ray depends on the side it comes from, met on the likely wrong try and decided on every route. 21,506 states, none dead, none with the subject standing in something blocked, none with a box under it; fewest 7 moves and 3 portals, or 8 moves and 2; 19 presses; the receiver lit with the subject on T in 8 states, each with the box on M and the pair on (2, 0) and (0, 1); the lure reached in 10 presses; key 20 bits. Gem: one realisation, the light must miss the doorstep, then one choice, which side of the box. Breaks guideline 92's last `Must` on purpose in the lure state, which can always be undone.
->
->   Risks: its frame against chamber 23 (10.2's U-turn, an exit in a side wall with a plain wall beside it) and chamber 25's opening turned top to bottom (an emitter in a horizontal wall firing along column 2, the start one row in, right of the ray, facing left at the box; its handbook reviewer); the lure is 10.2's move, and the answer's pieces are 11.1's turn and a pair; the right side, (0, 1), is one shot away, so some players will learn the flip by trial (guideline 8). Its blind reviewer rated its catch light, leaning solid, and found no shortcut, dead end or refusal that looks broken.
+- the box, put down at (7, 8), turns e's light right along row 8 into F;
+- a pair from F to P carries it out along R's row into R.
+- P must be shot before going up. Finished from below, the pair lights R with the subject downstairs, the laser goes off, and the slide no longer stops at j.
 
-It is run 10's dropped twist (guideline 41's old example, a door that shuts as the subject steps into the ray holding it open), which had no way round with one emitter and no mirror box (guideline 120); here the mirror box gives the way round.
+The mirror box does its corner job twice: downstairs by leaving it, upstairs by doing it again for another light.
 
 ## Purpose
 
-A twist (guideline 41): no new element, a new consequence of known ones. Run 10 taught that the subject cuts a ray by standing in it, and chamber 10.1 that the exit shuts while it does; here the only tile the exit is entered from lies on the receiver's line, so the light that opens the exit, brought the way chamber 10.2 taught, shuts it in the subject's face. The way round is to bring the light into the receiver's line below the doorstep, which only the mirror box can do, and only from the side its slant allows: the side a mirror box turns from, carried from run 11, is met on the likely wrong try and decided on every route. A memorable moment: the exit shutting one step from the subject.
+Graduation; the campaign's second-to-last chamber. Area A is the author's seed, a known move made harder. Area B, after the first top area was cut (Playtests), is known moves tangled, at the author's call: a box turning a light into a pair (chamber 24) that ends at the far end of the receiver's line (chamber 21). What is new is how the areas fight: one receiver holds both the laser, which must be on to go up, and the exit, which must open once up.
 
-Gem: one realisation, the light must miss the doorstep, then one choice, which side of the box.
+## Gem or flow
+
+Two steps, guideline 11 bent on purpose (decision 7): area A's light catch, then area B's order.
 
 ## Intended route
 
-1. Left to (2, 4), into the ray; turn down and shoot (2, 0), where the ray ends.
-2. Turn left and lift the box from (1, 4); carry it down column 2 to (2, 1) and right to (3, 1).
-3. Interact: the box goes down on M, facing the light's way in from the left. The key move.
-4. Turn left and shoot (0, 1): the light comes out of (0, 1) along row 1, into the subject at (3, 1).
-5. Up to (3, 2), out of row 1: the light reaches M, `\` turns it down into the receiver, which lights; its antline lights and the exit opens.
-6. Right onto T, out of every ray, and into the exit.
+1. Shoot P from the east room, along row 3.
+2. Lift the mirror box: R goes dark, the laser comes on and the exit shuts.
+3. Slide west from the head and stop at j, then up column 4 into the top room.
+4. Put the box down at (7, 8) from (6, 8). e's light turns right into F, which holds no portal yet.
+5. Shoot F, from row 8, over the box. The light goes through the pair, out of P and along row 3 into R. The laser goes off and the exit opens.
+6. Walk to (3, 10) and out.
 
-This takes 8 moves and 2 portals, 19 presses, the fewest presses (a walk of every reachable state); the fewest moves is 7, with 3 portals, and the fewest portals 2, with 8 moves (`--baseline`). Either shot can come first, and either colour on either wall; the box can go down on M only from (3, 1) or from T, its two floor neighbours.
+30 presses, the fewest (a walk of every state).
 
 ## Lure and where the player should get stuck
 
-From the first frame the ray runs down column 2 onto a plain wall, and the other lone plain wall in the top row, (4, 5), stands at the far end of the receiver's line: chamber 10.2's rule, a portal where the ray ends and one at the far end of the receiver's line. The pair works: the light runs down column 4 into the receiver, the antline lights and the exit opens, the progress a lure should show (guideline 22). Then the step onto T, the only tile the exit is entered from, cuts the light, and the exit shuts in the subject's face, for a reason the game shows at once (guideline 4); stepping back off opens it again. Where the player should get stuck is that every way the light can reach the receiver seems to cross T, since the receiver listens up the very column T stands in.
-
-The way out is a light that enters column 4 below T, at M, turned there by the mirror box. The likely second try, once the box is down on M from (3, 1) and the subject turns to the nearest plain wall, (5, 1), beside the exit, puts the other portal there: the light enters M from the right, and `\` turns it up, back through T into the plain (4, 5), so the receiver stays dark. That shows the side matters; the light from the left, through (0, 1), turns down into the receiver. Some players will find the side by trial, since (0, 1) is one shot away (guideline 8): the realisation the chamber rests on is the first, that the light must miss the doorstep.
+- **Area A:** the first slide from the head runs past the junction to the far landing, plainly. It comes back by sliding east.
+- **Area B:** the natural order of discovery goes up first, works out the box and F up there, then comes down to shoot P. That lights R with the subject below: the exit opens upstairs, the laser goes off, and the next slide overshoots j. It fails plainly, but only after the whole top is built.
+  - The way back is 19 presses (a restart costs 30): put F's colour on Q or P, go up, shoot F again over the box, which can stay where it is.
+- **Q** is a fair wrong far end (guideline 21): the light comes out along row 1, two rows off, into the right wall.
 
 ## Restrictions
 
 | # | Restriction | What it blocks |
-|---|-------------|----------------|
-| 1 | The exit in the right wall, T on the receiver's line | The lure succeeding: every ray into the receiver comes down column 4, and only one turned at M misses T. Checked: the receiver is lit with the subject on T in 8 of 21,506 states, each with the box on M and the pair on (2, 0) and (0, 1) |
-| 2 | M walled on the right by (5, 1), on the left open along row 1 to (0, 1) | Any bend into column 4 but M's: with the box kept off M, unsolvable |
-| 3 | The box's `\` | The light from the right, through (5, 1), turning into the receiver: it turns up through T. Checked: with a `/` box the chamber solves through (5, 1) instead, so the slant alone decides the side |
-| 4 | (2, 0) and (0, 1) the only pair that brings the light along row 1 from the left | Any other way in: with either made steel, unsolvable; with the box made plain, or with no box, unsolvable |
-| 5 | (4, 5) plain, at the far end of the receiver's line | Kept to set up the lure (guideline 56), chamber 10.2's pair. No route needs it: with (4, 5) and (5, 1) both steel, still solvable in 8 moves and 2 portals |
-| 6 | (5, 1) plain, beside the exit | Kept for the likely second try, which shows the side a mirror box turns from (guideline 56), and so that (0, 1) isn't the lone plain face in the side walls, which would give the side away (guideline 16; its fresh reviewer). No route needs it (restriction 5's check) |
-| 7 | The box starting in the top left corner, off every ray | The turn shown before the player looks for it: the first frame shows only the ray running straight onto (2, 0), chamber 10.2's cue, which leads into the lure |
-| 8 | Every other wall steel | Other pairs, and the trial and error they would allow (guideline 8) |
+|---|---|---|
+| 1 | Only three plain walls; every other wall is steel | Any other pair carrying a light into R, or the subject anywhere |
+| 2 | The steel (7, 11), at the end of e's column | Piping e's light with no box upstairs (guideline 123; made plain, completions without the box on (7, 8)) |
+| 3 | The steel (14, 4), at the end of a's column | Piping a's light from downstairs, with the top room never needed (made plain, completions without a portal on F) |
+| 4 | Q plain | Being stranded after finishing the pair from below (with Q steel, 112 dead states) |
+| 5 | The steel (0, 2) | A dead end (with it plain, 32 dead states) |
+| 6 | The ditches (8, 8) to (10, 8) | Walking into F's portal with the other on P, which is refused because P faces a ditch (guideline 9; floor there gives 320 such states) |
+| 7 | The far landing in area A is reached only while the laser is off, and nothing can switch it on while the subject is there | Being shut in there |
 
 ## Facts that must never be possible
 
-- Finishing without the box on M: checked, unsolvable with the box kept off it.
-- Finishing without portals on (2, 0) and (0, 1): checked, unsolvable with either steel.
-- The receiver lit with the subject on T, but with the box on M and the pair on (2, 0) and (0, 1): checked, none (the 8 such states all have them).
-- The subject standing in something blocked: checked, none among the 21,506 reachable states.
-- A dead state: checked, all 21,506 can be finished.
-- The box under the subject: nothing sends a box home here.
+- The subject standing on the laser's tile.
+- Reaching the top room without stopping at j with the laser on.
+- Completion without a portal on P, a portal on F, and the box on (7, 8).
+- The subject crossing a portal: every plain wall faces an open ditch.
 
 ## Guidelines broken on purpose
 
-Guideline 92's last `Must`, "nor let a ray cross every tile from which the subject can enter something its receiver holds open", in the lure state: the pair on (2, 0) and (4, 5) runs the light across T, the only tile the exit is entered from. It is the twist itself, and the state can always be undone: stepping off T lights the receiver again, and moving either portal changes the light's way (no reachable state is dead). Guideline 92's other cases hold: the exit, a closed exit stopping a ray, is never on a ray the receiver needs, and no portal the light goes through can close.
+- **11:** two hard steps (decision 7).
+- **99:** the size (decisions 4 and 5). The width, set by area A, already fixes the tile size, so the top room's steel costs nothing to read.
+- **Run 13 decision 8:** area B has no catch no earlier route needed, at the author's call (`docs/campaign.md`, "Run 13 in detail").
+
+## Risks named by the reviewers
+
+- **Decision 6, the harder of the two:** both reviewers judged it medium at most. Few faces, one useful tile for the box, and the top light the bottom corner's twin, so elimination finds it fast. Chamber 28 is longer. If the author's cold play finds 27 the easier, swapping the two in the play order is the fix (their ids stay). The author kept both in this order.
+- **113:** the top's move is chamber 24's. It is inherent to the idea once known moves are allowed. The first draft of the top was also in chamber 24's frame (a row turned into a column ending at the only face) and was turned (Variants tried). As built, it repeats the chamber's own bottom corner (and chamber 23's frame): an emitter firing up, the `/` box turning it right.
+- **The strand looks fatal:** the exit opens upstairs while the subject is below. The way back is 19 presses and uses Q, which otherwise reads as a lone face with no job (guideline 16). Both are named.
+- **95:** the laser runs between ditches; check its end plates in the game.
 
 ## Near misses and wrong tries
 
-None is a dead end.
-
-| # | Wrong try | What the game shows |
-|---|-----------|---------------------|
-| 1 | The lure: a pair on (2, 0) and (4, 5) | The light runs down column 4 into the receiver, the antline lights and the exit opens; the step onto T cuts the light, and the exit shuts in front of the subject; stepping back off opens it again |
-| 2 | The box on M, a pair on (2, 0) and (5, 1) | The light comes out of (5, 1) into M from the right, and `\` turns it up column 4, through T, onto (4, 5): the receiver stays dark, the light visibly turned the wrong way |
-| 3 | A pair on (2, 0) and (0, 1) with M empty | The light runs along row 1 past the receiver's column onto (5, 1): the clue, a light crossing the column below T |
-| 4 | The box down in column 2, in the emitter's ray | `\` turns the light right along that row: onto steel in rows 3 and 4, onto the closed exit in row 2, onto (5, 1) in row 1 |
-| 5 | The box on M with the pair on (2, 0) and (4, 5) | `\` turns the light coming down column 4 right, onto (5, 1): the receiver stays dark |
-| 6 | The box down on T | It bars the exit until lifted again from (3, 2), (4, 3) or M |
-| 7 | Standing in the lit ray, anywhere along it | The receiver goes dark and the exit shuts until the subject steps out |
-| 8 | Walking into a portal | The subject crosses between two plain walls; every way back is open |
+- **Shooting P only after going up:** the walk back down and up again costs 14 presses; the strand only comes if the box is already on (7, 8).
+- **F shot before the box goes down:** fine, from anywhere on row 8. The pair carries nothing until the box turns the light, and the subject standing in e's column cuts it until it steps out.
+- **The box left downstairs off its corner:** the laser stays on and the subject can go up, but the top needs the box: a trip back down.
+- **No dead state.** Every one-way step (the slide down the branch, the far landing, the strand) has a way back.
 
 ## Variants tried
 
-None built: the sketch was built as drawn. Before the proposal, the sketch's prototype was checked by two fresh reviewers, one against the handbook and one on the prototypes alone (the idea pool, "Sketched for a run").
+1. **The first version (played by the author):** the top area was a second bridge with a light barrier over slide floor, held off by a row of light, which also blocked the light bridging a ditch under the exit. The catch was to walk into a portal from inside the light, so the barrier stayed on through the whole slide out of the far portal. Cut on the author's cold play (Playtests); its idea is in the idea pool ("Cut drafts").
+2. **A knock** (designer's first round): the exit on R, a plain box a switch recalls, and the mirror box parked on the plain box's start, so the recall sends it home to its corner and relights R. It was visible, but never shown before it was the answer, which the author's call ruled out. It also used no portal (the idea pool, run 13).
+3. **The pipe in chamber 24's frame:** e in the top row firing left, the box turning it down a column of ditches into F below. 27,058 states, 37 presses, clean. The handbook reviewer found it was chamber 24 flipped top to bottom, so it was turned: e moved into the floor and F to the right.
+4. **The top room** was 6 × 5 first; trimmed to 5 × 5 (73,858 states, 30 presses).
 
 ## Checks
 
-- `npm run solve -- --baseline`: fewest moves 7, with 3 portals, and fewest portals 2, with 8 moves; four portal wall sides; key 20 bits. The macro search refuses it, as it does every chamber with a receiver.
-- Every reachable state (21,506) explored through the rules' step with the game's presses (each move key a turn, or a move when the subject already faces that way): none dead, none with the subject standing in something blocked, none with a box under the subject; fewest 19 presses; the receiver first lit after 10 presses, the lure; lit with the subject on T in 8 states, each with the box on M and the pair on (2, 0) and (0, 1).
-- Copies: with the box made plain, unsolvable; with no box, unsolvable; with (2, 0) steel, unsolvable; with (0, 1) steel, unsolvable; with the box kept off M, unsolvable (all 20,244 states dead); with a `/` box, solvable through (5, 1) instead, 7 moves and 2 portals; with (4, 5) and (5, 1) both steel, still 8 moves and 2 portals.
-- `npm run chamber:check`, `npm run smoke:engine`, `npm run random:walk`, `npm run lint` and `npm run build` pass. `npm run replay:check` and `npm run solver:check` pass with the recorded solution.
-- Played in `npm run dev` with the Chrome tool, muted, 2026-11-26, at about 48 px tiles: the box's `\` reads clearly, the four plain walls stand out from the steel, and the ray's first frame ends on (2, 0). The lure lit the receiver, its antline and the exit, and the step onto T darkened all three, the subject standing in the light one step from the exit; the box on M with the pair on (2, 0) and (5, 1) turned the light visibly up through T; moving the far portal to (0, 1) and stepping out of row 1 lit the receiver, the light crossing its own path at (2, 1) as a plain cross, and the subject stood on T with the exit open and walked out. No console error.
-- An independent check (a fresh agent with only this chamber's file, chambers 22 to 26's files and the plan, not these notes) found no shortcut, no dead end and nothing that looks broken: the same 21,506 states, fewest 7 moves and 3 portals or 8 moves and 2, 19 presses; every copy above unsolvable; the refusals all known rules (shots at the emitter, the receiver or the closed exit, shots while carrying, crossings refused by the box resting in front of the far portal, which no route needs). Rated light, edging solid: a gem with one key move, suiting a twist before a finale no harder than run 11. Its findings:
-  - The side clause is decided on every route but contrasted only on wrong tries, so within this chamber it is offered (guideline 108). Answered: every route turns light going right down at `\`, the face chamber 26 never used (its `\` turned light going left up), so across 26 and this chamber the player meets one mirror from both sides; that is how the run plants it for 12.2 (`docs/campaign.md`, run 12).
-  - Its frame echoes chamber 26, played just before: the two plain walls on 26's very tiles, (2, 0) and (4, 5), the same `\` box and a start facing left, so the lure is 26's pair with the light reversed; and the emitter in column 2, as chamber 25's, flipped. Answered: kept, as the reviewer leans, for the author's cold play: it strengthens the lure, and the answer's moves are new (a pair turning the light a quarter turn, the box off the emitter's line in front of the receiver). Mirrored left to right, the box would slant `/` and its forced turn, light going left turned down into a receiver below, would be 12.2's key turn itself, rehearsing the finale (guideline 47); a half turn would force 26's own turn; a transpose would put the emitter in the right wall firing left, as 26's.
-  - (4, 5) and (5, 1) block nothing but each sets up a lure; without (4, 5) no route could put light across the doorstep, and (5, 1) also keeps (0, 1) from being the lone plain face in the side walls (guideline 16), which would give the side away. Answered: named in Restrictions; the two side faces sharing row 1, the answer's row, is a cue left in (guideline 19).
-  - The antline hides under a ray only with the box on (2, 2), the light then running along row 2 into the closed exit, a plausible wrong try; minor. A line over walls only, (4, 0), (5, 0), (5, 2), would pass over (5, 1), the wrong side's face. Answered: kept.
-  - The `\` must read unmistakably, since a `/` solves through the other wall (guideline 95). Answered: checked in the game at about 48 px (above).
+- **Walk of every reachable state** through the rules' step, with the game's presses:
+  - 73,858 states, 2 completed (the portal colours swapped);
+  - 0 dead, 0 with the subject standing in something blocked, 0 with a box under it;
+  - 30 presses, the fewest.
+- **Key moves forced:** no completion avoids any of these:
+  - the subject on j with the laser on;
+  - a portal on P;
+  - a portal on F;
+  - the box resting on (7, 8).
+- **Copies:** F steel gives 39,760 states and no completion. Each restriction above was checked by a copy.
+- **The subject never stops on (4, 3) to (4, 5)**, so P is shot only from the east room.
+- **Guideline 92:** the pair's light misses the exit's doorstep (3, 10), the laser, j and the landing (2, 2). Cutting it at (7, 6), (7, 7) or on row 3's east floor shuts the exit and the laser comes on, both undone by stepping out.
+- **Handbook reviewer:** on the first pipe draft and again on the build. It found no shortcut, no dead end and no refusal that looks like a bug, and both lessons forced. The antlines and the frame were fixed on its findings.
+- **Blind reviewer** (on the first pipe draft): solved it by reasoning. Area A took about two minutes, the remote light about three, and the order came at once. Verdict: "fair", "medium at best".
+- **The solver's macro search refuses chambers with receivers**, so the walk stands in for it (guideline 101).
 
 ## Playtests
 
-| # | Who | Date | What the run shows |
-|---|-----|------|--------------------|
-| 1 | The author, cold | 2026-11-26 | Kept, and liked. Their recorded run goes straight to the answer: the box lifted from (2, 4), carried along row 4 and down column 3 to (3, 1) and put down on M facing right, before any portal; then (0, 1) shot from (2, 1), and (2, 0) from there facing down; the step out of column 2 lit the receiver and opened the exit, and the subject walked onto T and out (10 moves and 2 portals, 21 presses; the fewest are 7 moves with 3 portals, 8 with 2, and 19 presses). The lure and the wrong side never show in it; earlier tries, if any, leave no trace in a recording. Recorded as `chamber_27.solution.json` (Download solution) |
-| 2 | Friends, cold | 2026-11-26 | Played it and liked it, by the author's account. Their routes, and how many friends played, weren't recorded (guideline 105) |
+- **Author, cold, 2026-11-27, first version:** "the trick to pass a portal that is considered a single step is not going to be discovered/understood by users (even i was confused). redo the upper part to show another puzzle." Area A kept. The author then chose a new catch the game shows, shown first at no stake. When the designer found none left in the rules after runs 1 to 12, the author chose known moves, tangled, with portals playing a real part.
+- **Author, cold, second version, 2026-11-27:** kept ("me and my friends like them"). Their recorded run is 37 presses, 18 moves and 2 portals: the intended route in its order, P shot from the east room before lifting the box, and F shot before the box went down on (7, 8).
+- **Friends, second version:** liked it (the author's report); their routes weren't recorded.

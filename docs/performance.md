@@ -37,7 +37,7 @@ Run again once on 2026-11-29, after free movement, on the same machine: at ratio
 
 ## Play (2026-11-29)
 
-Free movement draws a frame whenever the subject's body moves or the aim turns, traces the aim line's shot through the rules on every frame it shows, reads the tiles round the subject again after each step, and paints a ray's glow again on every frame the body moves inside it, since a ray the subject stops ends at the body's edge. Measured as "Measuring play" above says, on the same machine and Chrome, pixel ratio 1, in a 1920 × 966 window: Playground 1 (15 × 15, an 840 × 840 canvas, 56 px tiles) and Chamber 28 (id 29), the largest campaign chamber (16 × 12, 896 × 672, 56 px). Draw and step are the range of the performance view's per-second averages; every sample read 60 fps and a 16.7 ms frame interval:
+Free movement draws a frame whenever the subject's body moves or the aim turns, traces the aim line's shot through the rules on every frame it shows, reads the tiles round the subject again after each step, and paints a ray's glow again on every frame the body moves inside it, since a ray the subject stops ends at the body's edge. Measured as "Measuring play" above says, on the same machine and Chrome, pixel ratio 1, in a 1920 × 966 window: Playground 1 (15 × 15, an 840 × 840 canvas, 56 px tiles) and Chamber 27, the largest campaign chamber (16 × 12, 896 × 672, 56 px). Draw and step are the range of the performance view's per-second averages; every sample read 60 fps and a 16.7 ms frame interval:
 
 | # | Chamber | Case | Draw | Rules step | Frames over 25 ms |
 |---|---|---|---|---|---|
@@ -47,12 +47,12 @@ Free movement draws a frame whenever the subject's body moves or the aim turns, 
 | 4 | Playground 1 | Walking round and round through two portals | 1.0–2.1 ms | 0.02–0.16 ms | 0 of 390 |
 | 5 | Playground 1 | Sliding across the slide room, eleven slides | 0.9–1.0 ms | 0.00–0.15 ms | 0 of 639 |
 | 6 | Playground 1 | A slide through a fizzler that breaks both open portals | 1.0–2.2 ms | 0.10–0.15 ms | 0 of 216 |
-| 7 | Chamber 28 | Walking back and forth, the pointer still | 0.6 ms | 0.06–0.07 ms | 0 of 271 |
-| 8 | Chamber 28 | Aiming: the pointer circling the subject, no keys | 0.5–0.6 ms | 0.05–0.10 ms | 0 of 331 |
-| 9 | Chamber 28 | Walking up and down inside an emitter's ray, which ends at the body | 0.7–0.8 ms | 0.02–0.08 ms | 0 of 336 |
-| 10 | Chamber 28 | Sliding back and forth along a slide row | 0.6 ms | 0.00–0.20 ms | 0 of 671 |
+| 7 | Chamber 27 | Walking back and forth, the pointer still | 0.6 ms | 0.06–0.07 ms | 0 of 271 |
+| 8 | Chamber 27 | Aiming: the pointer circling the subject, no keys | 0.5–0.6 ms | 0.05–0.10 ms | 0 of 331 |
+| 9 | Chamber 27 | Walking up and down inside an emitter's ray, which ends at the body | 0.7–0.8 ms | 0.02–0.08 ms | 0 of 336 |
+| 10 | Chamber 27 | Sliding back and forth along a slide row | 0.6 ms | 0.00–0.20 ms | 0 of 671 |
 
-Every case holds 60 fps with a wide margin: drawing takes at most about 2 ms, an eighth of a frame, and a rules step under 0.2 ms, at the timer's 0.1 ms steps, so most single steps read 0. Nothing needed changing: the aim's trace isn't cached and a ray's glow is painted again while the body moves in it. Chamber 28 was measured without portals; crossing them was measured in Playground 1.
+Every case holds 60 fps with a wide margin: drawing takes at most about 2 ms, an eighth of a frame, and a rules step under 0.2 ms, at the timer's 0.1 ms steps, so most single steps read 0. Nothing needed changing: the aim's trace isn't cached and a ray's glow is painted again while the body moves in it. Chamber 27 was measured without portals; crossing them was measured in Playground 1.
 
 ## Earlier checks
 

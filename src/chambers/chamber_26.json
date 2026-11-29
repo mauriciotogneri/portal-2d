@@ -2,78 +2,108 @@
     "version": 2,
     "size": {
         "width": 7,
-        "height": 6
+        "height": 7
     },
     "subject": {
-        "x": 5,
-        "y": 1,
-        "direction": "LEFT"
+        "x": 1,
+        "y": 2,
+        "direction": "UP"
     },
     "exit": {
-        "x": 1,
+        "x": 5,
         "y": 0,
         "id": 1
     },
     "walls": [
         {
-            "x": 2,
-            "y": 0
+            "x": 6,
+            "y": 4
         },
         {
-            "x": 4,
-            "y": 5
+            "x": 0,
+            "y": 2
         }
     ],
     "blockedWalls": [
         {
-            "xFrom": 3,
-            "xTo": 6,
+            "xFrom": 0,
+            "xTo": 2,
             "yFrom": 0,
             "yTo": 0
         },
         {
+            "x": 4,
+            "y": 0
+        },
+        {
+            "x": 6,
+            "y": 0
+        },
+        {
+            "x": 0,
+            "y": 1
+        },
+        {
+            "x": 0,
+            "y": 3
+        },
+        {
             "xFrom": 0,
             "xTo": 0,
-            "yFrom": 0,
-            "yTo": 5
-        },
-        {
-            "xFrom": 6,
-            "xTo": 6,
-            "yFrom": 1,
-            "yTo": 2
-        },
-        {
-            "xFrom": 5,
-            "xTo": 6,
-            "yFrom": 4,
-            "yTo": 5
-        },
-        {
-            "xFrom": 3,
-            "xTo": 3,
-            "yFrom": 4,
-            "yTo": 5
+            "yFrom": 5,
+            "yTo": 6
         },
         {
             "xFrom": 1,
-            "xTo": 1,
-            "yFrom": 4,
-            "yTo": 5
+            "xTo": 2,
+            "yFrom": 6,
+            "yTo": 6
+        },
+        {
+            "xFrom": 4,
+            "xTo": 6,
+            "yFrom": 6,
+            "yTo": 6
+        },
+        {
+            "x": 6,
+            "y": 1
+        },
+        {
+            "x": 6,
+            "y": 3
+        },
+        {
+            "x": 6,
+            "y": 5
         }
     ],
     "emitters": [
         {
+            "x": 0,
+            "y": 4,
+            "direction": "RIGHT"
+        },
+        {
             "x": 6,
-            "y": 3,
-            "direction": "LEFT"
+            "y": 2,
+            "direction": "LEFT",
+            "id": 2
         }
     ],
     "receivers": [
         {
-            "x": 2,
-            "y": 5,
+            "x": 3,
+            "y": 6,
             "direction": "DOWN",
+            "links": [
+                2
+            ]
+        },
+        {
+            "x": 3,
+            "y": 0,
+            "direction": "UP",
             "links": [
                 1
             ]
@@ -81,25 +111,9 @@
     ],
     "boxes": [
         {
-            "x": 2,
+            "x": 1,
             "y": 3,
-            "mirror": "\\"
-        }
-    ],
-    "buttons": [
-        {
-            "x": 4,
-            "y": 3,
-            "links": [
-                2
-            ]
-        }
-    ],
-    "doors": [
-        {
-            "x": 2,
-            "y": 4,
-            "id": 2
+            "mirror": "/"
         }
     ],
     "antlines": [
@@ -107,24 +121,24 @@
             "link": 2,
             "path": [
                 {
-                    "x": 4,
+                    "x": 3,
+                    "y": 6
+                },
+                {
+                    "x": 5,
+                    "y": 6
+                },
+                {
+                    "x": 5,
                     "y": 3
                 },
                 {
-                    "x": 4,
+                    "x": 6,
+                    "y": 3
+                },
+                {
+                    "x": 6,
                     "y": 2
-                },
-                {
-                    "x": 3,
-                    "y": 2
-                },
-                {
-                    "x": 3,
-                    "y": 4
-                },
-                {
-                    "x": 2,
-                    "y": 4
                 }
             ]
         },
@@ -132,19 +146,11 @@
             "link": 1,
             "path": [
                 {
-                    "x": 2,
-                    "y": 5
-                },
-                {
-                    "x": 0,
-                    "y": 5
-                },
-                {
-                    "x": 0,
+                    "x": 3,
                     "y": 0
                 },
                 {
-                    "x": 1,
+                    "x": 5,
                     "y": 0
                 }
             ]

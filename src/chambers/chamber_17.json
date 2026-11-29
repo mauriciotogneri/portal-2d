@@ -2,7 +2,7 @@
     "version": 2,
     "size": {
         "width": 7,
-        "height": 6
+        "height": 4
     },
     "subject": {
         "x": 5,
@@ -10,144 +10,64 @@
         "direction": "LEFT"
     },
     "exit": {
-        "x": 1,
+        "x": 3,
         "y": 0,
         "blocked": false
     },
-    "walls": [
-        {
-            "x": 4,
-            "y": 5
-        },
-        {
-            "x": 0,
-            "y": 2
-        }
-    ],
     "blockedWalls": [
         {
             "xFrom": 0,
-            "xTo": 3,
+            "xTo": 6,
             "yFrom": 3,
-            "yTo": 5
+            "yTo": 3
         },
         {
-            "xFrom": 5,
-            "xTo": 6,
-            "yFrom": 5,
-            "yTo": 5
+            "xFrom": 0,
+            "xTo": 0,
+            "yFrom": 1,
+            "yTo": 2
         },
         {
             "xFrom": 6,
             "xTo": 6,
             "yFrom": 1,
-            "yTo": 4
+            "yTo": 2
         },
         {
             "xFrom": 0,
-            "xTo": 0,
+            "xTo": 2,
             "yFrom": 0,
-            "yTo": 1
+            "yTo": 0
         },
         {
-            "xFrom": 2,
-            "xTo": 3,
-            "yFrom": 1,
-            "yTo": 1
-        },
-        {
-            "xFrom": 2,
+            "xFrom": 4,
             "xTo": 6,
             "yFrom": 0,
             "yTo": 0
         }
     ],
-    "lasers": [
+    "slideFloors": [
         {
-            "x": 2,
-            "y": 2,
-            "direction": "V"
-        }
-    ],
-    "doors": [
+            "xFrom": 1,
+            "xTo": 3,
+            "yFrom": 2,
+            "yTo": 2
+        },
         {
-            "x": 3,
-            "y": 2,
-            "id": 1
+            "x": 5,
+            "y": 2
+        },
+        {
+            "xFrom": 1,
+            "xTo": 5,
+            "yFrom": 1,
+            "yTo": 1
         }
     ],
     "boxes": [
         {
-            "x": 4,
-            "y": 1
-        }
-    ],
-    "buttons": [
-        {
-            "x": 5,
-            "y": 1,
-            "links": [
-                1,
-                2
-            ]
-        }
-    ],
-    "arrows": [
-        {
-            "x": 4,
-            "y": 3,
-            "direction": "UP",
-            "id": 2,
-            "turnedDirection": "LEFT"
-        },
-        {
-            "x": 5,
-            "y": 3,
-            "direction": "DOWN"
-        }
-    ],
-    "antlines": [
-        {
-            "link": 1,
-            "path": [
-                {
-                    "x": 5,
-                    "y": 1
-                },
-                {
-                    "x": 5,
-                    "y": 0
-                },
-                {
-                    "x": 3,
-                    "y": 0
-                },
-                {
-                    "x": 3,
-                    "y": 2
-                }
-            ]
-        },
-        {
-            "link": 2,
-            "path": [
-                {
-                    "x": 5,
-                    "y": 1
-                },
-                {
-                    "x": 5,
-                    "y": 2
-                },
-                {
-                    "x": 4,
-                    "y": 2
-                },
-                {
-                    "x": 4,
-                    "y": 3
-                }
-            ]
+            "x": 1,
+            "y": 2
         }
     ]
 }

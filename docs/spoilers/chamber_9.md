@@ -1,127 +1,124 @@
-# Chamber 9 (run 4, chamber 4.2)
+# Chamber 9 (run 5, chamber 5.1)
 
 Spoilers: the author reads this only after playing the chamber cold.
 
-Status: kept by the author on 2026-11-23, their cold run its recorded solution. File: `src/chambers/chamber_9.json`, eighth in the play order; permanent id 9. Designed together with chambers 4.1 (id 8) and 4.3 (id 10), all three before the author played any (the author's call, 2026-11-23).
+Status: kept by the author on 2026-11-23, their cold run its recorded solution. File: `src/chambers/chamber_9.json`, ninth in the play order; permanent id 9 (11 until 2026-11-29, when chamber 4.1 was cut and the ids after it moved down). Designed together with chambers 5.2 (built as id 12, cut on the author's play: the idea pool, "Cut drafts") and 5.3 (built as id 13, now id 10), all three before the author played any (the author's call, 2026-11-23, as for runs 2 to 4).
 
 ## Entry
 
-Run 4, chamber 2, teach. Elements: a switch, a box that starts absent, a button, a door; walls, steel and the exit are known from run 1. The player knows runs 1 to 3 and chamber 4.1 (the switch). It should teach that a box can start absent: using a switch linked to it brings it in on its start tile, and from then on it is a box like any other. Hint: none (convention 7).
+Run 5, chamber 1, teach. Elements: steel a button opens, a box, a button, a laser, and an antline; walls, steel and the exit are known from run 1. The player knows runs 1 to 4. It should teach that steel a button links takes portals while the button is held, its antline leading to it, and a box can hold it for the subject; that a laser stops the subject but not a shot; and that a shot passes a resting box. Hint: none (convention 7).
 
 ## Layout
 
-5 × 7, upright. A 3 × 4 room, the door in the middle of its top wall and the exit right above the door, in the chamber's top wall. The subject starts in the bottom left corner, facing right at the switch two tiles away in the bottom right corner. Two tiles above the switch, in the room's right column, the box's start: bare floor, since the box starts absent. The button is on the room's left wall, in that same row. Every wall is steel.
+7 × 6. A laser run splits the room wall to wall: below it the subject's side, 5 × 2; above it one row, with the exit at its right end, in the chamber's right wall. The subject starts in the middle of the lower row, facing up at the button **B** one step ahead; straight above, past the laser and the far row, **K**, a one-tile blocked wall in the top wall, linked to B. The box rests in the subject's side's bottom left corner. Every wall is steel but K and **N**, a plain face in the bottom wall right under the start.
 
 ```
-y6  ■ ■ E ■ ■
-y5  ■ ■ D ■ ■
-y4  ■ . . . ■
-y3  ■ o . a ■
-y2  ■ . . . ■
-y1  ■ S . s ■
-y0  ■ ■ ■ ■ ■
-    0 1 2 3 4
+y5  ■ ■ ■ K ■ ■ ■
+y4  ■ . . . . . E
+y3  ■ L L L L L ■
+y2  ■ . . B . . ■
+y1  ■ x . S . . ■
+y0  ■ ■ ■ N ■ ■ ■
+    0 1 2 3 4 5 6
 ```
 
-`■` steel, `S` the subject's start (1, 1), facing right, `s` the switch (3, 1), linked to the box, `a` the box's start (3, 3), where nothing is drawn until the switch brings it in, `o` the button (1, 3), linked to the door, `D` the door (2, 5) (linked, so it starts closed), `E` the exit (2, 6) (open).
+`■` steel, `S` the subject's start (3, 1), facing up, `B` the button (3, 2), linked to K, `x` the box (1, 1), `L` the laser run (1, 3) to (5, 3), horizontal, on (no link reaches it), `K` the blocked wall (3, 5), linked, so it starts refusing portals, `N` a plain wall (3, 0), `E` the exit (6, 4) (open).
 
-One antline, the button's: (1, 3), (1, 4), (2, 4), (2, 5), into the door from below. The switch has none to the box, since 2026-11-23: the box appearing on its start tile the moment the switch is used shows the link (guideline 96; Variants tried).
+One antline, B to K: (3, 2), (3, 5), straight up under the laser and across the far row into K from below.
 
 ## Idea
 
-The room holds no box until the switch brings one in on a bare floor tile, and that box then goes onto the button like any other.
+The box on B holds K's steel open, so a portal shot onto K over the box, with one on N, carries the subject past the laser, which it can't walk across.
 
-From the idea pool, where it was sketched as a plant of chamber 4.3 (guideline 51):
+From the idea pool, where it was sketched as a plant of chamber 5.3 (guideline 51):
 
-> - **Run 4, chamber 2: the box the switch brings in** (teach; a plant of chamber 4.3's sketch, since 2026-11-23). No box in view: the room holds a switch, a button and the door it opens before the exit, and the switch's antline runs to a bare floor tile, the start of a box that starts absent. Using the switch brings the box in there, gathering from pieces; the subject carries it onto the button and walks out. First contact forced, safe and unambiguous (guideline 24): no box exists until the switch is used, so every route uses it, and the box is then carried like any other. What it plants for 4.3: a switch linked to a box puts it on its start tile, the tile its antline ends on. Not forced: a second use, which would send the box home from wherever it lies, offered as a rescue only; a box flying home from elsewhere, met in 4.3. _Check:_ guideline 114 (the start off the switch's tile, the only one the subject stands on when the switch acts); 113 (every route is 4.1's interact, then chamber 1.3's box onto its button, only the box appearing new, so it may read as 1.3: the author's play will tell); 112 and 4 (in the prototype the switch's antline ends beside the button, so check in the game that it doesn't seem to lead to the button); 59 (the button not beside its door); 80 (the switch off the tiles where the box goes down). Feasibility, 2026-11-23: a prototype (7 × 4, every wall steel, the switch in the room's top left corner, the box's start two tiles right of it, the button beside that, the door below the button's right, then the exit): 7 moves and 0 portals; all 265 reachable states can be finished, with or without the turn key; the copy without the switch and its box is unsolvable.
+> - **Run 5, chamber 1: steel that opens** (teach; a plant of chamber 5.3's sketch, from idea 19 below). A laser run splits the room wall to wall, the exit beyond it; the only face beyond that the subject's side sees is **K**, a one-tile blocked wall linked to button **B** on the subject's side, an antline from B straight to it; the box lies on the subject's side, which has one face that takes portals, **N**. The subject starts one step from B, facing it and K beyond. The route: the box on B, K's steel slides back, a portal on K, shot over the box on B, and one on N, cross, out. First contact forced, safe and unambiguous (guideline 24): nothing past the laser is reached without a portal on K, which takes one only while B is held, and the subject can't hold B and cross, since no plain face stands beside B (guideline 60). Its fresh reviewer found that every route shoots over the box on B, which no earlier route had to (chamber 1.4's recorded solution does it by choice), so the entry names a shot passing a resting box; moving B off K's column would drop it, and the lure with it. The lure: chamber 1.3's step onto the button, and 2.4's shot from it: the subject on B opens K, a shot puts a portal on it, and the step off shuts the steel, the portal gone with it, three presses from the start, nothing lost (guideline 28); not forced (guideline 108), which 5.2 is there for. The laser's first contact: it plays an open ditch's part (it stops the subject and lets the shot through), which run 1 taught; still a second new element in a teach, a bend of guideline 24 named in the outline, and its glow draws the eye from the still steel (guideline 20), which the antline from B to K offsets. It runs wall to wall, so no shot reaches the walls behind its end plates. _Check:_ guideline 60; 31 (B and K in view from the start, the antline between); 17 (as 5.3); 113 (the route is box on a button, a shot over a barrier and a crossing, the shape of chamber 1.3 and 1.1, and of cut 2.2, which the author found "same as chamber 4": what differs is that the shot's target is the steel the button changes, in view as it opens; the author's play will tell); 47 (K must stay the only far face, with the exit beyond, so no shot from the far side is ever needed). Feasibility, 2026-11-23: a prototype (7 × 6: the subject's side 5 × 2 below a laser row, one row above it with the exit in its right wall, every wall steel but K, in the top wall, and N, straight below the start): 6 moves and 2 portals, both the fewest; all 1,546 reachable states can be finished, none of 1,017 dead without the turn key; copies without the box, or with K unlinked steel, are unsolvable from `--baseline` and `--par`; the lure (up, a shot, down) closes the portal on K in three presses. A fresh reviewer, given only the file and the entry, found the same counts, no dead end and no shortcut.
 
-Built, the sketch holds, with these changes:
-
-- **Upright.** The door and the exit are at the top and the room is taller than it is wide, so it doesn't look like chamber 1.3's wide room, whose route it shares (the sketch's risk).
-- **No line from the switch**, since 2026-11-23. As built and played, the sketch's line from the switch to the box's start ran as one straight column, two tiles up, so the subject on the switch, turning up, looked along it at where the box gathers; the author removed it, since the box appearing there the moment the switch is used shows players the link (guideline 96; Variants tried).
-- **The box's start is off the switch's neighbours**: a box appearing right in front of the subject standing on the switch invites interact there, which uses the switch again rather than picking the box up (guideline 80's refusal, in another form).
-- **The start is two tiles from the switch, facing it, in the bottom row**, where chamber 4.1's start is beside its switch in its room's lower row, under the room's top row, so the two chambers don't open alike.
+Built as its prototype, tile for tile: the counts below are the sketch's. The box's start was tried in five other places (Variants tried) and kept in the corner.
 
 ## Purpose
 
-Teaching: the box that starts absent (decision 12 of `docs/campaign.md`), its first contact forced, safe and unambiguous (guideline 24): no box exists until the switch is used, so every route uses it, and the box is then carried like any other. Its plant for chamber 4.3: a switch linked to a box puts it on its start tile. It may also leave the belief that a switch makes boxes, which walks players into 4.3's trap (guideline 27, used there).
+Teaching: steel a button opens, a new element, and the laser, new but asking no new rule (an open ditch's part, run 1), and a shot over a resting box, which no earlier route had to make. Its plants for 5.3: steel a button holds open takes portals, and its likeliest wrong try, the lure below, shows the portal on it closing as it shuts; and the room itself, which 5.3 keeps (as the cut 5.2 did).
 
-Flow: no hard step.
+Gem, a small one: one step, the box onto B so the steel stays open without the subject, then a plain crossing.
 
 ## Intended route
 
-1. Walk right twice, onto the switch.
-2. Interact: the box takes shape on (3, 3) from gathering pieces, with the sound of a box sent home.
-3. Step up to (3, 2), facing the box; interact: pick it up.
-4. Step up onto (3, 3) and left to (2, 3), facing the button; interact: the box goes down on it; the door opens and its line lights.
-5. Walk up through the door and out through the exit.
+1. Step left to (2, 1); interact: pick up the box from the corner.
+2. Step right to (3, 1); turn up in place; interact: the box goes down on B, which lights its line, and K's steel slides back.
+3. Shoot blue up, over the box and the laser, onto K.
+4. Press down (the wall below only turns the subject); shoot orange onto N.
+5. Press down: walk into N and come out of K onto (3, 4), facing down.
+6. Walk right three tiles and out through the exit.
 
-Solver: 8 moves and 0 portals, both the fewest; the state walk's fewest presses (11) are this route. No route needs the turn key (the same 11 presses without it).
+Solver: 6 moves and 2 portals, both the fewest; the state walk's fewest presses (12) are this route, the portals in either order. Without the turn key, 16 presses: the box goes down on B from beside it after a run-up.
 
 ## Lure and where the player should get stuck
 
-A teach chamber has no lure. A button, a door and its line are in view, as in chamber 2.4 (1.3's and 1.4's buttons open the exit), but no box anywhere: run 1's habit says find the box. Where the player may stall: looking for it, until they use the switch, which chambers 2.4 and 4.1 taught, and the box appears on an empty floor tile in view. Standing on the button without a box opens the door only while the subject is there, as in 1.3.
+The subject starts facing B: stepping on it (chamber 1.3's step onto the button) slides K's steel back and lights B's line; a shot puts a portal on K (chamber 2.4's shot from the button); the step off shuts the steel, and the portal goes with it. Three presses from the start, plain at once, nothing lost (guideline 28): the shot can be made again. Not forced (guideline 108): a player who brings the box first never meets it. 5.2 forced the closing and was cut, so no chamber forces it before 5.3, whose own lure shows it as no loss. Where the player should get stuck: hardly at all; seeing that the box, not the subject, has to hold K, and then shooting over it.
 
 ## Restrictions
 
 | # | Restriction | What it blocks |
 |---|-------------|----------------|
-| 1 | The door, linked to the button, right in front of the exit | Walking out: the copy with the switch and its box removed is unsolvable from `--baseline` and `--par` |
-| 2 | No box but the absent one | Skipping the switch: the walk refusing every step in which a box appears (48 states) reaches no completion |
-| 3 | The button off the door's neighbours | Guideline 59: stepping off the button into the doorway |
-| 4 | The box's start off the switch and its neighbours, off the button's neighbours and off the button's line | Guideline 114 (the switch acts only while the subject stands on it, so the box never lands under the subject: checked, never), the box appearing in front of the subject on the switch (Idea), and guideline 112 |
-| 5 | The switch off the button's neighbours | Guideline 80: no tile the box goes down from onto the button is a switch |
-| 6 | Every wall steel | Nothing to cross: the chamber is about the box; 4.1 keeps portals in use before 4.3 |
+| 1 | K linked to B, steel until B is held | Crossing without the button: the copy with K unlinked steel is unsolvable from `--baseline` and `--par` |
+| 2 | One box, and no plain face beside B | Holding B and crossing: the subject on B can shoot both K and N, but walks into N only from (3, 1), off B (guideline 60); the copy without the box is unsolvable |
+| 3 | The laser run wall to wall | Walking to the exit; its end plates face steel, so no shot is lost to them |
+| 4 | Every wall steel but K and N | Faces the idea doesn't need (guidelines 56 and 75): N is the subject's side's only face, K the only one past the laser |
+| 5 | B in K's column, the start right below B | Every route shooting over the box on B: the walk refusing every portal-opening shot over it reaches no completion. B off the column would drop that lesson, and the lure with it |
 
 ## Facts that must never be possible
 
-- Finishing without the switch bringing the box in. Checked: the walk refusing it reaches no completion, and the copy without the switch and its box is unsolvable.
-- The box landing under the subject. Checked: no reachable state has it.
-- A portal anywhere. Checked: the solver counts 0 portal wall sides.
-- The subject in the shut doorway. Checked: every reachable state.
-- A state from which the chamber can't be finished. Checked: all 585 reachable states can be finished, with or without the turn key.
+- Crossing the laser without the box on B. Checked: the copy without the box is unsolvable, and the subject can't hold B while it walks into N.
+- Finishing without a shot passing the box on B. Checked: the walk refusing it reaches no completion.
+- The box past the laser. Checked by argument: K takes a portal only while the box rests on B, so the box is never carried across.
+- The subject in the laser, or the box under the subject. Checked: no reachable state has either.
+- A dead state. Checked: all 1,546 reachable states can be finished, and none of 1,017 without the turn key.
 
 ## Guidelines broken on purpose
 
-None. Guideline 113, the sketch's risk: every route is chamber 4.1's interact on a switch, then chamber 1.3's box onto its button, only the box appearing being new, so it may read as 1.3. The author's play will tell.
+- 24, bent: a second new element in a teach. The laser asks for no rule the player hasn't met, only a new look; its glow draws the eye from the still steel (guideline 20), which B's line offsets. Named in the outline.
+- 17, bent: the laser does nothing here that an open ditch wouldn't. It is met in run 5 so runs 6 and 7 can use it as a barrier before run 8's light barrier and run 9's slides set it apart. Named in the outline.
+- 113, a risk the author chose to take: the route has the shape of chambers 1.3 and 1.1 (a box on a button, a shot over a barrier, a crossing), and cut 2.2 was found "same as chamber 4". What differs is that the shot's target is the steel the button changes, in view as it opens. Kept as a teach of its own, to be judged on the author's cold play.
 
 ## Near misses and wrong tries
 
-None is a dead end: every reachable state can still be finished.
+None is a dead end.
 
 | # | Wrong try | What the game shows |
 |---|-----------|---------------------|
-| 1 | Standing on the button | The door opens while the subject is there and shuts on the step off, its line lit only meanwhile |
-| 2 | Stepping onto the switch without interact | Nothing |
-| 3 | Using the switch again, the box still on its start | Nothing: a box already on its start isn't sent back |
-| 4 | Using the switch again once the box has moved | The box comes apart and flies home to (3, 3); on the button, the door shuts as it leaves. A rescue the chamber offers and never needs; no route needs a second use (a later chamber shows it before any relies on it) |
-| 5 | Interact on the switch while carrying the box | Refused, with the error sound; the box stays in hand. The switch lies off the way to the button |
-| 6 | Putting the box down in front of the door, on (2, 4) | It bars the way; picked up again from beside it |
-| 7 | Shooting | A miss ripple on steel |
+| 1 | Standing on B, shooting K, stepping off | K's steel slides shut and the portal on it goes; shot again later |
+| 2 | Standing on B, shooting K and N, then stepping down and walking into N | K's portal goes on the step off B; with one portal open, walking into N only turns the subject |
+| 3 | The box put down on (3, 1), in front of N | Nothing crosses onto N's tile while it rests there; picked up again from beside it |
+| 4 | The box put down anywhere but B | K stays steel and B's line dark |
+| 5 | Shooting the steel, or K while B is up | A miss ripple |
+| 6 | Walking into the laser | The subject stops, facing it |
+| 7 | Shooting while carrying the box | Refused, with the error sound |
 
 ## Variants tried
 
-- The sketch's prototype (7 × 4, the switch in the top left corner, the box's start two tiles right of it, the button beside that): not built; its box's start beside the button left a carry of one step.
-- B: the same upright room with the switch in the bottom left corner and the start beside it, facing it, the box's start reached by a line along the second row (585 states, none dead, 7 moves). Not kept: it opened exactly as chamber 4.1 does.
-- C, kept: the start two tiles from the switch.
-- The switch's antline, as kept and played: (3, 1), (3, 3), straight up from the switch to the box's start, the bare tile, lit once the switch was used. Removed 2026-11-23, the author's call: players see that the switch brings the box in there, since the box appears on that tile the moment the switch is used, so a switch that brings in a box that starts absent now gets no line (guideline 96, convention 3). The button's line is unchanged. The chamber's hash leaves its antlines out, so the recorded solution stands, and nothing about play changed.
+- The box's start at (1, 2), (2, 1), (4, 1), (5, 1) and (5, 2): the same 1,546 states, none dead; 8, 4, 4, 6 and 8 moves. At (2, 1) or (4, 1) the box lies beside the start, handed over; at (1, 2) or (5, 2) the walk is longer for nothing. The corner, the sketch's place, is kept.
 
 ## Checks
 
-- `npm run solve -- --baseline --par`: 8 moves and 0 portals, both searches; 0 portal wall sides; key 13 bits.
-- The copy with the switch and its box removed: unsolvable from `--baseline` and `--par`.
-- Every reachable state (585, one completed) explored through the rules' step: each can still be finished, and none breaks a fact above. With every turn action refused: 426 states, completed in 11 presses.
+- `npm run solve -- --baseline --par`: 6 moves and 2 portals, both searches; 2 portal wall sides; key 18 bits.
+- Copies without the box, or with K unlinked steel: unsolvable from `--baseline` and `--par`.
+- Every reachable state (1,546, two completed) explored through the rules' step: none dead, none breaking a fact above. With every turn action refused: 1,017 states, none dead.
+- The walk refusing every portal-opening shot over the box on B: no completion.
+- The lure: up, blue, down closes K's portal in three presses.
 - `npm run chamber:check` passes.
-- Played through in the real game (headless Chrome with a throwaway profile, the dev server on a port of its own): the switch, the box gathering on (3, 3) at the end of its lit line (the line since removed: Variants tried), the pickup, the put-down on the button, the door opening and the walk out, completing the chamber with no console error.
-- An independent check (a fresh agent with only the file and the plan's entry, no notes) found no shortcut, no dead end and no `Must` breached: its own walk found 585 states (426 without the turn key), none unfinishable, the box never under the subject, 8 moves and 0 portals, every completion with the box on the button, and the copy without the switch and its box unsolvable from both searches. Both halves of the lesson are forced, and the combine's move isn't rehearsed: no route uses the switch on a box resting on the button, though a curious player can. Its judgment calls:
-  - Refusals that could look like bugs: interact on the switch while carrying (wrong try 5), and a put-down facing the switch from (2, 1) or (3, 2). None lies between the box and the button. Accepted.
-  - Where the switch's line seems to end: a line stops a sixth of a tile short of its element's tile and the switch hides its start, so before the box exists it shows as a short stub over (3, 2), pointing at the bare tile, and could be read as ending on (3, 2). Seen in the game, it points at (3, 3), and the box then gathers there in view (guideline 70), which settles it; chamber 4.3's line ends under a box already resting there. Accepted, to watch in the author's play. Moot since 2026-11-23, when the line was removed (Variants tried).
-  - It reads close to chamber 1.3 (guideline 113): after one use of a switch, the route is 1.3's, only the box appearing being new. Acceptable for a teach (guideline 24); the sketch named the same risk.
-  - Its opening was close to chamber 4.1's mirrored; since then 4.1 was turned upside down (its notes, variant C), so the two open differently.
+- An independent check (a fresh agent with only the file and the plan's entry, no notes) found no shortcut, no dead end and no `Must` breached: its own walk found 1,546 states, 1,017 without the turn key, none dead; 6 moves and 2 portals; copies without the box, with K unlinked steel or with N steel are unsolvable, and without the laser it is a 6-move walk with no portal; every route shoots past the box on B and past the laser, and no chamber from 1 to 10 forces a shot past a resting box. Its judgment calls:
+  - The lure shows a portal closing by itself, a likely false loss (guideline 28), before any chamber forces it as no loss (5.2 did, and was cut). Accepted: it is the natural first try, fails within three presses, shows "while the button is held", and a shot puts the portal back.
+  - 5.3's lesson can be met here: the box on B, both portals placed, then the box lifted, and K shuts on its portal. Accepted: nothing past the laser needs the box, so few will lift it, and meeting it here only plants 5.3's lure (guideline 47 warns against rehearsing the answer, the shot from past the laser, which no route here makes).
+  - "A laser stops the subject" is only a refusal (guideline 108). Accepted, as the outline does: every route works round it.
+  - It may read as 1.3 plus 1.1 (guideline 113); moderate risk, for the author's play.
+  - B's line runs under the laser, whose beam may hide that tile's middle dot: checked in the game below.
+- `npm run replay:check` passes on the author's recorded run: 6 moves and 2 portals.
+- Played through in the real game (`npm run dev` in Chrome, the tab muted): the lure (up, a shot, down) opens K, puts a portal on it and closes it on the step off, B's line lighting and going dark; then the route without the turn key (the box onto B from beside it, a shot over it onto K, one onto N, the crossing, the walk out), completing the chamber with no console error. B's line reads as one straight line from B to K: the beam hides only the dot under it, the dots either side show. The turn key wasn't tried in the game, since the browser tool sends Shift only as a modifier, not as the held key the game reads.
 
 ## Playtests
 
 | # | Who | Date | What the run shows |
 |---|-----|------|--------------------|
-| 1 | The author, cold | 2026-11-23 | Played after chamber 4.1. Exactly the intended route: onto the switch, the box brought in, picked up from (3, 2), carried up and left and put down on the button from (2, 3), out through the door (8 moves, 0 portals, both the fewest). The recorded run (restarts before it, if any, aren't in it) met none of the wrong tries. Recorded as `chamber_9.solution.json` (Download solution); kept: "i like those" |
-| 2 | Friends, cold | 2026-11-23 | Played it with the rest of run 4, by the author's account. Their routes, and how many friends played, weren't recorded, so what it taught them can't be shown (guideline 105) |
+| 1 | The author, cold | 2026-11-23 | Kept ("ok"). Their recorded run is the intended route: the box from the corner onto B, put down with a turn in place, a portal on N, then one on K over the box, the crossing and the walk out (6 moves and 2 portals, both the fewest). The lure doesn't show in it; earlier tries, if any, leave no trace in a recording. Recorded as `chamber_9.solution.json` (Download solution) |
+| 2 | Friends, cold | 2026-11-23 | Played it and liked it, by the author's account. Their routes, and how many friends played, weren't recorded (guideline 105) |

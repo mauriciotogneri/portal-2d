@@ -1,97 +1,111 @@
-# Chamber 15 (run 7, chamber 7.1)
+# Chamber 15 (run 8, chamber 8.1)
 
 Spoilers: the author reads this only after playing the chamber cold.
 
-Status: kept by the author on 2026-11-24, after their cold play; their cold run its recorded solution. File: `src/chambers/chamber_15.json`, fourteenth in the play order; permanent id 15. Designed together with chamber 7.2 (id 16), both before the author plays either (approved with the plan, 2026-11-24, as for runs 2 to 6); a third, 7.3, was built with them and cut before the author played it (the idea pool, "Sketched for a run").
+Status: kept by the author on 2026-11-24, after their cold play; their cold run its recorded solution. File: `src/chambers/chamber_15.json`, fifteenth in the play order; permanent id 15 (17 until 2026-11-29, when chamber 4.1 was cut and the ids after it moved down). Run 8's one chamber (`docs/campaign.md`, "Run 8 in detail"). On 2026-11-29 the author had its light barrier L made a door on the same tile, linked the same way, and the recorded run was replayed on it unchanged (same moves, portals and final state). The walls above and below L are steel, so the door plays the light barrier's rules there: these notes still call it L, and the checks below, made with the light barrier, hold for the door.
 
 ## Entry
 
-Run 7, chamber 1, teach, and the run's first chamber. Elements: arrows, a box, a button and the exit, with an antline; walls and steel are known from run 1. The player knows runs 1 to 6. It should teach that an arrow lets the subject on only its way, so a run of them is a one-way road, and that a portal takes the subject back past it. Hint: none (convention 7).
+Run 8, chamber 1, combine, and the run's only chamber: run 7's missing combine, serving arrows too, and, until the light barrier became a door, the light barrier's first contact. Elements: a door, a laser, an arrow a button turns, an arrow, a box, a button and the exit, with antlines. The player knows runs 1 to 7. It should teach that a closed door stops the subject and shots, where the laser beside it stops only the subject, and that its button opens it while held; that one button can link two elements, each with its antline; and that an arrow a button turns can close a way. Hint: none (convention 7).
 
 ## Layout
 
-7 × 6. A room along the fifth row, the start in its fourth tile facing the box at its right end and the exit in its left wall; from the room's middle tile a road of two arrows runs down to the bottom row, where the button stands two tiles left of the road's foot. Every wall is steel but two plain walls, **W** over the road's head and **Q** beside its foot.
+7 × 6. Along the third row, from the left wall: **F**, the landing **t** (1, 2), the laser, the door, then the start area, (4, 2), (5, 2), (4, 1) and the button B (5, 1), with the box at (4, 1). Under t, the tile (1, 1) and the exit in the bottom wall. Above the start area's left column, the turnable arrow **A** (4, 3), and above it the pocket, (4, 4) and (5, 4), under **G**; from the pocket's right tile a fixed arrow (5, 3) leads back down to the start. Every wall is steel but F and G.
 
 ```
-y5  ■ ■ ■ W ■ ■ ■
-y4  E . . . S b ■
-y3  ■ ■ ■ v ■ ■ ■
-y2  ■ ■ ■ v ■ ■ ■
-y1  ■ B . . Q ■ ■
-y0  ■ ■ ■ ■ ■ ■ ■
+y5  ■ ■ ■ ■ G ■ ■
+y4  ■ ■ ■ ■ . . ■
+y3  ■ ■ ■ ■ A v ■
+y2  F . Z L . S ■
+y1  ■ . ■ ■ b B ■
+y0  ■ E ■ ■ ■ ■ ■
     0 1 2 3 4 5 6
 ```
 
-`■` steel, `S` the subject's start (4, 4), facing right, `b` the box (5, 4), `v` arrows (3, 3) and (3, 2), pointing down, `B` the button (1, 1), linked to the exit, `E` the exit (0, 4), linked, so it starts closed, `W` a plain wall (3, 5), `Q` a plain wall (4, 1).
+`■` steel, `S` the subject's start (5, 2), facing left, `b` the box (4, 1), `B` the button (5, 1), linked to `L` and `A`, `Z` a laser (2, 2), V, on, no link, `L` the door (3, 2), between steel above and below, linked, so it starts closed (a light barrier, V, until 2026-11-29), `A` the arrow (4, 3), pointing up, turned left while B is held, `v` a fixed arrow (5, 3), pointing down, `E` the exit (1, 0), open, `F` a plain wall (0, 2), `G` a plain wall (4, 5).
 
-The faces: **W**, the bottom face of (3, 5), over the road's head (3, 4), the room's only face; **Q**, the west face of (4, 1), beside the road's foot (3, 1), the bottom row's only face. The room sees W; the bottom row sees Q along its row and W up the road's column, over the arrows.
+The faces: **F**, the east face of (0, 2), over t, T's top tile, T being t and (1, 1), above the exit; **G**, the bottom face of (4, 5), over the pocket's tile (4, 4). F is seen only along row 2, through L and over the laser; G up column 4, from (4, 2) and (4, 1) over A, or from the pocket. B is off row 2: standing on it, the subject sees no line to F, since row 1 ends at the steel (3, 1).
 
-One antline, B to the exit: (1, 1), (0, 1), (0, 4): left onto the wall and up the left wall into the exit from below. It runs over steel only, under no element.
+The parts: the start area, with L's tile while L is open; T, reached only out of F; the pocket, reached only up through A while it points up (turned left, A is entered only moving left, from the fixed arrow, which lets the subject move only down, so never) and left only down the fixed arrow or by portal.
+
+Two antlines, both from B:
+
+- B to L: (5, 1), (5, 0), (3, 0), (3, 2): down onto the bottom wall, left along it, and up through the steel (3, 1) below L into L from below. It runs over steel only, under no element.
+- B to A: (5, 1), (5, 2), (4, 2), (4, 3): up across the start, left, and up into A from below, clear of the fixed arrow (guideline 112).
 
 ## Idea
 
-The button lies past the foot of a one-way road, so the subject goes down it, and comes back up only through a pair on Q and W, which it can make only from below.
+B both opens L and turns A away, so the box on B opens the line to F but shuts the way up to the pocket, where the subject walks into G; the shot through L comes first, and its portal stays when lifting the box closes L again and turns A back up.
 
-From the idea pool, where it was sketched with the run (`docs/campaign.md`, "Run 7 in detail"); the chamber is the sketch mirrored left to right, so its x is 6 minus the sketch's:
+From the idea pool, where it was sketched with the run (`docs/campaign.md`, "Run 8 in detail"); the chamber has its light barrier and laser swapped, (2, 2) and (3, 2) in the sketch:
 
-> - **Run 7, chamber 1: the box rides down** (teach). 7 × 6, every wall steel but W and Q:
+> - **Run 8, chamber 1: the window and the gate** (combine; the light barrier's first contact, and run 7's missing combine, serving arrows). 7 × 6, every wall steel but F and G:
 >
 > ```
-> y5  # # # W # # #
-> y4  # b S . . . E
-> y3  # # # v # # #
-> y2  # # # v # # #
-> y1  # # Q . . o #
-> y0  # # # # # # #
+> y5  # # # # G # #
+> y4  # # # # . . #
+> y3  # # # # A v #
+> y2  F . L Z . S #
+> y1  # . # # b o #
+> y0  # E # # # # #
 >     0 1 2 3 4 5 6
 > ```
 >
-> `S` the start (2, 4), facing left at `b`, the box (1, 4); `v` a road of two arrows, (3, 3) and (3, 2), pointing down from the room's middle tile (3, 4) to the foot (3, 1); `o` B (5, 1), linked to `E` (6, 4), the exit, which starts closed; `W` (3, 5), a plain wall, its bottom face over the road's head, the room's one face; `Q` (2, 1), a plain wall, its east face beside the foot, the bottom row's one face. Antline: (5, 1), (6, 1), (6, 4), up the right wall into the exit.
+> `S` the start (5, 2), facing left; `b` the box (4, 1); `o` B (5, 1), linked to `L` (2, 2) and to `A` (4, 3), an arrow pointing up, turned left while B is held; `Z` (3, 2), on, no link; `E` (1, 0), open; `F` (0, 2), its east face over T's top tile (1, 2), T being (1, 2) and (1, 1), above the exit; `G` (4, 5), its bottom face over the pocket's tile (4, 4); `v` (5, 3), the pocket's one-way way back to the start. Antlines: B to L, (5, 1), (5, 0), (2, 0), (2, 2), along the bottom wall and up through L's lower end plate wall; B to A, (5, 1), (5, 2), (4, 2), (4, 3), clear of the fixed arrow (guideline 112).
 >
-> Idea: the button lies past the foot of a one-way road, so the box rides down it and the subject comes back alone, through a pair on Q and W. Route: pick up the box; right; down the road; right; put the box on B (the exit opens); shoot Q, and W from the foot, over the arrows, or from the room before going down; walk into Q and out of W onto (3, 4); right to the exit. Forced: walking the road its way, with the box; the crossing back, since Q is shot only from the bottom row. Offered: W shot from below, over the arrows.
+> The pocket, (4, 4) and (5, 4), is reached only up through A while it points up (turned left, A is entered only moving left, from the fixed arrow, so never), and left only down the fixed arrow or by portal; T only out of F. F is seen only along row 2, over the laser and through L; G up column 4, over A, or from the pocket. B is off row 2: standing on it, the subject sees no line to F (row 1 ends at the steel (3, 1)), so the box holds B.
 >
-> Risks: coming back by portal after a job down there is chamber 4.1's shape (a switch past a ditch, guideline 113). The first draft, with the box at the foot and the button in the room, was chamber 1.4's catch and route, the box picked up, put down to shoot and carried back through the pair (its handbook reviewer), so the box and the button swapped. _Check:_ 75 (two faces), 78 (the bottom row sees W up the road and Q beside it: always a way back), 67 (a box on the road's head bars the road and is picked up from beside it), 77 (the road leads to the foot), 59 and 60 (B links only the exit, far off). Feasibility, 2026-11-24: 10 moves and 2 portals, both the fewest; all 1,362 reachable states can be finished, and all 1,011 without the turn key; copies with Q or W steel are unsolvable from `--par`; with the arrows plain floor, it is solvable with no portal.
+> Idea: B switches L off and turns A away, so the box on B opens the line to F but shuts the way up to the pocket, where the subject walks into G; the shot through L comes first, and its portal stays when lifting the box switches L back on and turns A back.
+>
+> Route: pick up the box; put it on B (L switches off, A turns left, both lines light); shoot F, over the laser and through L; shoot G up column 4; lift the box (L switches on, A turns back up); walk up through A into the pocket and into G, out of F onto (1, 2); down twice, out through the exit. Forced: F shot while the box holds B; the lift after it; the portal on F outlasting L. Offered: carrying the box along, or leaving it.
+>
+> Lure: chamber 2.4's held door, standing on B, which switches L off but sees no line to F, a miss on steel; then the box left on B, the natural "done" state (guideline 19), with A visibly turned against the subject. The likeliest first press, a shot from the start, passes the laser and stops at L.
+>
+> Risks: both reviewers rate it a light flow with a thin catch: shooting first and lifting second is the natural order, so the conflict may never be felt, and a player who lifts the box to carry it along before trying A never meets A shut (guideline 108); it may read as chamber 5.1 (the box on the button, then a shot over the laser past what it opened) followed by 7.2 (the box lifted, the arrow turning back), with 6.2's opening shot. The box has no job once lifted (guideline 19). Judge it on the author's cold play; if it reads as old, cut it and let run 9 meet the light barrier. _Check:_ 59 (B beside neither L nor A), 60 (B's neighbours steel; no face faces L), 62 and 96 (a line from B to each), 77 (A turned can't be entered; A up leads into the pocket; the fixed arrow leads to the start), 78 (the pocket's fixed arrow back), 89 (B in view of A), 90 (A reached from plain floor), 67 (a box on A, below it, on the start or in the pocket is picked up from beside it), 112. Feasibility, 2026-11-24: 8 moves and 2 portals, both the fewest (`--baseline` and `--par` agree), 18 presses; all 1,168 reachable states can be finished, and all 309 with the turn key refused (22 presses); a copy with L always on is unsolvable (432 states); with A fixed (B linking L only) it finishes with the box left on B, so A's link forces the lift; with the laser made floor, walking through the open L needs no portal; with L made a door, it solves the same, so the light barrier does nothing here a door wouldn't, acceptable since meeting it is the point. On its handbook reviewer's findings the first draft's exit moved under T, since it ended on chamber 6.2's tiles (out on the left wall's middle, down, left into the exit), and its line to A was rerouted off the fixed arrow.
 
-Two changes since the sketch. Building it showed that the box riding down is offered, not forced: a route can walk the road empty-handed, come back up through the pair and take the box down through it. And its fresh reviewer found the sketch's frame was chamber 5.1's (`chamber_11.md`): the exit at (6, 4), the one top face at (3, 5), and every route ending out of that face facing down, then three steps right to the exit; so the chamber is mirrored, the route now ending three steps left.
+One change since the sketch: its fresh reviewer found that with the laser in front of L no route ever walks into L, so "stops the subject" was never met (guideline 108); the two swapped, the start's first walk left stops at L, and with L off the subject steps onto its tile and stops at the laser, so both halves of each are met on the natural first walk. The cost: the first shot from the start no longer shows the laser letting it through before L stops it; the shot at F shows that later.
 
 ## Purpose
 
-Teach: the arrow, met as a road that goes one way, and a portal as the way back past it (guideline 74: a portal is needed only where something keeps the subject out but lets shots through, here the arrows' way). Arrows and turnable arrows were last taught in Playground 7 and 8, outside the campaign.
+Combine: the light barrier's first contact, its rules a door's, set against a laser that lets shots through (guideline 17), and run 7's missing combine (guideline 42): one button linked to two elements for the first time, one of them an arrow it turns to close a way, the one thing a link can do only to an arrow ("Links only open things", the patterns' facts in `docs/level_design.md`). Before slides and rays a light barrier does nothing a door doesn't, so it has no teach of its own (`docs/campaign.md`, run 8).
 
-Flow: one step, seeing that the way back up is a pair made from below, in a chamber that looks as simple as it is (guideline 32).
+Flow, light: one realisation, that the shot through L can be made before the box comes off B, in a chamber with a short route.
 
 ## Intended route
 
-1. Interact: pick up the box from (5, 4).
-2. Walk left to (3, 4) and down the road to its foot, (3, 1). The road can't be walked back up.
-3. Step left to (2, 1), facing B; interact: the box goes down on B and the exit opens; its line lights.
-4. Step right to (3, 1), facing Q, and shoot blue onto Q.
-5. Press up: the arrow above only lets the subject on going down, so it turns up in place; shoot orange up the road, over the arrows, onto W. The key move: the way back is a pair, made from below.
-6. Walk right into Q and out of W onto (3, 4), facing down; walk left to the exit.
+1. Step left to (4, 2) and down into the box, facing it; interact: pick it up.
+2. Step down to (4, 1); turn right in place; interact: the box goes down on B. L opens and A turns left; both lines light.
+3. Step up to (4, 2) and left onto L's tile; press left (the laser only turns the subject) and shoot blue over the laser onto F.
+4. Step right to (4, 2); press up (A, turned left, only turns the subject) and shoot orange up column 4, over A, onto G.
+5. Step down to (4, 1); press right (the box only turns the subject); interact: lift the box. L closes and A turns back up; the portal on F stays. The key move: the box comes off after the shot.
+6. Walk up through A into the pocket and into G; come out of F onto t, facing right; walk down twice and out through the exit.
 
-This route takes 10 moves and 2 portals, both the fewest (`--baseline` and `--par` agree); the turn key isn't needed.
+This route takes 12 moves and 2 portals; the fewest is 8 moves and 2 portals (`--baseline` and `--par` agree), picking the box up from B's tile, putting it down on B from (5, 2) and shooting F from there, without stepping onto L's tile. The box can be carried out or left anywhere; the shots can be fired in either order, F from L's tile, (4, 2) or (5, 2), and G from (4, 2), (4, 1) or the pocket. With the turn key refused it takes a lap to put the box on B from above (22 presses).
 
 ## Lure and where the player should get stuck
 
-None set: a teach (guideline 24). The likely wrong try is walking back up the road once down, or pressing a side key on it: on an arrow only its way does anything, and at the foot the up key only turns the subject. Where the player should stop is seeing that the bottom row's two faces, Q beside it and W up the road, make the way back.
+The start faces F along row 2. The likeliest first press, a shot, stops at L, one tile away: a miss ripple on the closed door. The likeliest first walk, left, stops at L too. Standing on B (chamber 2.4's held door) opens L but sees no line to F: a miss on steel; with the box on B, walking left, the subject crosses L's tile and stops at the laser. Then the box left on B, the natural "done" state (guideline 19), with A visibly turned against the subject and its line lit. Where the player should stop is seeing that the portal on F, once shot, doesn't need L off any more.
 
 ## Restrictions
 
 | # | Restriction | What it blocks |
 |---|-------------|----------------|
-| 1 | Q the bottom row's only face, its west face seen only from row 1 | A pair made from the room: the bottom row is reached first only by the road. Checked: the walk refusing every step onto the road reaches no completion |
-| 2 | (3, 0), under the road's foot, steel | The room's shot down the road's column opening a portal below |
-| 3 | W the room's only face, seen from the foot up the road's column | The bottom row always sees a way back (guideline 78) |
-| 4 | The road's arrows pointing down | Walking back up: every route crosses back. Checked: the walk refusing every crossing reaches no completion |
-| 5 | B two tiles from the road's foot and far from the exit | The subject holding the exit open itself (guideline 59), and B on the road's line, where the box would bar the foot |
-| 6 | Every other wall steel | Faces the idea doesn't need (guidelines 56 and 75) |
+| 1 | The laser between L and T | Walking through L while the box holds it off, straight to T and the exit with no portal. Checked: the copy without the laser finishes in 8 moves and 0 portals |
+| 2 | B off row 2, its row ending at the steel (3, 1) | The subject holding L open itself and shooting F from B (2.4's move), which would leave the box nothing to do |
+| 3 | A linked to B, turned left while held | Leaving the box on B and walking up to the pocket. Checked: the copy with A fixed finishes with the box left on B |
+| 4 | A turned can't be entered (its back is the fixed arrow) | The subject on A when it turns, and an arrow pointing at steel to stand on (guideline 77) |
+| 5 | The fixed arrow (5, 3) pointing down | A way up to the pocket that skips A; with it floor, its fresh reviewer found 7 dead states, frozen on the turned arrow entered from (5, 3), and the climb not needing the box lifted |
+| 6 | The exit in the bottom wall under T | T's ending on chamber 6.2's tiles (out of the left wall's middle, down, then left into the exit) |
+| 7 | Every other wall steel | Faces the idea doesn't need (guidelines 56 and 75) |
 
 ## Facts that must never be possible
 
-- Finishing without a crossing. Checked: the walk refusing every crossing reaches no completion.
-- Finishing without walking down the road. Checked: the walk refusing every step onto (3, 3) reaches no completion.
+- A portal opening on F while L is closed, or from B. Checked: none among every transition of the 1,196 reachable states.
+- The subject on A or in the pocket while B is held. Checked: none.
+- Crossing into T with the box on B. Checked: none of the 60 crossings into T.
+- L closing with the subject on its tile, or with a box on it (guideline 59). Checked: none; the box comes off B only from (4, 1) or (5, 2), and there is one box. The subject walks onto L's tile, while it is open, on 35 transitions.
 - The box under the subject. Nothing sends a box home in this chamber.
-- A dead state. Checked: all 1,362 reachable states can be finished, and all 1,011 with the turn key refused.
+- A dead state. Checked: all 1,196 reachable states can be finished, and all 337 with the turn key refused.
 
 ## Guidelines broken on purpose
 
@@ -103,35 +117,41 @@ None is a dead end.
 
 | # | Wrong try | What the game shows |
 |---|-----------|---------------------|
-| 1 | Walking back up the road, or a side key on it | Nothing on an arrow; at the foot the subject only turns up |
-| 2 | Going down without the box | The pair brings the subject back up; the box goes down by the road or through the pair |
-| 3 | Shooting W from the room before going down | Fine: Q is then the one shot left, from below |
-| 4 | The box left on the road's head (3, 4) | The road is barred until it is picked up from beside it; the subject can't be below while it lies there |
-| 5 | The box put down at the foot | The last arrow faces it, so it is picked up from there |
-| 6 | Standing on B | The exit opens while the subject stands there and shuts on the step off |
-| 7 | Shooting the steel, or down the road's column from the room | A miss ripple |
+| 1 | Shooting F from the start before anything else | The shot stops at L: a miss ripple on the closed door |
+| 2 | Walking left from the start | L stops the subject at (4, 2) |
+| 3 | Standing on B and shooting left | L opens, but the shot hits the steel (3, 1): a miss ripple |
+| 4 | Walking left while the box holds B | Onto L's tile, then the laser stops the subject |
+| 5 | The box left on B, then pressing up at A | A points left, so the subject only turns; both lines stay lit |
+| 6 | Lifting the box before shooting F | L is back on; the box goes back on B for the shot |
+| 7 | Walking up through A first, before anything | The pocket sees G only; the fixed arrow leads back down to the start |
+| 8 | The box put down on A, below it, on the start or in the pocket | It bars that tile until picked up from beside it, which is always reachable. It never goes down on L's tile: that needs L open, so B held, and the one box is the one carried |
+| 9 | Carrying the box through the pair | Fine: the exit takes a carried box |
 
 ## Variants tried
 
-- The sketch's first draft: the box at the foot, in a two-tile pocket, and B in the room beside the start (10 moves and 2 portals; 568 states, none dead, 30 dead with the turn key refused). Its handbook reviewer found it chamber 1.4's catch and route: the box picked up, put down to shoot and carried back up through the pair. Its blind reviewer found its antline, round the lower room, read as part of the circuit.
-- The sketch as approved: the box and the button swapped, so the box goes down and the subject comes back alone; its antline short, up the right wall. Built so, then mirrored on its fresh reviewer's finding (Idea, above).
-- This one: the sketch mirrored left to right.
+- The sketch's first draft: the exit at (0, 1), in the left wall beside F, T being t and (1, 1) to its right, and B's line to A running (5, 1), (5, 3), (4, 3), under the fixed arrow (1,168 states, none dead; 307 with the turn key refused). Its handbook reviewer found its ending chamber 6.2's (out at (1, 2), down, left into the exit, on the same tiles) and its line seeming to link the fixed arrow (guideline 112).
+- The sketch as approved: the exit under T, the line rerouted, the laser in front of L (1,168 states, none dead; 309 with the turn key refused). Built so, then L and the laser swapped on its fresh reviewer's finding (Idea, above).
+- L at (3, 2), a light barrier, the laser at (2, 2), L's line turning up at (3, 0): kept by the author on 2026-11-24.
+- This one: the same, with L a door, on 2026-11-29.
+- A teach sketched with it, the band beside the laser on one row, was dropped before approval: it was chamber 2.4's route with the door a light barrier (the idea pool, "Sketched for a run").
 
 ## Checks
 
-- `npm run solve -- --baseline --par`: 10 moves and 2 portals, both searches; 2 portal wall sides; key 16 bits.
-- Copies with Q steel or W steel: unsolvable from `--par`. With the arrows made floor: 12 moves and 0 portals.
-- Every reachable state (1,362, two completed) explored through the rules' step: none dead. With every turn action refused: 1,011, none dead.
-- The walks refusing every crossing, and every step onto the road: no completion. The walk refusing every step onto the road while carrying the box: 1,162 states, completed in 20 presses (the box down through the pair), so the box riding down is offered.
+- `npm run solve -- --baseline --par`: 8 moves and 2 portals, both searches; 2 portal wall sides; key 17 bits.
+- Copies: with L always on (B linking A only), unsolvable from `--baseline` and `--par` (432 states); with A fixed (B linking L only), 8 moves and 2 portals, the box can stay on B; without the laser, 8 moves and 0 portals.
+- Every reachable state (1,196, twelve completed) explored through the rules' step: none dead. With every turn action refused: 337, none dead, 22 presses.
+- The facts above, checked on every transition of the reachable states.
 - `npm run chamber:check`, `npm run smoke:engine` and `npm run random:walk` pass; `npm run lint` and `npm run build` pass.
 - Not played in the real game: the Chrome extension wasn't connected, 2026-11-24.
-- An independent check (a fresh agent with only the files of chambers 15 to 17 as then built, their plan entries and the earlier chambers' files and notes, not these notes) found no shortcut and no dead end: 10 moves and 2 portals; 1,362 states, none dead, 1,011 with the turn key refused; every route walks down both arrows and crosses back up; with the arrows plain floor, 12 moves and no portal, so the arrows alone make the portal needed. Its findings:
-  - The frame was chamber 5.1's (guideline 113): mirrored, above.
-  - Nothing else for this chamber; it rated it new and its lessons forced.
+- An independent check (a fresh agent with only the chamber file as then built, with the laser in front of L, its plan entry, the handbook, the rules and the earlier chambers' files and notes, not these notes) found no shortcut and no dead end: 1,168 states, none dead, 309 with the turn key refused; every route holds B for the shot at F and then lets it go; with L made a door the chamber is the same, which the plan accepts. Its findings:
+  - It reads as chamber 2.4's core move (hold a barrier open, shoot through it onto the one far face, let it shut, the portal stays) in chamber 5.1's dress (7 × 6, the box beside its button by the start, a shot over a laser onto the far face); what is new is the release, forced by the arrow on the same button. The plan's known risk, left to the author's cold play.
+  - L stopping the subject was never met, the laser in front of it on the only approach: L and the laser swapped (Idea, above).
+  - The line to L turned up beside the open exit: the swap moves its turn a tile further off. The line to A leaves B upward, toward the fixed arrow, and turns on the start, under the subject, and runs under (4, 2) and (5, 2), where routes may park the box: no clearer route exists (round by the right wall it would cross the fixed arrow, round by the bottom it would cross the box's start), so check it in the game.
+  - Seven kinds of element in 13 floor tiles, beyond guideline 18's two to four, much for a first contact: the plan's choice.
 
 ## Playtests
 
 | # | Who | Date | What the run shows |
 |---|-----|------|--------------------|
-| 1 | The author, cold | 2026-11-24 | Kept. Their recorded run is the intended route with two detours: the box picked up and carried left and down the road to its foot, then on left onto B itself (the exit opening while the subject stood there), where an interact facing the wall is refused, and back to (2, 1), from where the box goes down on B; blue onto Q from (3, 1), a turn up in place and orange up the road onto W, the key move; into Q and out of W onto (3, 4), facing down, so a down press walked the subject straight back onto the road; left and up on the arrow did nothing (Near misses 1), so it walked to the foot and crossed again, then left, out (16 moves and 2 portals; the fewest are 10, the six over being the step onto B and back and the second trip down the road). Earlier tries, if any, leave no trace in a recording. Recorded as `chamber_15.solution.json` (Download solution) |
+| 1 | The author, cold | 2026-11-24 | Kept: they liked it. Their recorded run is the intended route but for where it shoots and lifts from: the box picked up from (4, 2), carried down to (4, 1) and put down on B; both shots from (4, 2), G first, then F over L's tile and the laser, so it never steps onto L's tile; the box lifted from (5, 2), L switching back on and A turning back up, put down on (4, 2) and picked up again at once, then carried left to (4, 2) and put down on its start (4, 1); up through A into the pocket and into G, out of F onto t, down twice and out (10 moves and 2 portals; the intended route takes 12, the fewest are 8, the two over being the step down to (4, 1) to put the box on B and back up). The lure doesn't show in it, nor anything barring the subject: it shoots before it lifts and never presses into L while it is on, the laser, or A while it is turned, the order its reviewers feared would leave the conflict unfelt (guideline 108); earlier tries, if any, leave no trace in a recording. Recorded as `chamber_15.solution.json` (Download solution) |
 | 2 | Friends, cold | 2026-11-24 | Played it and liked it, by the author's account. Their routes, and how many friends played, weren't recorded (guideline 105) |

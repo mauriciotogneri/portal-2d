@@ -1,24 +1,23 @@
 {
-    "chamberHash": "3219bb50",
+    "chamberHash": "d630c5bf",
     "actions": [
-        "left",
+        "turnDown",
+        "turnRight",
+        "turnRight",
         "interact",
-        "right",
+        "turnRight",
+        "turnRight",
+        "turnRight",
+        "turnRight",
         "turnUp",
-        "interact",
-        "down",
-        "blue",
-        "up",
-        "orange",
-        "down",
-        "right",
-        "right",
-        "right"
+        "turnUp",
+        "turnRight",
+        "turnRight"
     ],
     "expected": {
         "completed": true,
-        "moves": 6,
-        "portals": 2,
-        "finalHash": "2a61a257"
+        "moves": 7,
+        "portals": 0,
+        "finalHash": "7efaea9e"
     }
 }

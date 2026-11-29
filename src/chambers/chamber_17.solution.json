@@ -1,39 +1,28 @@
 {
-    "chamberHash": "5bfe90c6",
+    "chamberHash": "4fbc86ed",
     "actions": [
         "turnLeft",
-        "turnDown",
-        "interact",
-        "turnDown",
-        "turnRight",
-        "interact",
-        "turnUp",
-        "turnUp",
-        "blue",
         "turnLeft",
-        "orange",
+        "interact",
         "turnRight",
         "turnRight",
         "turnDown",
+        "turnDown",
+        "turnUp",
         "interact",
         "turnLeft",
-        "interact",
-        "interact",
         "turnLeft",
-        "turnDown",
-        "interact",
         "turnUp",
         "turnUp",
-        "turnUp",
-        "turnUp",
-        "turnDown",
+        "turnRight",
+        "turnRight",
         "turnDown",
         "turnDown"
     ],
     "expected": {
         "completed": true,
-        "moves": 10,
-        "portals": 2,
-        "finalHash": "b0767a76"
+        "moves": 8,
+        "portals": 0,
+        "finalHash": "e8aded86"
     }
 }

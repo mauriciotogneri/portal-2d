@@ -7,6 +7,7 @@ import chamberTwoData from '@/chambers/chamber_2.json'
 import chamberThreeData from '@/chambers/chamber_3.json'
 import chamberFourData from '@/chambers/chamber_4.json'
 import chamberFiveData from '@/chambers/chamber_5.json'
+import chamberSixData from '@/chambers/chamber_6.json'
 import chamberSevenData from '@/chambers/chamber_7.json'
 import chamberEightData from '@/chambers/chamber_8.json'
 import chamberNineData from '@/chambers/chamber_9.json'
@@ -29,8 +30,6 @@ import chamberTwentyFiveData from '@/chambers/chamber_25.json'
 import chamberTwentySixData from '@/chambers/chamber_26.json'
 import chamberTwentySevenData from '@/chambers/chamber_27.json'
 import chamberTwentyEightData from '@/chambers/chamber_28.json'
-import chamberTwentyNineData from '@/chambers/chamber_29.json'
-import chamberThirtyData from '@/chambers/chamber_30.json'
 import type {ChamberData} from '@/game/chamber_data'
 
 /** Which list a chamber is in: the campaign, under Play, or the playground chambers, under Playground in development. */
@@ -71,6 +70,10 @@ const CHAMBER_LISTINGS: ChamberListing[] = [
   {
     id: 5,
     data: chamberFiveData,
+  },
+  {
+    id: 6,
+    data: chamberSixData,
   },
   {
     id: 7,
@@ -159,14 +162,6 @@ const CHAMBER_LISTINGS: ChamberListing[] = [
   {
     id: 28,
     data: chamberTwentyEightData,
-  },
-  {
-    id: 29,
-    data: chamberTwentyNineData,
-  },
-  {
-    id: 30,
-    data: chamberThirtyData,
   },
 ]
 

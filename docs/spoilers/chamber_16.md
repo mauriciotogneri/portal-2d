@@ -1,82 +1,90 @@
-# Chamber 16 (run 7, chamber 7.2)
+# Chamber 16 (run 9, chamber 9.1)
 
 Spoilers: the author reads this only after playing the chamber cold.
 
-Status: kept by the author on 2026-11-24, after their cold play; their cold run its recorded solution. File: `src/chambers/chamber_16.json`, fifteenth in the play order; permanent id 16. Designed together with chamber 7.1 (id 15), both before the author plays either (approved with the plan, 2026-11-24, as for runs 2 to 6); a third, 7.3, was built with them and cut before the author played it, as reading as this chamber reversed (the idea pool, "Sketched for a run").
+Status: built 2026-11-24 from its sketch, checked and independently reviewed; kept by the author after their cold play, 2026-11-24; their cold run its recorded solution. File: `src/chambers/chamber_16.json`, sixteenth in the play order; permanent id 16 (18 until 2026-11-29, when chamber 4.1 was cut and the ids after it moved down). Run 9's first chamber (`docs/campaign.md`, "Run 9 in detail").
 
 ## Entry
 
-Run 7, chamber 2, teach, and the run's last chamber, since 7.3 was cut and the run has no combine (`docs/campaign.md`, "Run 7 in detail"). Elements: an arrow a button turns, a box and the exit, with an antline; steel is known from run 1. The player knows runs 1 to 6 and chamber 7.1. It should teach that a button turns an arrow while held, its antline leading to it, and lets it turn back when released, even under the subject, who turns with it. Hint: none (convention 7).
+Run 9, chamber 1, teach: the slide floor's first contact. Elements: slide floor and the exit, every wall steel. The player knows runs 1 to 8. It should teach that moving onto slide floor carries the subject on the way it moved until something stops it: it stops on plain floor, and before a wall. Hint: none (convention 7).
 
 ## Layout
 
-5 × 6. A ring of floor round a steel tile, the turnable arrow on the ring's top middle, and above it a one-tile column up to the open exit in the top wall. The button is the ring's top left tile, right beside the arrow; the start is the ring's bottom right tile, facing the box beside it. Every wall is steel.
+8 × 5. A room of three rows, (1, 1) to (6, 3), all slide floor but three tiles of the middle row: the start (1, 2), plain floor against the left wall; the pillar (5, 2), steel; and the stone (6, 2), plain floor, in front of the exit in the right wall. Every wall is steel.
 
 ```
-y5  ■ ■ E ■ ■
-y4  ■ ■ . ■ ■
-y3  ■ B A . ■
-y2  ■ . ■ . ■
-y1  ■ . b S ■
-y0  ■ ■ ■ ■ ■
-    0 1 2 3 4
+y4  ■ ■ ■ ■ ■ ■ ■ ■
+y3  ■ = = = = = = ■
+y2  ■ S = = = ■ . E
+y1  ■ = = = = = = ■
+y0  ■ ■ ■ ■ ■ ■ ■ ■
+    0 1 2 3 4 5 6 7
 ```
 
-`■` steel, `S` the subject's start (3, 1), facing left, `b` the box (2, 1), `B` the button (1, 3), linked to `A`, the arrow (2, 3), pointing up, turned left while B is held, `E` the exit (2, 5), open.
+`■` steel, `=` slide floor, `S` the subject's start (1, 2), plain floor, facing right, `.` the stone (6, 2), plain floor, `E` the exit (7, 2), open, no link.
 
-A's own way's entry tile, (2, 2), is steel, so A is entered only moving left, from (3, 3), while B is held; its own way leads up the column to the exit, which nothing else reaches. B's free sides are (1, 2), below it, and A.
-
-One antline, B to A: (1, 3), (1, 2), (2, 2), (2, 3): down onto the ring's left tile, right over the steel in the ring's middle and up into A from below. Straight from B to A, one tile, both its dots would lie under the button (`dotsAlong` in `src/game/antline_drawing.ts`), so it goes round, as Playground 8's does.
+The stops: before a wall, the room's four corners, (4, 2) before the pillar, and (4, 3) and (4, 1) above and below it; on plain floor, the start and the stone. The stone is entered only from (6, 3) or (6, 1), down or up its column, since the pillar closes it from the left, and the exit only from the stone.
 
 ## Idea
 
-The box on B turns A to point at it, so the subject steps onto A from the right; there it faces the box, and lifting it lets A turn back up under the subject, which turns with it to face the exit.
+A slide stops only on plain floor or before something it can't enter, so the stone in front of the exit is reached by a slide down or up its column, which stops on it though slide floor goes on past it.
 
-From the idea pool, where it was sketched with the run (`docs/campaign.md`, "Run 7 in detail"):
+From the idea pool, where it was sketched with the run (`docs/campaign.md`, "Run 9 in detail"):
 
-> - **Run 7, chamber 2: the box on the button ahead** (teach). 5 × 6, every wall steel: the layout above, with `#` for steel and `o` for B.
+> - **Run 9, chamber 1: the pillar and the stone** (teach; slide floor, the exit). 8 × 5, every wall steel:
 >
-> Idea: the box on B turns A to point at it, so the subject steps onto A from the right; there it faces the box, and lifting it lets A turn back up under the subject, which turns with it to face the exit. Route: pick up the box; left, left, up; put the box on B (A turns left, in view); down, right, right, up, up; left onto A; lift the box (A turns up under the subject); up, up into the exit. Forced: all of it; on A, lifting the box is the only thing to do.
+> ```
+> y4  # # # # # # # #
+> y3  # = = = = = = #
+> y2  # S = = = # . E
+> y1  # = = = = = = #
+> y0  # # # # # # # #
+>     0 1 2 3 4 5 6 7
+> ```
 >
-> Risks: the turn under the subject is met by doing the only thing left, not worked out, which a teach may be (guideline 24); the walk round is five steps (guideline 37). _Check:_ 77 (A points left only while the box is on B, when the subject on A faces it and can lift it; up, the exit's column), 89 (the subject sees A turn as the box goes down), 90, 96. Feasibility, 2026-11-24: 11 moves and 0 portals; all 204 reachable states can be finished, and all 112 without the turn key; a copy with B unlinked is unsolvable from `--par`.
+> `S` the start (1, 2), plain floor, facing right; slide floor everywhere else but the pillar (5, 2), steel, and the stone (6, 2), plain floor beside the exit `E` (7, 2), open.
+>
+> Idea: a slide stops only on plain floor or before something it can't enter, so the stone beside the exit is reached by a slide down or up its column, which stops on it.
+>
+> Route: up (stops at (1, 3), before the wall); right (slides to (6, 3)); down (stops on the stone); right into the exit. Or down, right, up, right: both work (guideline 31). 4 moves.
+>
+> Lure: the first press, right along the exit's row, slides three tiles and stops before the pillar, short of the exit: a stop before a wall, plainly and at once (guideline 4). Purpose: the slide's first contact, forced and safe (guideline 24), each kind of stop met. Flow. It is Playground 5's opening move, guideline 41's model teach. Its blind reviewer: on the route the stop on plain floor is a single step off slide floor, and a long slide ending on plain floor shows only sliding back to the start; making (6, 3) and (6, 1) plain would show it, at the build's choice. _Check:_ 85, 88. Feasibility: 4 moves, the fewest; all 37 states can be finished; with the stone made slide floor, unsolvable.
 
-Built as its sketch, tile for tile.
+Built as sketched.
 
 ## Purpose
 
-Teach: the arrow a link turns, both ways, and the turn under the subject. The box goes on B from (1, 2), right beside A, so the player sees A turn as it goes down (guideline 89).
+Teach: the slide floor's first contact, forced, safe and with no other element (guideline 24): the only thing to do is slide, and each kind of stop is met on the way to the exit. Slide floors were last taught in Playground 5 and 6, outside the campaign; this is Playground 5's opening move, which guideline 41 names as the model teach.
 
-Flow: no catch; on A the one thing to do is lift the box, and the turn shows the rest.
+Flow: no catch, three slides and a step, in a chamber that looks as simple as it is (guideline 32).
 
 ## Intended route
 
-1. Interact: pick up the box from (2, 1).
-2. Walk left to (1, 1) and up to (1, 2), facing B; interact: the box goes down on B, the line lights, and A turns left, pointing at it.
-3. Walk down, right along the bottom row to (3, 1) and up to (3, 3).
-4. Step left onto A, facing the box on B.
-5. Interact: lift the box; B comes up and A turns back up under the subject, which turns with it. The key move, met as the only thing left.
-6. Walk up into the exit.
+1. Up: the subject moves onto (1, 3), slide floor, and stops at once before the top wall.
+2. Right: it slides along the top row and stops at (6, 3), before the right wall.
+3. Down: it steps onto the stone, plain floor, and stops there, though slide floor goes on below it. The key move: plain floor stops a slide.
+4. Right: into the exit.
 
-This route takes 11 moves and 0 portals, the fewest (`--baseline` and `--par` agree); the turn key isn't needed.
+Or the same through the bottom row: down, right, up, right. Either takes 4 moves and no portal, the fewest (`--baseline` and `--par` agree); the turn key isn't needed.
 
 ## Lure and where the player should get stuck
 
-None set: a teach (guideline 24). A player may stand on B first: A turns left, and from B it can't be entered, since it points back at B; stepping off turns it up again, which shows the link both ways. On A, the up key does nothing until the box is lifted.
+None set: a teach (guideline 24). The likely first press, right along the exit's row, slides three tiles and stops before the pillar, short of the exit: a slide that stops before a wall, plainly and at once (guideline 4). Where the player should stop is seeing that the stone, the one plain tile by the exit, is where a slide down or up its column ends.
 
 ## Restrictions
 
 | # | Restriction | What it blocks |
 |---|-------------|----------------|
-| 1 | (2, 2), under A, steel | Entering A on its own way: A is entered only turned, from (3, 3) |
-| 2 | The exit's column, (2, 4), reached only from A | Reaching the exit without being on A as it turns back up |
-| 3 | B beside A, its only other free side (1, 2) | The box going down out of sight of A's turn (guideline 89) |
-| 4 | Every wall steel | Portals: the chamber needs none (guideline 56) |
+| 1 | The pillar (5, 2) | The straight slide from the start along the exit's row, which would end on the stone with no thought, and the stone reached from the left |
+| 2 | The stone (6, 2), plain floor | Nothing: it is the one stop in front of the exit. With it made slide floor, unsolvable |
+| 3 | Every wall steel | Portals: the first slide chamber holds no other element (guideline 24) |
+| 4 | The top and bottom rows slide floor from wall to wall | Nothing: both routes work alike, so no one stalls on which (guideline 31) |
 
 ## Facts that must never be possible
 
-- Finishing without lifting the box from A. Checked: the walk refusing every pickup made from A's tile reaches no completion.
-- The box under the subject. Nothing sends a box home in this chamber.
-- A dead state. Checked: all 204 reachable states can be finished, and all 112 with the turn key refused.
+- Finishing without stopping on the stone: the exit is entered only from it, and the pillar keeps a slide along row 2 from passing over it. Checked: with the stone made slide floor, unsolvable.
+- A dead state. Checked: all 37 reachable states can be finished, and all 19 with the turn key refused.
+- The subject standing in something blocked, or a move that only turns. Checked: none among the 37 states.
 
 ## Guidelines broken on purpose
 
@@ -84,36 +92,32 @@ None.
 
 ## Near misses and wrong tries
 
-None is a dead end.
+None is a dead end: every stop has a slide that leads somewhere new (guidelines 85 and 88).
 
 | # | Wrong try | What the game shows |
 |---|-----------|---------------------|
-| 1 | Pressing left from (3, 3) before the box is on B | Nothing but a turn: A points up |
-| 2 | Standing on B | A turns left while the subject stands there, can't be entered from B, and turns back on the step off |
-| 3 | Pressing up on A before lifting the box | Nothing: A points at the box |
-| 4 | The box put down on the ring, or at (3, 3) | Picked up again from beside it |
+| 1 | Right from the start | A three-tile slide, stopped before the pillar, short of the exit |
+| 2 | Left from there | A slide back onto the start |
+| 3 | Up or down from (4, 2), or from the start | A one-tile move onto the top or bottom row, stopped at once before the wall |
+| 4 | Along the top or bottom row | A slide to its end, before the side wall, the stone's column on the right |
 
 ## Variants tried
 
-- Built as sketched; its blind reviewer, given only the file and the entry, found every lesson forced and no shortcut.
-- Its antline, first straight from B to A, one tile, went round on its fresh reviewer's finding (Layout).
+- The sketch's first draft: the pillar at (3, 2), beside the start, so the first press right moved one tile and stopped, showing no slide at all; the pillar moved to (5, 2), so the first press slides three tiles before it stops.
+- Its blind reviewer's suggestion, (6, 3) and (6, 1) made plain floor so a long slide ends on plain floor on the route: not taken, since both are already stops before the right wall, so a slide ending there can't show that plain floor stopped it. The stone shows it unmistakably: the subject stops on it with slide floor going on past it.
 
 ## Checks
 
-- `npm run solve -- --baseline --par`: 11 moves and 0 portals, both searches; no portal wall side; key 12 bits.
-- A copy with B unlinked: unsolvable from `--par`.
-- Every reachable state (204, one completed) explored through the rules' step: none dead. With every turn action refused: 112, none dead.
-- The walk refusing every pickup made from A's tile: no completion.
-- `npm run chamber:check`, `npm run smoke:engine` and `npm run random:walk` pass; `npm run lint` and `npm run build` pass.
+- `npm run solve -- --baseline --par`: 4 moves and no portal, both searches; no portal wall side; key 7 bits.
+- A copy with the stone made slide floor: unsolvable from `--baseline` and `--par`.
+- Every reachable state (37, one completed) explored through the rules' step: none dead, none with the subject standing in something blocked, no move that only turns. With every turn action refused: 19, none dead.
+- `npm run chamber:check`, `npm run smoke:engine` and `npm run random:walk` pass; `npm run lint` and `npm run build` pass. `npm run replay:check` fails only on the solutions not yet recorded, of chambers 11 to 16.
 - Not played in the real game: the Chrome extension wasn't connected, 2026-11-24.
-- An independent check (a fresh agent with only the files of chambers 15 to 17 as then built, their plan entries and the earlier chambers' files and notes, not these notes) found no shortcut and no dead end: 11 moves and 0 portals; 204 states, none dead, 112 with the turn key refused; every route puts the box on B, steps onto A turned and lifts the box from it. Its findings:
-  - The antline, one tile from B to A, lay under the button, both its dots inside the button's plate, and under the box once it is down (guidelines 96 and 112; worked out from the drawing code, not seen in the game): routed round, over the ring's middle (Layout).
-  - On A facing the box on B, every move key does nothing (three ways aren't A's, the fourth is the box), which can look like being frozen on an arrow until the player presses interact, the lesson itself; a player may restart instead (guideline 9). Left to the author's cold play.
-  - 7.3, as then built, read as this chamber turned a quarter turn, its key move this one's reversed (guideline 113): 7.3 was cut.
+- An independent check, with the run's proposal (a fresh agent with only the files of run 9's four sketches as then drafted and their plan entries, and the earlier chambers' files, not these notes), found no shortcut, no dead end and nothing that looks broken: 4 moves; 37 states, none dead; every route stops before a wall and on the stone. Its one finding, the stop on plain floor a single step off slide floor on the route, is answered under Variants tried. The run's handbook reviewer found it fine, Playground 5's opening, guideline 41's model teach.
 
 ## Playtests
 
 | # | Who | Date | What the run shows |
 |---|-----|------|--------------------|
-| 1 | The author, cold | 2026-11-24 | Kept. Their recorded run is the intended route with two presses more: the box put down on (1, 2) from (1, 1) and picked up again at once, then carried up and put on B; and at (3, 3), facing A turned left, an interact that did nothing, before the step onto it. On A they lifted the box at once, with no move key pressed first, so the frozen look its independent check warned of (Checks) doesn't show, and the first up press walked on, A having turned the subject up with it (11 moves and no portal, the fewest). Earlier tries, if any, leave no trace in a recording. Recorded as `chamber_16.solution.json` (Download solution) |
+| 1 | The author, cold | 2026-11-24 | Kept. Their recorded run is the intended route's bottom-row way, after the likely first press: right, the slide stopped on (4, 2) before the pillar; down onto (4, 1), stopped at once before the bottom wall; right, the slide along the bottom row to (6, 1), before the right wall; up onto the stone, which stops it; right into the exit (5 moves and no portal; the fewest are 4, the one over being the first slide to the pillar). Every kind of stop shows in it: before the pillar, before a wall, and on the stone. Earlier tries, if any, leave no trace in a recording. Recorded as `chamber_16.solution.json` (Download solution) |
 | 2 | Friends, cold | 2026-11-24 | Played it and liked it, by the author's account. Their routes, and how many friends played, weren't recorded (guideline 105) |

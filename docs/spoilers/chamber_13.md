@@ -1,93 +1,101 @@
-# Chamber 13 (run 6, chamber 6.1)
+# Chamber 13 (run 7, chamber 7.1)
 
 Spoilers: the author reads this only after playing the chamber cold.
 
-Status: kept by the author on 2026-11-24, after their cold play; their cold run its recorded solution. File: `src/chambers/chamber_13.json`, twelfth in the play order; permanent id 13. Designed together with chamber 6.2 (id 14), both before the author plays either (the author's call, 2026-11-24, as for runs 2 to 5).
+Status: kept by the author on 2026-11-24, after their cold play; their cold run its recorded solution. File: `src/chambers/chamber_13.json`, thirteenth in the play order; permanent id 13 (15 until 2026-11-29, when chamber 4.1 was cut and the ids after it moved down). Designed together with chamber 7.2 (id 14), both before the author plays either (approved with the plan, 2026-11-24, as for runs 2 to 6); a third, 7.3, was built with them and cut before the author played it (the idea pool, "Sketched for a run").
 
 ## Entry
 
-Run 6, chamber 1, teach, and the run's first chamber. Elements: a fizzler, a box, a button and the exit, with an antline; steel is known from run 1. The player knows runs 1 to 5. It should teach that the subject walks through a fizzler that is on, and that a box carried into one breaks up and goes back to its start, so a box sent home from elsewhere is not lost (carried from runs 4 and 5). Hint: none (convention 7).
+Run 7, chamber 1, teach, and the run's first chamber. Elements: arrows, a box, a button and the exit, with an antline; walls and steel are known from run 1. The player knows runs 1 to 6. It should teach that an arrow lets the subject on only its way, so a run of them is a one-way road, and that a portal takes the subject back past it. Hint: none (convention 7).
 
 ## Layout
 
-7 × 4, every wall steel, so no portal opens anywhere. A Z: the start's two-tile column on the left, a passage along the bottom row holding **B**, the button, with the box resting on it (its start), then the fizzler, and past it a two-tile column up to the exit, in the chamber's right wall.
+7 × 6. A room along the fifth row, the start in its fourth tile facing the box at its right end and the exit in its left wall; from the room's middle tile a road of two arrows runs down to the bottom row, where the button stands two tiles left of the road's foot. Every wall is steel but two plain walls, **W** over the road's head and **Q** beside its foot.
 
 ```
-y3  ■ ■ ■ ■ ■ ■ ■
-y2  ■ S ■ ■ ■ . E
-y1  ■ . . B F . ■
+y5  ■ ■ ■ W ■ ■ ■
+y4  E . . . S b ■
+y3  ■ ■ ■ v ■ ■ ■
+y2  ■ ■ ■ v ■ ■ ■
+y1  ■ B . . Q ■ ■
 y0  ■ ■ ■ ■ ■ ■ ■
     0 1 2 3 4 5 6
 ```
 
-`■` steel, `S` the subject's start (1, 2), facing down, `B` the button (3, 1), linked to the exit, the box resting on it, `F` a fizzler (4, 1), on, no link, spanning top to bottom between the steel above and below it, `E` the exit (6, 2), linked, so it starts as B holds it: open, the box on B.
+`■` steel, `S` the subject's start (4, 4), facing right, `b` the box (5, 4), `v` arrows (3, 3) and (3, 2), pointing down, `B` the button (1, 1), linked to the exit, `E` the exit (0, 4), linked, so it starts closed, `W` a plain wall (3, 5), `Q` a plain wall (4, 1).
 
-One antline, B to the exit: (3, 1), (3, 3), (6, 3), (6, 2): up over the steel above B, along the top wall, turning on its corner and down into the exit from above. It runs over steel only, under no element.
+The faces: **W**, the bottom face of (3, 5), over the road's head (3, 4), the room's only face; **Q**, the west face of (4, 1), beside the road's foot (3, 1), the bottom row's only face. The room sees W; the bottom row sees Q along its row and W up the road's column, over the arrows.
+
+One antline, B to the exit: (1, 1), (0, 1), (0, 4): left onto the wall and up the left wall into the exit from below. It runs over steel only, under no element.
 
 ## Idea
 
-The box holds the exit open and bars the only way to it, and carried into the field it breaks up and flies home onto B, so the subject takes it through the field and the exit opens behind.
+The button lies past the foot of a one-way road, so the subject goes down it, and comes back up only through a pair on Q and W, which it can make only from below.
 
-From the idea pool, where it was sketched with the run (`docs/campaign.md`, "Run 6 in detail"); its coordinates are the sketch's, each y one more than here:
+From the idea pool, where it was sketched with the run (`docs/campaign.md`, "Run 7 in detail"); the chamber is the sketch mirrored left to right, so its x is 6 minus the sketch's:
 
-> - **Run 6, chamber 1: the box that bars the way** (teach). 7 × 5, every wall steel, so no portal opens anywhere:
+> - **Run 7, chamber 1: the box rides down** (teach). 7 × 6, every wall steel but W and Q:
 >
 > ```
-> y4  # # # # # # #
-> y3  # S # # # . E
-> y2  # . . B F . #
-> y1  # . # # # . #
+> y5  # # # W # # #
+> y4  # b S . . . E
+> y3  # # # v # # #
+> y2  # # # v # # #
+> y1  # # Q . . o #
 > y0  # # # # # # #
 >     0 1 2 3 4 5 6
 > ```
 >
-> `S` the start (1, 3), facing down; `B` the button (3, 2), the box resting on it (its start), linked to the exit; `F` a fizzler (4, 2), on, no link, spanning top to bottom between the walls above and below, a field across a doorway; `E` the exit (6, 3), linked, so it is open from the start, the box holding B. Antline: (3, 2), (3, 4), (6, 4), (6, 3), over the steel into the exit from above. Two columns joined by a passage: the box on B bars the passage's mouth, the field fills the next tile, and past it the way turns up to the exit.
+> `S` the start (2, 4), facing left at `b`, the box (1, 4); `v` a road of two arrows, (3, 3) and (3, 2), pointing down from the room's middle tile (3, 4) to the foot (3, 1); `o` B (5, 1), linked to `E` (6, 4), the exit, which starts closed; `W` (3, 5), a plain wall, its bottom face over the road's head, the room's one face; `Q` (2, 1), a plain wall, its east face beside the foot, the bottom row's one face. Antline: (5, 1), (6, 1), (6, 4), up the right wall into the exit.
 >
-> Idea: the box holds the exit open and bars the only way to it; carried into the field it breaks up and flies home onto B, so the subject takes it through and the exit opens behind. Route: down, right to (2, 2), facing the box; lift it (the exit shuts); right onto B's tile and right into the field (the box breaks up and lands on B; the exit opens); right to (5, 2), stopped by the wall; up, right, out. Every route walks through the field and sends the box home through it (the walks refusing either reach no completion): past B, the only tile facing B is the field, where a carried box can't be, so the box can't be put back from the far side, and a box left anywhere else leaves the exit shut. The lure: lifting the box and setting it aside, then walking through: the exit shuts as the subject steps off B, plain at once (guideline 4), and the box waits where it was left (guideline 28). A flow: its one step is seeing that the field puts the box back where it holds the exit (guideline 32: it looks as simple as it is). It forces the run's carried item, a box sent home from elsewhere, as no loss (guideline 28): idea 11, "Fizzle to respawn", in its smallest form, and idea 12's cheap failure turned into the answer. The field's shots and portals wait for 6.2.
+> Idea: the button lies past the foot of a one-way road, so the box rides down it and the subject comes back alone, through a pair on Q and W. Route: pick up the box; right; down the road; right; put the box on B (the exit opens); shoot Q, and W from the foot, over the arrows, or from the room before going down; walk into Q and out of W onto (3, 4); right to the exit. Forced: walking the road its way, with the box; the crossing back, since Q is shot only from the bottom row. Offered: W shot from below, over the arrows.
 >
-> Broken on purpose: guideline 64, no box start beside a field. Once the box is home, a subject in the field that turns back to it and presses interact picks it up from inside the field, so it breaks up and lands where it lay, only its sounds showing it (a pickup that seems to fail). The idea needs the field right past B, since a floor tile there would let the box be put back from beyond, and the state is off the route, after the exit has reopened. Guideline 26: a held key carries the subject over B and through the field but stops it facing the wall at (6, 2), the box landing on B behind it and the exit opening up and to its right. Its first draft, a 2 × 3 room with a straight passage along the start's row to the exit, was chamber 3.2's footprint and antline (its third reviewer), and let a held key walk out before the box had landed; the bend fixes both, and the columns keep clear of 3.1's neck. _Check:_ 59 (B not beside the exit), 63, 65 (the box lands on B only while the subject is in the field), 67 (the box on B bars the passage, (2, 2) staying in reach), 70, 72 (the field's connectors on the walls above and below: check in the game), 112. Feasibility, 2026-11-24: 7 moves and 0 portals; all 181 reachable states can be finished, and all 114 without the turn key; the walks refusing every step that breaks up a carried box, or every step into the field, reach no completion. Its reviewer, on the straight draft, found no dead end and judged it slight but keepable, as 1.3 and 4.2 are as short.
+> Risks: coming back by portal after a job down there is chamber 4.1's shape (a switch past a ditch, guideline 113). The first draft, with the box at the foot and the button in the room, was chamber 1.4's catch and route, the box picked up, put down to shoot and carried back through the pair (its handbook reviewer), so the box and the button swapped. _Check:_ 75 (two faces), 78 (the bottom row sees W up the road and Q beside it: always a way back), 67 (a box on the road's head bars the road and is picked up from beside it), 77 (the road leads to the foot), 59 and 60 (B links only the exit, far off). Feasibility, 2026-11-24: 10 moves and 2 portals, both the fewest; all 1,362 reachable states can be finished, and all 1,011 without the turn key; copies with Q or W steel are unsolvable from `--par`; with the arrows plain floor, it is solvable with no portal.
 
-Built from its sketch with its two tiles no route needs, (1, 1) and (5, 1) there, made steel and the row they left empty taken out: the one past the field read as a target (guidelines 15, 19 and 56; its reviewer).
+Two changes since the sketch. Building it showed that the box riding down is offered, not forced: a route can walk the road empty-handed, come back up through the pair and take the box down through it. And its fresh reviewer found the sketch's frame was chamber 5.1's (`chamber_9.md`): the exit at (6, 4), the one top face at (3, 5), and every route ending out of that face facing down, then three steps right to the exit; so the chamber is mirrored, the route now ending three steps left.
 
 ## Purpose
 
-Teach, and the run's carried item: a box sent home from elsewhere, as no loss (guideline 28), forced on every route before any chamber relies on it. Idea 11 of the idea pool, "Fizzle to respawn", in its smallest form.
+Teach: the arrow, met as a road that goes one way, and a portal as the way back past it (guideline 74: a portal is needed only where something keeps the subject out but lets shots through, here the arrows' way). Arrows and turnable arrows were last taught in Playground 7 and 8, outside the campaign.
 
-Flow: one step, seeing that the field puts the box back where it holds the exit, in a chamber that looks as simple as it is (guideline 32).
+Flow: one step, seeing that the way back up is a pair made from below, in a chamber that looks as simple as it is (guideline 32).
 
 ## Intended route
 
-1. Step down to (1, 1), right to (2, 1), facing the box; interact: lift it off B. The exit shuts and B's line goes dark.
-2. Step right onto B's tile (the subject holds B: the exit opens), then right into the field: the box breaks up and flies home onto B, and the exit stays open.
-3. Step right to (5, 1), stopped facing the wall; up to (5, 2); right, out.
+1. Interact: pick up the box from (5, 4).
+2. Walk left to (3, 4) and down the road to its foot, (3, 1). The road can't be walked back up.
+3. Step left to (2, 1), facing B; interact: the box goes down on B and the exit opens; its line lights.
+4. Step right to (3, 1), facing Q, and shoot blue onto Q.
+5. Press up: the arrow above only lets the subject on going down, so it turns up in place; shoot orange up the road, over the arrows, onto W. The key move: the way back is a pair, made from below.
+6. Walk right into Q and out of W onto (3, 4), facing down; walk left to the exit.
 
-Solver: 7 moves and 0 portals, both the fewest; the state walk's fewest presses (8) are this route, with or without the turn key.
+This route takes 10 moves and 2 portals, both the fewest (`--baseline` and `--par` agree); the turn key isn't needed.
 
 ## Lure and where the player should get stuck
 
-The box bars the passage, so the first move is to lift it, and the exit shuts. The natural next try sets it aside, back in the left column, and walks through: the exit, open while the subject crosses B, shuts as it steps off B into the field, plain at once and within a few moves (guideline 4), and the box waits where it was left (guideline 28). Put back on B from (2, 1), the box opens the exit and bars the way again. A player who knows the field breaks a carried box sees it as a loss and holds back; where they should get stuck is seeing that the box broken up in the field lands on B, behind them, so the field does what the box can't, put it back from beyond.
+None set: a teach (guideline 24). The likely wrong try is walking back up the road once down, or pressing a side key on it: on an arrow only its way does anything, and at the foot the up key only turns the subject. Where the player should stop is seeing that the bottom row's two faces, Q beside it and W up the road, make the way back.
 
 ## Restrictions
 
 | # | Restriction | What it blocks |
 |---|-------------|----------------|
-| 1 | The field on the tile right past B | Putting the box back on B from beyond: from a floor tile there, the subject would put it down facing back, the exit open, and walk on (with the field made floor, 7 moves by chamber 3.1's move, its reviewer); the field can't hold a subject carrying a box |
-| 2 | The box's start on B, in the passage's one-tile mouth | Reaching the exit with the box left on B: it bars the only way |
-| 3 | The exit linked to B, past the field | Walking out with the box set aside |
-| 4 | The way turning up after the field | A held key walking out before the box has landed (guideline 26): it stops the subject facing the wall at (6, 1), the box landing behind and the exit opening in view |
-| 5 | Every wall steel | Any portal: no route can cross the field or the passage another way |
-| 6 | B not beside the exit | Guideline 59 |
+| 1 | Q the bottom row's only face, its west face seen only from row 1 | A pair made from the room: the bottom row is reached first only by the road. Checked: the walk refusing every step onto the road reaches no completion |
+| 2 | (3, 0), under the road's foot, steel | The room's shot down the road's column opening a portal below |
+| 3 | W the room's only face, seen from the foot up the road's column | The bottom row always sees a way back (guideline 78) |
+| 4 | The road's arrows pointing down | Walking back up: every route crosses back. Checked: the walk refusing every crossing reaches no completion |
+| 5 | B two tiles from the road's foot and far from the exit | The subject holding the exit open itself (guideline 59), and B on the road's line, where the box would bar the foot |
+| 6 | Every other wall steel | Faces the idea doesn't need (guidelines 56 and 75) |
 
 ## Facts that must never be possible
 
-- Finishing without the box carried into the field. Checked: the walk refusing every step that breaks up a carried box reaches no completion.
-- Finishing without walking into the field. Checked: the walk refusing it reaches no completion.
-- The box under the subject. Checked: no reachable state has it.
-- A dead state. Checked: all 113 reachable states can be finished, and all 46 without the turn key.
+- Finishing without a crossing. Checked: the walk refusing every crossing reaches no completion.
+- Finishing without walking down the road. Checked: the walk refusing every step onto (3, 3) reaches no completion.
+- The box under the subject. Nothing sends a box home in this chamber.
+- A dead state. Checked: all 1,362 reachable states can be finished, and all 1,011 with the turn key refused.
 
 ## Guidelines broken on purpose
 
-- 64, no box start beside a field: B is beside the field. Once the box is home, a subject in the field that presses back (which only turns it, the box on B) and then interact picks the box up from inside the field, so it breaks up at once and lands where it lay, only its sounds showing it (a pickup that seems to fail: the game draws nothing for a box that ends where it started, `src/game/returned_boxes.ts`). The idea needs the field right past B (Restriction 1), and the state, one of 113, is off the route, after the exit has reopened. Accepted by the author with the plan, 2026-11-24.
+None.
 
 ## Near misses and wrong tries
 
@@ -95,36 +103,35 @@ None is a dead end.
 
 | # | Wrong try | What the game shows |
 |---|-----------|---------------------|
-| 1 | Lifting the box, setting it aside, walking through | The exit opens as the subject crosses B and shuts as it steps into the field; the box waits where it was left |
-| 2 | Putting the box back on B from (2, 1) | The exit opens, and the box bars the way again; walking into it only turns the subject |
-| 3 | On B's tile with the box, interact facing the field | Refused, with the error sound: a box isn't put down where a fizzler is on |
-| 4 | In the field after the send-home, back and interact | The box breaks up and lands back on B, only its sounds showing it (Guidelines broken on purpose) |
-| 5 | Shooting | A miss ripple on the steel; in the field, nothing, without a sound: no wall anywhere takes a portal, so guideline 73 isn't broken, and this is the silent portal keys' first showing, where nothing is at stake (guideline 25) |
+| 1 | Walking back up the road, or a side key on it | Nothing on an arrow; at the foot the subject only turns up |
+| 2 | Going down without the box | The pair brings the subject back up; the box goes down by the road or through the pair |
+| 3 | Shooting W from the room before going down | Fine: Q is then the one shot left, from below |
+| 4 | The box left on the road's head (3, 4) | The road is barred until it is picked up from beside it; the subject can't be below while it lies there |
+| 5 | The box put down at the foot | The last arrow faces it, so it is picked up from there |
+| 6 | Standing on B | The exit opens while the subject stands there and shuts on the step off |
+| 7 | Shooting the steel, or down the road's column from the room | A miss ripple |
 
 ## Variants tried
 
-- The sketch's first draft: a 2 × 3 room, the start in the middle of its left column facing right, and a straight passage along the start's row, B at its mouth, the field, then the exit at its end (7 × 5; 253 states, none dead, 5 moves and 0 portals). Its reviewer found it chamber 3.2's footprint and antline, and a held key walked out in about 0.6 s, before the box's 0.8 s flight home had landed (guideline 26). The bend after the field fixes both; the columns keep clear of 3.1's neck, a room with a neck below its middle bending into the door.
-- The sketch as approved, 7 × 5, with a third tile in each column (181 states, 114 without the turn key, none dead; 7 moves and 0 portals): the tile past the field was reachable only there, where the box never goes, so it read as a target (its reviewer). Both made steel, and the empty row taken out.
+- The sketch's first draft: the box at the foot, in a two-tile pocket, and B in the room beside the start (10 moves and 2 portals; 568 states, none dead, 30 dead with the turn key refused). Its handbook reviewer found it chamber 1.4's catch and route: the box picked up, put down to shoot and carried back up through the pair. Its blind reviewer found its antline, round the lower room, read as part of the circuit.
+- The sketch as approved: the box and the button swapped, so the box goes down and the subject comes back alone; its antline short, up the right wall. Built so, then mirrored on its fresh reviewer's finding (Idea, above).
+- This one: the sketch mirrored left to right.
 
 ## Checks
 
-- `npm run solve -- --baseline --par`: 7 moves and 0 portals, both searches; 0 portal wall sides; key 10 bits.
-- Every reachable state (113, one completed) explored through the rules' step: none dead, none breaking a fact above. With every turn action refused: 46 states, none dead.
-- The walks refusing every step that breaks up a carried box, and every step into the field: no completion.
-- The field spans top to bottom (checked in the rules), its connectors on the steel above and below.
-- `npm run chamber:check` and `npm run smoke:engine` pass; `npm run lint` and `npm run build` pass.
+- `npm run solve -- --baseline --par`: 10 moves and 2 portals, both searches; 2 portal wall sides; key 16 bits.
+- Copies with Q steel or W steel: unsolvable from `--par`. With the arrows made floor: 12 moves and 0 portals.
+- Every reachable state (1,362, two completed) explored through the rules' step: none dead. With every turn action refused: 1,011, none dead.
+- The walks refusing every crossing, and every step onto the road: no completion. The walk refusing every step onto the road while carrying the box: 1,162 states, completed in 20 presses (the box down through the pair), so the box riding down is offered.
+- `npm run chamber:check`, `npm run smoke:engine` and `npm run random:walk` pass; `npm run lint` and `npm run build` pass.
 - Not played in the real game: the Chrome extension wasn't connected, 2026-11-24.
-- An independent check (a fresh agent with only the 7 × 5 file, the plan's entry and the earlier chambers' files and notes, not these notes) found no shortcut and no dead end: its own walk found 181 states, 114 without the turn key, none dead, 7 moves and 0 portals, and no completion when every step breaking up a carried box is refused; the box never rests past the field nor under the subject, and the key step sends it home with no button released, so the exit never flickers. Its findings:
-  - Guideline 64 broken, defensible (above).
-  - The flight home is one tile, onto the tile the subject just left, so "back to its start" looks like "thrown back out of the field" (guidelines 27 and 70); the layout can't avoid it, since the first field tile the box enters is beside its start. Answered in the outline: a long flight home is carried forward, shown before any route relies on a far start. 6.2's likeliest wrong try already shows a box landing on its start, not on the tile the subject left.
-  - It may read as chamber 3.1, a box and its button in a one-tile way, the field on 3.1's put-down-from-beyond tile, its key move "keep walking" after the pickup, which can play as a thing that happens (guideline 113, cut 5.2's complaint). Left to the author's cold play, as 5.1 was.
-  - The refusal of a box put down into the field (Near misses 3), one press from the key step, plain but able to strengthen the false belief above.
-  - The two unused tiles: removed (Variants tried).
-  - No problem with the field's orientation or the antline.
+- An independent check (a fresh agent with only the files of chambers 13 to 15 as then built, their plan entries and the earlier chambers' files and notes, not these notes) found no shortcut and no dead end: 10 moves and 2 portals; 1,362 states, none dead, 1,011 with the turn key refused; every route walks down both arrows and crosses back up; with the arrows plain floor, 12 moves and no portal, so the arrows alone make the portal needed. Its findings:
+  - The frame was chamber 5.1's (guideline 113): mirrored, above.
+  - Nothing else for this chamber; it rated it new and its lessons forced.
 
 ## Playtests
 
 | # | Who | Date | What the run shows |
 |---|-----|------|--------------------|
-| 1 | The author, cold | 2026-11-24 | Kept: they liked it. Their recorded run is the intended route: down and right to (2, 1), the box lifted off B (the exit shutting), then right onto B (the exit opening) and into the field, the box flying home onto B and the exit staying open; right to (5, 1), where one more right press only meets the wall at (6, 1) (Restriction 4), then up and out (7 moves and 0 portals, both the fewest). The lure doesn't show in it; earlier tries, if any, leave no trace in a recording. Recorded as `chamber_13.solution.json` (Download solution) |
+| 1 | The author, cold | 2026-11-24 | Kept. Their recorded run is the intended route with two detours: the box picked up and carried left and down the road to its foot, then on left onto B itself (the exit opening while the subject stood there), where an interact facing the wall is refused, and back to (2, 1), from where the box goes down on B; blue onto Q from (3, 1), a turn up in place and orange up the road onto W, the key move; into Q and out of W onto (3, 4), facing down, so a down press walked the subject straight back onto the road; left and up on the arrow did nothing (Near misses 1), so it walked to the foot and crossed again, then left, out (16 moves and 2 portals; the fewest are 10, the six over being the step onto B and back and the second trip down the road). Earlier tries, if any, leave no trace in a recording. Recorded as `chamber_13.solution.json` (Download solution) |
 | 2 | Friends, cold | 2026-11-24 | Played it and liked it, by the author's account. Their routes, and how many friends played, weren't recorded (guideline 105) |
