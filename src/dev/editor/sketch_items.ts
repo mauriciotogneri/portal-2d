@@ -22,7 +22,6 @@ export type SketchItem =
   | 'turnableArrow'
   | 'laser'
   | 'fizzler'
-  | 'lightBarrier'
   | 'box'
   | 'mirrorBox'
   | 'subject'
@@ -156,12 +155,6 @@ export const SKETCH_ITEMS: readonly SketchItemInfo[] = [
   {
     item: 'fizzler',
     label: 'Fizzler',
-    layer: 'piece',
-    ways: TWO_WAYS,
-  },
-  {
-    item: 'lightBarrier',
-    label: 'Light barrier',
     layer: 'piece',
     ways: TWO_WAYS,
   },

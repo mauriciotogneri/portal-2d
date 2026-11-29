@@ -6,7 +6,6 @@ import {itemInfo, type PlacedItem, type SketchItem} from '@/dev/editor/sketch_it
 import {Direction} from '@/game/direction'
 import {glowStrength} from '@/game/element_drawings'
 import {FizzlerField} from '@/game/fizzler_field'
-import {LightBarrierBand} from '@/game/light_barrier_band'
 import type {BeamOrientation} from '@/game/rules/compiled_chamber'
 import {type SpriteName, STRIP_TILE, TILE_QUARTERS} from '@/game/sprite_set'
 import {TilePainter} from '@/game/tile_painter'
@@ -29,7 +28,6 @@ const WALL_GROUNDS: ReadonlySet<SketchItem> = new Set<SketchItem>([
 /** The pieces and tops drawn over the walls, in the game's drawing order (src/game/rules/draw_layer.ts and the element registry): blockers, fixtures, items, the subject */
 const DRAWING_ORDER: readonly SketchItem[] = [
   'emitter',
-  'lightBarrier',
   'ditch',
   'grate',
   'laser',
@@ -63,10 +61,6 @@ const END_PLATES: Partial<Readonly<Record<SketchItem, readonly [SpriteName, Spri
     'laser_end_off',
     'laser_end_on',
   ],
-  lightBarrier: [
-    'light_barrier_end_off',
-    'light_barrier_end_on',
-  ],
   fizzler: [
     'fizzler_end_off',
     'fizzler_end_on',
@@ -97,10 +91,10 @@ function orientationOf(way: Direction): BeamOrientation {
 /**
  * Draws a sketch onto a canvas with the game's sprites, tile by tile, each
  * item on its own tile as it starts in a chamber: doors and the exit closed,
- * buttons up, emitters, lasers, fizzlers and light barriers on, receivers
- * dark. Walls and ditches are lone blocks that never join, a laser,
- * fizzler or light barrier is a run one tile long with its end plates at
- * both ends, and no ray or beam is traced across the room. Tiles are sized
+ * buttons up, emitters, lasers and fizzlers on, receivers dark. Walls and
+ * ditches are lone blocks that never join, a laser or fizzler is a run one
+ * tile long with its end plates at both ends, and no ray or beam is traced
+ * across the room. Tiles are sized
  * as the chamber screen sizes them; an empty tile shows the chamber's
  * background.
  */
@@ -166,12 +160,6 @@ export class SketchPainter {
     painter.drawLayer(structure, true)
 
     painter.drawShadowsFirst(() => {
-      // A light barrier's band goes under its end plates
-      for (const drawn of items) {
-        if (drawn.placed.item === 'lightBarrier') {
-          LightBarrierBand.drawLone(painter, drawn.x, drawn.y, orientationOf(drawn.placed.way))
-        }
-      }
       for (const item of DRAWING_ORDER) {
         for (const drawn of items) {
           if (drawn.placed.item === item) {
@@ -213,15 +201,13 @@ export class SketchPainter {
     } else if (placed.item === 'laser') {
       this.painter.drawSprite('laser_on', x, y, placed.way)
       this.drawEndPlates(drawn)
-    } else if (placed.item === 'lightBarrier') {
-      this.drawEndPlates(drawn)
     } else if (sprite !== undefined) {
       this.painter.drawSprite(sprite, x, y, placed.way)
     }
   }
 
   /**
-   * Draws the end plates of a laser, fizzler or light barrier at both ends of its one-tile run, lit.
+   * Draws the end plates of a laser or fizzler at both ends of its one-tile run, lit.
    * @param drawn - The item and its tile
    */
   private drawEndPlates(drawn: DrawnItem): void {

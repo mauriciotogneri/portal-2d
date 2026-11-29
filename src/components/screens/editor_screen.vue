@@ -1,15 +1,17 @@
 <script setup lang="ts">
 /**
  * Editor screen, in development builds only: a sketchpad for chambers. The
- * rail holds the sketch's size, the palette of items, drawn with the game's
- * sprites and grouped by the layer of a tile they lie on, and the controls;
- * the stage shows the sketch, drawn as the chamber screen would size it.
- * A left click on a tile places the selected item, a right click takes the
- * tile's topmost item off; R (Shift+R the other way) or the mouse wheel over
- * the stage turns the selected item. Nothing here is a chamber: the sketch is
- * never checked, played or exported, only kept in the browser (Saved data),
- * so it survives leaving and reloading. Clear sketch asks first; Escape or
- * Back to menu goes home.
+ * rail holds the sketch's dimensions, the palette of items, drawn with the
+ * game's sprites and grouped by the layer of a tile they lie on, and the
+ * actions; the stage shows the sketch, drawn as the chamber screen would size
+ * it, with the controls along its foot. The tile under the pointer shows,
+ * faded, how it would look with the selected item placed; a left click places
+ * it, a right click takes the tile's topmost item off; R (Shift+R the other
+ * way) or the mouse wheel over the stage turns the selected item. Nothing
+ * here is a chamber: the sketch is never checked or played, only kept in the
+ * browser (Saved data), so it survives leaving and reloading, and exported
+ * to or imported from a file of its own. Clear sketch, and importing over a
+ * sketch that isn't empty, ask first; Escape or Back to menu goes home.
  */
 import {computed, nextTick, onBeforeUnmount, onMounted, ref, useTemplateRef} from 'vue'
 import {useRouter} from 'vue-router'
@@ -19,7 +21,7 @@ import {Sketch, SKETCH_MAX_SIZE, SKETCH_MIN_SIZE} from '@/dev/editor/sketch'
 import {SKETCH_ITEMS, type SketchItem, type SketchItemInfo, type SketchLayer, turnItem} from '@/dev/editor/sketch_items'
 import {SketchPainter} from '@/dev/editor/sketch_painter'
 import {Direction} from '@/game/direction'
-import {loadEditorSession, saveEditorSession} from '@/services/editor_sketch_storage'
+import {loadEditorSession, readSketchFile, saveEditorSession, sketchFileText} from '@/services/editor_sketch_storage'
 import {previousEntryIs} from '@/services/page_history'
 import {playMusic} from '@/services/settings'
 
@@ -30,6 +32,15 @@ type ItemGroup = {
   items: readonly SketchItemInfo[] // Its items, in the palette's order
 }
 
+/** The confirmation showing, if any: clearing the sketch, or replacing it with an imported one. */
+type EditorDialog = 'none' | 'clear' | 'import'
+
+/** A tile of the sketch, from its top left. */
+type TilePlace = {
+  column: number // Column, from 0 at the left
+  row: number // Row, from 0 at the top
+}
+
 /** The space a stage leaves for the sketch, in page pixels. */
 type StageSize = {
   width: number // Width, inside its padding
@@ -37,6 +48,8 @@ type StageSize = {
 }
 
 const MINIMUM_TILES = 16 // The tiles are sized as if the sketch were at least this many tiles each way, as the chamber screen sizes a chamber's
+
+const EXPORT_ADDRESS_LIFETIME = 10_000 // Milliseconds an exported file's temporary address stays valid, as a downloaded solution's
 
 const WHEEL_PAUSE_MILLISECONDS = 150 // How long the wheel must rest before its next movement turns the item again, so a trackpad's stream of small scrolls turns it once
 
@@ -62,17 +75,24 @@ const session = loadEditorSession() // The sketch, the item selected and each it
 const selected = ref<SketchItem>(session.selected)
 const widthField = ref(session.sketch.width)
 const heightField = ref(session.sketch.height)
-const clearDialogOpen = ref(false)
+const dialog = ref<EditorDialog>('none')
+const importProblem = ref('') // Why the last file picked couldn't be imported, or nothing
 
 const stage = useTemplateRef<HTMLElement>('stage')
 const board = useTemplateRef<HTMLElement>('board')
 const canvas = useTemplateRef<HTMLCanvasElement>('canvas')
 const hover = useTemplateRef<HTMLElement>('hover')
+const hoverPreview = useTemplateRef<HTMLCanvasElement>('hoverPreview')
 const clearButton = useTemplateRef<HTMLButtonElement>('clearButton')
+const importButton = useTemplateRef<HTMLButtonElement>('importButton')
+const importInput = useTemplateRef<HTMLInputElement>('importInput')
 
 const previewCanvases = new Map<SketchItem, HTMLCanvasElement>() // Each palette item's canvas, by item
 
 let painter: SketchPainter | null = null // Draws the sketch on the stage's canvas, once mounted
+let hoverPainter: SketchPainter | null = null // Draws the preview on the tile under the pointer, once mounted
+let hoveredTile: TilePlace | null = null // The tile under the pointer, or null off the sketch
+let pendingImport: Sketch | null = null // The sketch read from a file, while its confirmation shows
 let resizeObserver: ResizeObserver | null = null // Refits the sketch when the stage changes size
 let densityQuery: MediaQueryList | null = null // Matches the screen's current pixel density, to notice a change
 let lastWheelMove = -Infinity // When the wheel last moved over the stage, in milliseconds on the page clock
@@ -178,6 +198,7 @@ function fitToStage(): void {
   const pixelRatio = window.devicePixelRatio
   const size = availableSize(stageElement)
   painter.resize(size.width * pixelRatio, size.height * pixelRatio)
+  handlePointerLeave()
   drawSketch()
 }
 
@@ -206,8 +227,7 @@ function handlePixelRatioChange(): void {
  * @param event - Pointer event over the canvas
  * @returns The tile's column and row, from the top left, or null off the sketch
  */
-function tileUnder(event: PointerEvent): {column: number,
-  row: number} | null {
+function tileUnder(event: PointerEvent): TilePlace | null {
   const canvasElement = canvas.value
   if (canvasElement === null) {
     return null
@@ -225,8 +245,41 @@ function tileUnder(event: PointerEvent): {column: number,
 }
 
 /**
- * Outlines the tile under the pointer, or hides the outline off the sketch.
- * The outline is placed straight on its element, as it follows every move.
+ * Draws the tile under the pointer as it would look with the selected item
+ * placed on it, from what it holds now, at the sketch's tile size; the page
+ * shows it faded over the tile. Leaves out the subject or exit that placing
+ * one would take from another tile.
+ */
+function drawHoverPreview(): void {
+  const canvasElement = canvas.value
+  const tile = hoveredTile === null ? null : session.sketch.tileAt(hoveredTile.column, hoveredTile.row)
+  if (hoverPainter === null || canvasElement === null || tile === null) {
+    return
+  }
+  const preview = new Sketch(1, 1)
+  for (const placed of [
+    tile.ground,
+    ...tile.pieces,
+    tile.top,
+  ]) {
+    if (placed !== null) {
+      preview.place(0, 0, placed)
+    }
+  }
+  preview.place(0, 0, {
+    item: selected.value,
+    way: wayOf(selected.value),
+  })
+  const size = canvasElement.width / session.sketch.width
+  hoverPainter.resize(size, size)
+  hoverPainter.draw(preview)
+}
+
+/**
+ * Outlines the tile under the pointer, with the preview of the selected
+ * item placed there, or hides them off the sketch. They are placed straight
+ * on their element, as they follow every move, and the preview is drawn
+ * again only when the pointer reaches another tile.
  * @param event - Pointer event over the canvas
  */
 function handlePointerMove(event: PointerEvent): void {
@@ -237,9 +290,14 @@ function handlePointerMove(event: PointerEvent): void {
   }
   const tile = tileUnder(event)
   if (tile === null) {
-    outline.hidden = true
+    handlePointerLeave()
     return
   }
+  if (hoveredTile !== null && hoveredTile.column === tile.column && hoveredTile.row === tile.row) {
+    return
+  }
+  hoveredTile = tile
+  drawHoverPreview()
   const tileSize = canvasElement.getBoundingClientRect().width / session.sketch.width
   outline.hidden = false
   outline.style.width = `${tileSize}px`
@@ -248,9 +306,10 @@ function handlePointerMove(event: PointerEvent): void {
 }
 
 /**
- * Hides the outline as the pointer leaves the sketch.
+ * Hides the outline and the preview as the pointer leaves the sketch, or the sketch changes size.
  */
 function handlePointerLeave(): void {
+  hoveredTile = null
   if (hover.value !== null) {
     hover.value.hidden = true
   }
@@ -277,6 +336,7 @@ function handlePointerDown(event: PointerEvent): void {
   }
   if (changed) {
     drawSketch()
+    drawHoverPreview()
     save()
   }
 }
@@ -287,6 +347,7 @@ function handlePointerDown(event: PointerEvent): void {
  */
 function selectItem(item: SketchItem): void {
   selected.value = item
+  drawHoverPreview()
   save()
 }
 
@@ -304,6 +365,7 @@ function turnSelected(steps: number): void {
   }
   session.ways[selected.value] = turned.way
   drawPreview(selected.value)
+  drawHoverPreview()
   save()
 }
 
@@ -349,17 +411,20 @@ function applySize(): void {
  * Asks whether to clear the sketch.
  */
 function openClearDialog(): void {
-  clearDialogOpen.value = true
+  dialog.value = 'clear'
 }
 
 /**
- * Closes the confirmation and gives the keyboard back to Clear sketch, once
+ * Closes the confirmation showing, forgetting a file waiting to be
+ * imported, and gives the keyboard back to the button that opened it, once
  * the rail is no longer out of reach behind it.
  */
-function closeClearDialog(): void {
-  clearDialogOpen.value = false
+function closeDialog(): void {
+  const opener = dialog.value === 'import' ? importButton : clearButton
+  dialog.value = 'none'
+  pendingImport = null
   void nextTick(() => {
-    clearButton.value?.focus()
+    opener.value?.focus()
   })
 }
 
@@ -370,7 +435,83 @@ function confirmClear(): void {
   session.sketch.clear()
   drawSketch()
   save()
-  closeClearDialog()
+  closeDialog()
+}
+
+/**
+ * Downloads the sketch as a file of its own, named after its size, such as
+ * sketch_24x14.json, which Import reads back.
+ */
+function exportSketch(): void {
+  const file = new Blob([sketchFileText(session.sketch)], {
+    type: 'application/json',
+  })
+  const address = URL.createObjectURL(file)
+  const link = document.createElement('a')
+  link.href = address
+  link.download = `sketch_${session.sketch.width}x${session.sketch.height}.json`
+  link.click()
+  // Some browsers read the file after the click returns, so it is released a little later
+  window.setTimeout(() => {
+    URL.revokeObjectURL(address)
+  }, EXPORT_ADDRESS_LIFETIME)
+}
+
+/**
+ * Opens the browser's file picker for a sketch to import.
+ */
+function pickImportFile(): void {
+  importInput.value?.click()
+}
+
+/**
+ * Puts an imported sketch in place of the one on screen, its size and all.
+ * @param sketch - The sketch read from the file
+ */
+function useImportedSketch(sketch: Sketch): void {
+  session.sketch = sketch
+  widthField.value = sketch.width
+  heightField.value = sketch.height
+  handlePointerLeave()
+  drawSketch()
+  save()
+}
+
+/**
+ * Reads the file picked: a sketch replaces the one on screen at once when
+ * that one is empty, or after its confirmation; anything else is refused,
+ * saying so in the rail.
+ */
+async function handleImportFile(): Promise<void> {
+  const input = importInput.value
+  const file = input?.files?.[0]
+  if (input === null || file === undefined) {
+    return
+  }
+  // Picking the same file again must still be noticed
+  input.value = ''
+  const sketch = readSketchFile(await file.text())
+  if (sketch === null) {
+    importProblem.value = `${file.name} isn't an editor sketch. Pick a file saved with Export sketch.`
+    return
+  }
+  importProblem.value = ''
+  if (session.sketch.isEmpty) {
+    useImportedSketch(sketch)
+    return
+  }
+  pendingImport = sketch
+  dialog.value = 'import'
+}
+
+/**
+ * Replaces the sketch with the one read from the file, then closes the confirmation.
+ */
+function confirmImport(): void {
+  if (pendingImport !== null) {
+    useImportedSketch(pendingImport)
+  }
+  closeDialog()
 }
 
 /**
@@ -399,14 +540,14 @@ function handleKeydown(event: KeyboardEvent): void {
     return
   }
   if (event.key === 'Escape') {
-    if (clearDialogOpen.value) {
-      closeClearDialog()
-    } else {
+    if (dialog.value === 'none') {
       leaveEditor()
+    } else {
+      closeDialog()
     }
     return
   }
-  if (event.code === 'KeyR' && !clearDialogOpen.value && !(event.target instanceof HTMLInputElement)) {
+  if (event.code === 'KeyR' && dialog.value === 'none' && !(event.target instanceof HTMLInputElement)) {
     event.preventDefault()
     turnSelected(event.shiftKey ? -1 : 1)
   }
@@ -424,6 +565,9 @@ onMounted(() => {
   const pixelRatio = window.devicePixelRatio
   const size = availableSize(stageElement)
   painter = new SketchPainter(canvasElement, size.width * pixelRatio, size.height * pixelRatio, MINIMUM_TILES)
+  if (hoverPreview.value !== null) {
+    hoverPainter = new SketchPainter(hoverPreview.value, 0, 0, 1)
+  }
   drawSketch()
   resizeObserver = new ResizeObserver(fitToStage)
   resizeObserver.observe(stageElement)
@@ -440,11 +584,12 @@ onBeforeUnmount(() => {
 
 <template>
   <main class="editor-screen">
-    <!-- While the confirmation is open, the rail and the stage behind it are out of reach of the keyboard -->
-    <aside class="editor-rail" :inert="clearDialogOpen">
-      <div class="editor-sign">
-        <h1 class="editor-title">Editor</h1>
-        <div class="editor-sign-rule"></div>
+    <h1 class="visually-hidden">Editor</h1>
+
+    <!-- While a confirmation is open, the rail and the stage behind it are out of reach of the keyboard -->
+    <aside class="editor-rail" :inert="dialog !== 'none'">
+      <section class="editor-group" aria-labelledby="editor-group-dimensions">
+        <h2 id="editor-group-dimensions" class="editor-heading ruled-label">Dimensions</h2>
         <div class="editor-size">
           <label class="size-field">
             <span class="size-label">Width</span>
@@ -472,7 +617,7 @@ onBeforeUnmount(() => {
             />
           </label>
         </div>
-      </div>
+      </section>
 
       <section
         v-for="group in GROUPS"
@@ -503,7 +648,18 @@ onBeforeUnmount(() => {
         </div>
       </section>
 
+      <p v-if="importProblem !== ''" class="editor-problem" role="status">{{ importProblem }}</p>
+
       <div class="editor-actions">
+        <button
+          ref="importButton"
+          class="button button-quiet"
+          type="button"
+          @click="pickImportFile"
+        >
+          Import sketch
+        </button>
+        <button class="button button-quiet" type="button" @click="exportSketch">Export sketch</button>
         <button class="button button-quiet" type="button" @click="leaveEditor">Back to menu</button>
         <button
           ref="clearButton"
@@ -513,13 +669,22 @@ onBeforeUnmount(() => {
         >
           Clear sketch
         </button>
+        <input
+          ref="importInput"
+          class="visually-hidden"
+          type="file"
+          accept=".json,application/json"
+          tabindex="-1"
+          aria-hidden="true"
+          @change="handleImportFile"
+        />
       </div>
     </aside>
 
     <div
       ref="stage"
       class="editor-stage"
-      :inert="clearDialogOpen"
+      :inert="dialog !== 'none'"
       @contextmenu.prevent
       @wheel="handleWheel"
     >
@@ -531,7 +696,9 @@ onBeforeUnmount(() => {
           @pointermove="handlePointerMove"
           @pointerleave="handlePointerLeave"
         ></canvas>
-        <div ref="hover" class="editor-hover" hidden></div>
+        <div ref="hover" class="editor-hover" hidden>
+          <canvas ref="hoverPreview" class="editor-hover-preview"></canvas>
+        </div>
       </div>
 
       <dl class="editor-keys" aria-label="Controls">
@@ -555,12 +722,20 @@ onBeforeUnmount(() => {
     </div>
 
     <ConfirmDialog
-      v-if="clearDialogOpen"
+      v-if="dialog === 'clear'"
       title="Clear sketch?"
       message="Every tile will be emptied."
       confirm-label="Clear"
       @confirm="confirmClear"
-      @cancel="closeClearDialog"
+      @cancel="closeDialog"
+    />
+    <ConfirmDialog
+      v-else-if="dialog === 'import'"
+      title="Replace sketch?"
+      message="The sketch on screen will be replaced by the file's."
+      confirm-label="Replace"
+      @confirm="confirmImport"
+      @cancel="closeDialog"
     />
   </main>
 </template>
@@ -592,34 +767,7 @@ onBeforeUnmount(() => {
   scrollbar-width: none;
 }
 
-/* The plate, framed as the chamber sign is: the screen's name in the sign face's light weight,
-   a heavy rule, then the sketch's size as two sign numbers to type into */
-.editor-sign {
-  display: flex;
-  flex-direction: column;
-  gap: 0.625rem;
-  margin-bottom: 0.25rem;
-  padding: 1.125rem 1.25rem;
-  border: 0.125rem solid var(--color-ink-muted);
-  background: var(--color-white);
-  box-shadow: 0 0.375rem 1rem rgba(var(--color-ink-rgb), 0.12);
-}
-
-.editor-title {
-  margin-left: -0.05em;
-  font-family: var(--font-display);
-  font-size: 3.5rem;
-  font-weight: 300;
-  letter-spacing: 0.01em;
-  line-height: 0.85;
-  text-transform: uppercase;
-}
-
-.editor-sign-rule {
-  height: 0.125rem;
-  background: var(--color-ink);
-}
-
+/* The sketch's width and height, two sign numbers to type into */
 .editor-size {
   display: flex;
   align-items: flex-end;
@@ -648,7 +796,7 @@ onBeforeUnmount(() => {
   padding: 0.25rem 0.5rem;
   border: 1px solid var(--color-rule);
   border-radius: 0.25rem;
-  background: var(--color-panel);
+  background: var(--color-white);
   color: var(--color-ink);
   font-family: var(--font-display);
   font-size: 2rem;
@@ -744,14 +892,24 @@ onBeforeUnmount(() => {
    Actions
    ============================================ */
 
+/* Why a file couldn't be imported, in plain ink over the actions */
+.editor-problem {
+  margin-top: auto;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+/* Two by two: the file's actions, then leaving and clearing */
 .editor-actions {
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
   gap: 0.75rem;
   margin-top: auto;
 }
 
-.editor-actions .button {
-  flex: 1;
+.editor-problem + .editor-actions {
+  margin-top: 0;
 }
 
 /* ============================================
@@ -838,8 +996,24 @@ onBeforeUnmount(() => {
   top: 0;
   left: 0;
   z-index: 1;
-  border: 0.125rem solid rgba(var(--color-white-rgb), 0.5);
   pointer-events: none;
+}
+
+.editor-hover::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 0.125rem solid rgba(var(--color-white-rgb), 0.5);
+}
+
+/* The tile as the selected item would leave it, faded over the tile as it is */
+.editor-hover-preview {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0.6;
 }
 
 .editor-hover[hidden] {

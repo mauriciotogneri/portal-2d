@@ -179,6 +179,13 @@ export class Sketch {
   }
 
   /**
+   * Whether every tile is empty.
+   */
+  get isEmpty(): boolean {
+    return this.tiles.every((tile) => tile.ground === null && tile.pieces.length === 0 && tile.top === null)
+  }
+
+  /**
    * Reads what a tile holds.
    * @param column - The tile's column, from 0 at the left
    * @param row - The tile's row, from 0 at the top
