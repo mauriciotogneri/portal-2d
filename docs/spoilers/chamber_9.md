@@ -60,7 +60,7 @@ Solver: 8 moves and 0 portals, both the fewest; the state walk's fewest presses 
 
 ## Lure and where the player should get stuck
 
-A teach chamber has no lure. A button, a door and its line are in view, as in chamber 1.4 (1.3's button opens the exit), but no box anywhere: run 1's habit says find the box. Where the player may stall: looking for it, until they use the switch, which chamber 4.1 taught, and the box appears on an empty floor tile in view. Standing on the button without a box opens the door only while the subject is there, as in 1.3.
+A teach chamber has no lure. A button, a door and its line are in view, as in chamber 2.4 (1.3's and 1.4's buttons open the exit), but no box anywhere: run 1's habit says find the box. Where the player may stall: looking for it, until they use the switch, which chamber 4.1 taught, and the box appears on an empty floor tile in view. Standing on the button without a box opens the door only while the subject is there, as in 1.3.
 
 ## Restrictions
 

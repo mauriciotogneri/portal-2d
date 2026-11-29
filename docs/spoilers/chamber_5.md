@@ -6,7 +6,7 @@ Status: redesigned for free aim on 2026-11-29 from a layout the author drew, so 
 
 ## Entry
 
-Run 2, its only chamber, a combine, built as 2.4. Elements: a box, a button, a door, ditches. The player knows run 1. It should teach that a door shutting closes no portal, and that either portal can be the way in; and, since the redesign, chamber 3.1's lesson: a box bars its tile, so a box for a button in a one-tile passage goes down on it from beyond, the subject facing back. Hint: none.
+Run 2, its only chamber, a combine, built as 2.4. Elements: a box, a button, a door, ditches. The player knows run 1; since chamber 1.4's second redesign (2026-11-29) the door is first met here, opened and shut by its button as the exit is in chambers 1.3 and 1.4. It should teach that a door shutting closes no portal, and that either portal can be the way in; and, since the redesign, chamber 3.1's lesson: a box bars its tile, so a box for a button in a one-tile passage goes down on it from beyond, the subject facing back. Hint: none.
 
 ## Layout
 
@@ -51,7 +51,7 @@ Either colour can go on either face, and the room's portal on any wall of the ro
 
 ## Lure and where the player should get stuck
 
-Two lures. The first design's: stepping off the button shuts the door, as in chamber 1.4 (in 1.3 the exit), and the box is out of reach beyond the door and the ditch; P is in view only from the button. Here the start faces the corridor, so the first walk right lands on the button with the door open and P straight ahead: the first design moved its start off this line (its restriction 9, variant B), but under free aim the shot is one move of the mouse away wherever the subject stands on the button, and the author's drawing keeps the start in line.
+Two lures. The first design's: stepping off the button shuts the door, as it shuts the exit in chambers 1.3 and 1.4, and the box is out of reach beyond the door and the ditch; P is in view only from the button. Here the start faces the corridor, so the first walk right lands on the button with the door open and P straight ahead: the first design moved its start off this line (its restriction 9, variant B), but under free aim the shot is one move of the mouse away wherever the subject stands on the button, and the author's drawing keeps the start in line.
 
 The second is chamber 3.1's: run 1's habit, box to button from the near side (chamber 1.3). Carried back and put down on the button from (2, 2), the box opens the door and bars the corridor, the door standing open beyond a box the subject can't pass (guideline 67). Interact picks it up again.
 

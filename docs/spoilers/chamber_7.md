@@ -40,11 +40,11 @@ O's antline: (6, 3), (5, 3), (5, 6), (4, 6), left from O, up the passage's left 
 
 The first design's catch, unchanged: the first box has to wait beyond both buttons, on T, while the second goes onto the near button from the far one, and is then fetched from beyond back onto the far button (the parking; the first design's sketch, below). The corridor now leads to the exit itself, which both buttons link, with T between F and the exit (guideline 59).
 
-The redesign puts each box behind an errand from an earlier chamber. Box 1 waits on the island, past the ditches, reached only through a portal pair between the hall's faces and the island's (chambers 1.4 and 2.4), carried back through it with the portal keys silent. Box 0 waits in the store, behind a door O holds open (chamber 1.4; in 1.3 the exit), and the subject can't hold O while it is inside, so box 1 must hold it. That fixes the order of the errands: the island first, box 1 onto O, then the store. Either box can then be the one parked.
+The redesign puts each box behind an errand from an earlier chamber. Box 1 waits on the island, past the ditches, reached only through a portal pair between the hall's faces and the island's (chambers 1.4 and 2.4), carried back through it with the portal keys silent. Box 0 waits in the store, behind a door O holds open (chamber 2.4; in 1.3 and 1.4 the exit), and the subject can't hold O while it is inside, so box 1 must hold it. That fixes the order of the errands: the island first, box 1 onto O, then the store. Either box can then be the one parked.
 
 ## Purpose
 
-Combine, and the run's end: two boxes for two buttons on the exit (guideline 62's "all of them", met here first, taught by its antlines), a box barring its tile (67, forced), chamber 2.4's put-down from beyond, twice, and, since the redesign, run 1's errands: carrying a box through portals over ditches (1.4), and a box holding a door open for the subject (1.3's exit, 1.4's door). What every route must do that no earlier one did (guideline 113): leave a box beyond both buttons, on T, before the other goes down, then come back for it. The parking is the pattern "Both orders fail" of the handbook's structures.
+Combine, and the run's end: two boxes for two buttons on the exit (guideline 62's "all of them", met here first, taught by its antlines), a box barring its tile (67, forced), chamber 2.4's put-down from beyond, twice, and, since the redesign, run 1's errands: carrying a box through portals over ditches (1.4), and a box holding a door open for the subject (1.3's and 1.4's exit). What every route must do that no earlier one did (guideline 113): leave a box beyond both buttons, on T, before the other goes down, then come back for it. The parking is the pattern "Both orders fail" of the handbook's structures.
 
 Gem: one key step, the parking, with a route around it whose other steps are earlier chambers'.
 
@@ -65,7 +65,7 @@ Either colour can go on either face, and box 1 can be parked instead of box 0 (p
 
 ## Lure and where the player should get stuck
 
-The start shows everything: the closed exit up the corridor, both its lines unlit, the island's box past the ditches, the store's door with O's line leading into it, and the plain walls at either end of the ditches' rows. The errands come first and play as run 1 did: the portal pair, the box carried back, and O, which opens the door while the subject stands on it and shuts it on the step off (chamber 1.4; in 1.3 the exit).
+The start shows everything: the closed exit up the corridor, both its lines unlit, the island's box past the ditches, the store's door with O's line leading into it, and the plain walls at either end of the ditches' rows. The errands come first and play as run 1 did: the portal pair, the box carried back, and O, which opens the door while the subject stands on it and shuts it on the step off (chamber 2.4; in 1.3 and 1.4 the exit).
 
 The first lure of the redesign: box 1 straight to the corridor. With it there, the store can't be opened, since only a box can hold O while the subject is inside; fetching box 1 back to O undoes it.
 
@@ -105,7 +105,7 @@ None is a dead end: all 1,796,785 reachable states can still be finished. A box 
 
 | # | Wrong try | What the game shows |
 |---|-----------|---------------------|
-| 1 | Standing on O and walking for the door | The door opens, its line lit, and shuts on the step off (chamber 1.4; in 1.3 the exit) |
+| 1 | Standing on O and walking for the door | The door opens, its line lit, and shuts on the step off (chamber 2.4; in 1.3 and 1.4 the exit) |
 | 2 | Box 1 straight to the corridor | The store stays shut; box 1 is needed on O. Picked up again |
 | 3 | A box onto N from M | N's line lights, the exit stays shut, F's line unlit; the box bars the corridor. Picked up again from M |
 | 4 | The first box onto F from T (2.4's move) | F's line lights, the exit stays shut, the subject is beyond both buttons and the second box is out in the hall. Picked up again from T |
