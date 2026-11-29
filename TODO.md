@@ -8,3 +8,10 @@ https://bruno-simon.com
 - 7: should be included as a step in another chamber
 - 8: should be included as a step in another chamber
 - 9: redesign using image
+
+## Checlist
+
+- Can the player get stuck?
+- Is there a deadlock or a deadend?
+- Can the player take a box with it outside of the chamber?
+- Can the player take a shortcut to the exit?
