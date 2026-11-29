@@ -53,8 +53,8 @@ Read on 2026-11-28 at commit `d795f6a`; re-check line numbers.
 
 The legend explains free movement.
 
-- [ ] **Rows and copy.** `src/components/chamber_legend.vue`: the move row "Move" / "Hold to walk"; a new "Aim" row with a plain mouse glyph, "Point with the mouse"; the portal rows "Shoot a blue portal where you aim" / "Shoot an orange portal where you aim"; the header comment. If needed, `src/components/key_cap.vue` and `src/components/mouse_glyph.vue` draw a plain mouse with no button filled. Use the `frontend-design` skill.
-- [ ] **Verify.** `npm run lint:fix`, `npm run build`; browser: the legend at the chamber screen's sizes, folded and open, with Default and with Custom keys.
+- [x] **Rows and copy.** `src/components/chamber_legend.vue`: the move row "Move" / "Hold to walk"; a new "Aim" row with a plain mouse glyph, "Point with the mouse"; the portal rows "Shoot a blue portal where you aim" / "Shoot an orange portal where you aim"; the header comment. If needed, `src/components/key_cap.vue` and `src/components/mouse_glyph.vue` draw a plain mouse with no button filled. Use the `frontend-design` skill.
+- [x] **Verify.** `npm run lint:fix`, `npm run build`; browser: the legend at the chamber screen's sizes, folded and open, with Default and with Custom keys.
 
 ## Phase 2 — Custom controls dialog and Settings
 
@@ -65,17 +65,17 @@ Skipped (2026-11-29): the author means to remove the custom controls; see Decisi
 The pointer reads as an aim over the chamber, and no comment says the game is keyboard-only.
 
 - [x] **Cursor.** Built early, after stage 1: the portal ring over the chamber stage, picked on the cursor mixer (https://claude.ai/artifact/S8fjuCrgaHhfsJoCney8fb, `cursor option=C ring=26 opacity=1 edge=0 dot=1,white-edge`), drawn from the favicon into `src/assets/images/cursor_ring.png` (32 px) and `cursor_ring_2x.png` (64 px), clicking at its middle, `crosshair` as its fallback; every dialog and the hint card lie over the whole window, so they keep the normal pointer.
-- [ ] **Comments.** `src/components/screens/chamber_screen.vue`: fix the comments that say the "first key" starts the clock (any move key, shot or interact).
-- [ ] **Comments.** `src/services/device.ts`, `src/components/desktop_only_notice.vue` (keyboard and mouse), `src/services/hint_catalogue.ts` ("the first move towards the exit").
-- [ ] **Verify.** Browser: the ring over the stage, the normal pointer over the rail and with the pause dialog open; a right click shoots orange and opens no browser menu; a click on the legend's heading shoots and selects no text.
+- [x] **Comments.** `src/components/screens/chamber_screen.vue`: fix the comments that say the "first key" starts the clock (any move key, shot or interact).
+- [x] **Comments.** `src/services/device.ts`, `src/components/desktop_only_notice.vue` (keyboard and mouse), `src/services/hint_catalogue.ts` ("the first move towards the exit").
+- [x] **Verify.** Browser: the ring over the stage, the normal pointer over the rail and with the pause dialog open; a right click shoots orange and opens no browser menu; a click on the legend's heading shoots and selects no text.
 
 ## Phase 4 — Docs and stage check
 
 Docs describe the legend and the dialog, and the stage is reviewed.
 
-- [ ] **Docs.** `docs/interface.md`: Chamber screen's legend (about line 67), Keys (the glyphs, about 100), Look (about 229: the legend's rows); `docs/game_summary.md` "Screens" (about 149–151) if anything there turns untrue.
-- [ ] **Review.** Run the `delta-review` skill on every file this stage changed; re-run the targeted checks after any fix.
-- [ ] **Verify.** `npm run verify`; the browser cases in Tests; tell the author what was and wasn't tested.
+- [x] **Docs.** `docs/interface.md`: Chamber screen's legend (about line 67), Keys (the glyphs, about 100), Look (about 229: the legend's rows); `docs/game_summary.md` "Screens" (about 149–151) if anything there turns untrue.
+- [x] **Review.** Run the `delta-review` skill on every file this stage changed; re-run the targeted checks after any fix.
+- [x] **Verify.** `npm run verify`; the browser cases in Tests; tell the author what was and wasn't tested.
 
 ## Tests
 
@@ -93,10 +93,10 @@ The project has no test suite by design: the checks are TypeScript, the lint rul
 
 ## Done when
 
-- [ ] The legend shows Move (hold to walk), Aim (point with the mouse) and the portal rows shooting where you aim.
+- [x] The legend shows Move (hold to walk), Aim (point with the mouse) and the portal rows shooting where you aim.
 - [x] The ring cursor shows over the stage only while playing.
-- [ ] No comment says the game is played with a keyboard alone.
-- [ ] `npm run verify` passes; docs updated; the `delta-review` skill ran.
+- [x] No comment says the game is played with a keyboard alone.
+- [x] `npm run verify` passes; docs updated; the `delta-review` skill ran.
 
 ## Go/no-go points
 

@@ -100,7 +100,7 @@ const chamberName = computed(() => listed.value?.name ?? '') // What the player 
 const dialog = ref<ChamberDialog>('none')
 const pauseFocus = ref<PauseAction>('continue') // The pause menu's action that takes focus when it opens: the one the settings or a confirmation was opened from, on coming back, or Continue
 const timeReadout = useTemplateRef<HTMLElement>('timeReadout')
-const timerStarted = ref(false) // Whether the clock has started; changes only on the first key and on reset
+const timerStarted = ref(false) // Whether the clock has started; changes only on the first move key, portal press or interact, and on reset
 const completedRun = ref<CompletedRun | null>(null) // The run the completion dialog reports
 const solutionFailed = ref(false) // Whether the last solution download was refused, because the run doesn't replay the same way
 const shownHint = ref<HintCard | null>(null) // The hint over the chamber while the dialog is 'hint'
@@ -868,9 +868,9 @@ onBeforeUnmount(() => {
 
 /* The clock, at the end of the chamber sign's number line: digits in the sign face, whose digits
    share one width, so the readout never shifts (the body face's digits vary and have no tabular
-   form), under a stopwatch and a small caption; dimmed until the first key starts it. Only the
-   digits are in the flow, so they sit on the number's baseline, their foot level with the
-   number's; the caption rides above them, right-aligned */
+   form), under a stopwatch and a small caption; dimmed until the first move key, portal press or
+   interact starts it. Only the digits are in the flow, so they sit on the number's baseline, their
+   foot level with the number's; the caption rides above them, right-aligned */
 .sign-time {
   position: relative;
   display: flex;

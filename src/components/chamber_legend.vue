@@ -1,15 +1,16 @@
 <script setup lang="ts">
 /**
- * The controls legend shown beside the chamber: turning and moving, both
- * portals and interacting, each on the key the player has bound to it,
- * and Escape for the pause dialog, each with what it does. The keys show what
- * the player's keyboard prints on them, arrow keys a small triangle pointing
- * their way, and a portal's mouse button a small mouse with that button
- * filled in. Its heading folds the list away and opens it again, which is
- * remembered between visits.
+ * The controls legend shown beside the chamber: walking, both portals and
+ * interacting, each on the key the player has bound to it, aiming, always
+ * with the mouse, and Escape for the pause dialog, each with what it does.
+ * The keys show what the player's keyboard prints on them, arrow keys a small
+ * triangle pointing their way, a portal's mouse button a small mouse with
+ * that button filled in, and aiming the plain mouse. Its heading folds the
+ * list away and opens it again, which is remembered between visits.
  */
 import {computed, onMounted} from 'vue'
 import KeyCap from '@/components/key_cap.vue'
+import MouseGlyph from '@/components/mouse_glyph.vue'
 import {GameKey} from '@/game/game_key'
 import type {BoundKey} from '@/game/key_bindings'
 import {Sound} from '@/game/sound'
@@ -97,7 +98,14 @@ onMounted(refreshKeyLabels)
             </dt>
             <dd class="legend-action">
               <span class="action-name">Move</span>
-              <span class="action-detail">Face that way, press again to step</span>
+              <span class="action-detail">Hold to walk</span>
+            </dd>
+          </div>
+          <div class="legend-row">
+            <dt><MouseGlyph /></dt>
+            <dd class="legend-action">
+              <span class="action-name">Aim</span>
+              <span class="action-detail">Point with the mouse</span>
             </dd>
           </div>
           <div class="legend-row">
@@ -113,7 +121,7 @@ onMounted(refreshKeyLabels)
             </dt>
             <dd class="legend-action legend-action-blue">
               <span class="action-name">Blue portal</span>
-              <span class="action-detail">Shoot a blue portal</span>
+              <span class="action-detail">Shoot a blue portal where you aim</span>
             </dd>
           </div>
           <div class="legend-row">
@@ -129,7 +137,7 @@ onMounted(refreshKeyLabels)
             </dt>
             <dd class="legend-action legend-action-orange">
               <span class="action-name">Orange portal</span>
-              <span class="action-detail">Shoot an orange portal</span>
+              <span class="action-detail">Shoot an orange portal where you aim</span>
             </dd>
           </div>
           <div class="legend-row">
@@ -309,11 +317,13 @@ onMounted(refreshKeyLabels)
   line-height: 1.25;
 }
 
+/* A detail that wraps splits into even lines, so no word is left alone on the second */
 .action-detail {
   color: var(--color-ink-muted);
   font-size: 0.75rem;
   font-style: italic;
   line-height: 1.3;
+  text-wrap: balance;
 }
 
 /* The legend's keys are a little lower than the shared key cap, and a mouse button with them */

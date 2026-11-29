@@ -63,7 +63,7 @@ export const CHAMBER_HINTS: Readonly<Record<number, readonly Hint[]>> = {
       text: 'Portals can\'t open on blocked walls.',
     },
   ],
-  // Chamber 3 (id 3), the first chamber where interact does anything; the first press towards the exit presses the button, so no button event can cancel its hint
+  // Chamber 3 (id 3), the first chamber where interact does anything; the first move towards the exit presses the button, so no button event can cancel its hint
   3: [
     {
       id: 'button',

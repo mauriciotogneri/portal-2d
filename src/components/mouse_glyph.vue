@@ -1,7 +1,8 @@
 <script setup lang="ts">
 /**
  * A mouse button bound to a game key, drawn where a key cap would be: a small
- * mouse with that button filled in, in its portal's colour for a portal key.
+ * mouse with that button filled in, in its portal's colour for a portal key;
+ * with no button, the plain mouse, for what the pointer itself does.
  */
 import {computed} from 'vue'
 import type {MouseButton} from '@/game/key_bindings'
@@ -10,16 +11,22 @@ import type {MouseButton} from '@/game/key_bindings'
 type MouseGlyphPortal = 'blue' | 'orange'
 
 export interface MouseGlyphProps {
-  button: MouseButton // The button filled in
+  button?: MouseButton | null // The button filled in, or null for the plain mouse
   portal?: MouseGlyphPortal | null // The portal the button shoots, if any
 }
 
 const props = withDefaults(defineProps<MouseGlyphProps>(), {
+  button: null,
   portal: null,
 })
 
 // What a screen reader says for the drawing
-const label = computed(() => (props.button === 'left') ? 'Left mouse button' : 'Right mouse button')
+const label = computed(() => {
+  if (props.button === null) {
+    return 'Mouse'
+  }
+  return (props.button === 'left') ? 'Left mouse button' : 'Right mouse button'
+})
 </script>
 
 <template>
@@ -39,7 +46,7 @@ const label = computed(() => (props.button === 'left') ? 'Left mouse button' : '
       rx="13"
     />
     <path v-if="button === 'left'" class="mouse-button" d="M13.5 0.5 A13 13 0 0 0 0.5 13.5 V14.5 H13.5 Z" />
-    <path v-else class="mouse-button" d="M13.5 0.5 A13 13 0 0 1 26.5 13.5 V14.5 H13.5 Z" />
+    <path v-else-if="button === 'right'" class="mouse-button" d="M13.5 0.5 A13 13 0 0 1 26.5 13.5 V14.5 H13.5 Z" />
     <rect
       class="mouse-edge"
       x="0.5"

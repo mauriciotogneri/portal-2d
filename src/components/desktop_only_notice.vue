@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /**
- * Replaces the whole app on touch-first devices, which have no keyboard to play with.
+ * Replaces the whole app on touch-first devices, which have no keyboard and mouse to play with.
  */
 import {onMounted} from 'vue'
 import PortalLogo from '@/components/portal_logo.vue'
