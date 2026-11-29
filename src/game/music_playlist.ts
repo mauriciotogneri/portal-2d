@@ -1,4 +1,4 @@
-import openerUrl from '@/assets/audio/music/Portal 2 OST Volume 1 - Science is Fun.mp3'
+import openerUrl from '@/assets/audio/music/Portal 2 OST Volume 3 - Robot Waiting Room 1.mp3'
 import fifteenAcresUrl from '@/assets/audio/music/streamed/Portal 2 OST Volume 1 - 15 Acres of Broken Glass.mp3'
 import sevenNinesUrl from '@/assets/audio/music/streamed/Portal 2 OST Volume 1 - 9999999.mp3'
 import comedyEqualsTragedyUrl from '@/assets/audio/music/streamed/Portal 2 OST Volume 1 - Comedy = Tragedy + Time.mp3'
