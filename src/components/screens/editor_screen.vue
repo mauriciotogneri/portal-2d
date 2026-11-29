@@ -38,7 +38,7 @@ type StageSize = {
 
 const MINIMUM_TILES = 16 // The tiles are sized as if the sketch were at least this many tiles each way, as the chamber screen sizes a chamber's
 
-const WHEEL_PAUSE_MILLISECONDS = 150 // How long after a turn the wheel waits before turning again, so a trackpad's stream of small scrolls turns the item once
+const WHEEL_PAUSE_MILLISECONDS = 150 // How long the wheel must rest before its next movement turns the item again, so a trackpad's stream of small scrolls turns it once
 
 const GROUP_LABELS: Readonly<Record<SketchLayer, string>> = {
   ground: 'Ground',
@@ -75,7 +75,7 @@ const previewCanvases = new Map<SketchItem, HTMLCanvasElement>() // Each palette
 let painter: SketchPainter | null = null // Draws the sketch on the stage's canvas, once mounted
 let resizeObserver: ResizeObserver | null = null // Refits the sketch when the stage changes size
 let densityQuery: MediaQueryList | null = null // Matches the screen's current pixel density, to notice a change
-let lastWheelTurn = -Infinity // When the wheel last turned the item, in milliseconds on the page clock
+let lastWheelMove = -Infinity // When the wheel last moved over the stage, in milliseconds on the page clock
 
 const selectedLabel = computed(() => SKETCH_ITEMS.find((info) => info.item === selected.value)?.label ?? '')
 
@@ -308,16 +308,22 @@ function turnSelected(steps: number): void {
 }
 
 /**
- * The wheel over the stage turns the selected item, down clockwise, once per
- * notch or per pause in a trackpad's scroll.
+ * The wheel over the stage turns the selected item, down clockwise, as it
+ * starts moving after a rest, so once per notch or per trackpad scroll.
+ * With Ctrl or Meta held it is left to the browser, which zooms (a trackpad
+ * pinch comes as the wheel with Ctrl held).
  * @param event - Wheel event
  */
 function handleWheel(event: WheelEvent): void {
-  if (event.deltaY === 0 || event.timeStamp - lastWheelTurn < WHEEL_PAUSE_MILLISECONDS) {
+  if (event.ctrlKey || event.metaKey) {
     return
   }
-  lastWheelTurn = event.timeStamp
-  turnSelected(event.deltaY > 0 ? 1 : -1)
+  event.preventDefault()
+  const rested = event.timeStamp - lastWheelMove >= WHEEL_PAUSE_MILLISECONDS
+  lastWheelMove = event.timeStamp
+  if (rested && event.deltaY !== 0) {
+    turnSelected(event.deltaY > 0 ? 1 : -1)
+  }
 }
 
 /**
@@ -515,7 +521,7 @@ onBeforeUnmount(() => {
       class="editor-stage"
       :inert="clearDialogOpen"
       @contextmenu.prevent
-      @wheel.prevent="handleWheel"
+      @wheel="handleWheel"
     >
       <div ref="board" class="editor-board">
         <canvas
