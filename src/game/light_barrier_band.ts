@@ -381,6 +381,28 @@ export class LightBarrierBand {
   }
 
   /**
+   * Draws one tile's band alone, on and steady, as a run one tile long, with
+   * no chamber: for the editor's sketches (src/dev/editor), which draw every
+   * tile apart.
+   * @param painter - Paints on the canvas
+   * @param x - The tile's column
+   * @param y - The tile's row
+   * @param orientation - Which way the band runs
+   */
+  static drawLone(painter: TilePainter, x: number, y: number, orientation: BeamOrientation): void {
+    const place: RunPlace = {
+      orientation: orientation,
+      start: 0,
+      length: 1,
+      seed: 7001 + (x * 131) + (y * 17),
+    }
+
+    painter.drawInFrame(x, y + 1, Direction.UP, (ctx, tileSize) => {
+      LightBarrierBand.drawTile(ctx, tileSize, place, STEADY_LOOK, 1, [])
+    })
+  }
+
+  /**
    * Each light barrier's place in its run, worked out once per chamber.
    * @param chamber - The chamber drawn
    * @returns The places, by light barrier number

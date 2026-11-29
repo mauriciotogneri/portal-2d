@@ -48,6 +48,15 @@ const router = createRouter({
         name: 'home',
       } : true),
     },
+    // Development only: the editor, for sketching chambers; production builds leave it out, so its
+    // address goes home, and its code never ships
+    ...(import.meta.env.DEV ? [
+      {
+        path: '/editor',
+        name: 'editor',
+        component: () => import('@/components/screens/editor_screen.vue'),
+      },
+    ] : []),
     {
       path: '/:pathMatch(.*)*',
       redirect: {

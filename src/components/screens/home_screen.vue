@@ -29,7 +29,10 @@
  * like Play listing the playground chambers, chambers for trying elements and
  * ideas, with the highlighted one's map; they keep no progress, so their rows
  * show no best time and no figure. Production builds leave the row out, so
- * their playground chambers are reached only by their addresses.
+ * their playground chambers are reached only by their addresses. Also in
+ * development only, the first column ends with Editor, which opens no column:
+ * Enter, Right or a click on it opens the editor's screen, and back from there
+ * the menu shows only the sections, with Editor highlighted.
  */
 import {computed, nextTick, onBeforeUnmount, onMounted, ref, useId, useTemplateRef, watch} from 'vue'
 import {useRouter} from 'vue-router'
@@ -43,6 +46,7 @@ import LayoutRow from '@/components/layout_row.vue'
 import LinkRow from '@/components/link_row.vue'
 import PortalLogo from '@/components/portal_logo.vue'
 import VolumeRow from '@/components/volume_row.vue'
+import {takeEditorLeft} from '@/dev/editor/editor_visit'
 import {Sound} from '@/game/sound'
 import {trackChangelogOpen, trackFeedbackOpen, trackLinkOpen, trackProgressReset} from '@/services/analytics'
 import {CHAMBERS} from '@/services/chamber_catalogue'
@@ -52,8 +56,8 @@ import {PLAYGROUND_CHAMBERS} from '@/services/playground'
 import {bestTime, hasStartedAnyChamber, isCompleted, resetProgress} from '@/services/progress'
 import {AUDIO_VOLUMES, playMusic, setVolume, VOLUME_MAX, VOLUME_STEP} from '@/services/settings'
 
-/** A section listed in the first column, Playground only in development. */
-type MenuSection = 'play' | 'settings' | 'about' | 'playground'
+/** A section listed in the first column, Playground and Editor only in development; Editor opens its screen instead of a column. */
+type MenuSection = 'play' | 'settings' | 'about' | 'playground' | 'editor'
 
 /** The column that has the keyboard: the sections, the open section's items, or the third column (About's pages or changelog, or the controls). */
 type MenuColumn = 'sections' | 'items' | 'details'
@@ -118,6 +122,13 @@ const SECTIONS: SectionEntry[] = [
     section: 'about',
     label: 'About',
   },
+  // Development only: opens the editor's screen; production builds leave the row out
+  ...(import.meta.env.DEV ? [
+    {
+      section: 'editor' as const,
+      label: 'Editor',
+    },
+  ] : []),
 ]
 
 const ABOUT: AboutEntry[] = [
@@ -217,9 +228,11 @@ const nextChamberIndex = computed(() => Math.max(CHAMBERS.findIndex((chamber) =>
 const remembered = lastChamber()
 const rememberedChamber = remembered?.list === 'campaign' ? CHAMBERS.findIndex((chamber) => chamber.number === remembered.number) : -1
 const rememberedPlayground = remembered?.list === 'playground' ? PLAYGROUND_CHAMBERS.findIndex((entry) => entry.number === remembered.number) : -1
+// Back from the editor (development only), only the sections show, with Editor highlighted
+const returningFromEditor = import.meta.env.DEV && takeEditorLeft()
 const returningSection = findReturningSection()
 
-const highlightedSection = ref<MenuSection>(returningSection ?? (import.meta.env.DEV ? 'playground' : 'play'))
+const highlightedSection = ref<MenuSection>(returningSection ?? (returningFromEditor ? 'editor' : (import.meta.env.DEV ? 'playground' : 'play')))
 const openSection = ref<MenuSection | null>(returningSection)
 const activeColumn = ref<MenuColumn>(returningSection === null ? 'sections' : 'items')
 const highlightedChamber = ref(rememberedChamber !== -1 && rememberedChamber < availableChambers.value.length ? rememberedChamber : nextChamberIndex.value)
@@ -278,9 +291,12 @@ const highlightedDetail = computed(() => controlsShown.value ? highlightedLayout
 
 /**
  * Finds the section the menu comes back to, open, from the chamber just left.
- * @returns Play, after a chamber of the campaign; Playground, after a playground chamber in development; or null on the first arrival, and after a playground chamber in production builds, which have no Playground row
+ * @returns Play, after a chamber of the campaign; Playground, after a playground chamber in development; or null on the first arrival, back from the editor, and after a playground chamber in production builds, which have no Playground row
  */
 function findReturningSection(): MenuSection | null {
+  if (returningFromEditor) {
+    return null
+  }
   if (rememberedChamber !== -1) {
     return 'play'
   }
@@ -494,12 +510,20 @@ function moveHighlight(offset: number): void {
 }
 
 /**
- * Opens the highlighted section and steps into its items, with a click. Does
- * nothing with the keyboard already in the items or the third column.
+ * Opens the highlighted section and steps into its items, with a click, or
+ * opens the editor's screen from Editor. Does nothing with the keyboard
+ * already in the items or the third column.
  * @param click - The click to play: the move sound for Right, the accept sound for Enter, Space or a click
  */
 function openHighlightedSection(click: Sound): void {
   if (activeColumn.value !== 'sections') {
+    return
+  }
+  if (highlightedSection.value === 'editor') {
+    click.play()
+    void router.push({
+      name: 'editor',
+    })
     return
   }
   openSection.value = highlightedSection.value
@@ -1033,7 +1057,7 @@ onBeforeUnmount(() => {
               'menu-row-active': entry.section === highlightedSection && activeColumn === 'sections',
             }"
             type="button"
-            :aria-expanded="entry.section === openSection"
+            :aria-expanded="entry.section === 'editor' ? undefined : entry.section === openSection"
             :aria-controls="entry.section === openSection ? itemColumnId : undefined"
             :tabindex="entry.section === highlightedSection ? 0 : -1"
             @pointerdown="handleSectionPointerDown(entry.section)"

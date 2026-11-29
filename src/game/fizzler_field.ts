@@ -425,6 +425,28 @@ export class FizzlerField {
   }
 
   /**
+   * Draws one tile's field alone, on and holding still, as a run one tile
+   * long, with no chamber: for the editor's sketches (src/dev/editor), which
+   * draw every tile apart.
+   * @param painter - Paints on the canvas
+   * @param x - The tile's column
+   * @param y - The tile's row
+   * @param span - Which way the field spans its gap
+   */
+  drawLone(painter: TilePainter, x: number, y: number, span: BeamOrientation): void {
+    const place: RunPlace = {
+      span: span,
+      start: 0,
+      length: 1,
+      seed: 9001 + (x * 131) + (y * 17),
+    }
+
+    painter.drawInFrame(x, y + 1, Direction.UP, (ctx, tileSize) => {
+      this.drawTile(ctx, tileSize, place, STILL_SECONDS, [], [], 1)
+    })
+  }
+
+  /**
    * Draws one tile of a field, clipped to it, in the field's own frame.
    * @param ctx - The canvas's context, framed on the tile's top left corner
    * @param tileSize - Side of a tile, in canvas pixels
