@@ -719,8 +719,8 @@ onMounted(() => {
     window.showHint = (kind, x, y, text) => {
       const width = level?.chamberWidth ?? 0
       const height = level?.chamberHeight ?? 0
-      if (dialog.value !== 'none' || !Object.hasOwn(ELEMENT_NAMES, kind) || !Number.isInteger(x) || !Number.isInteger(y) || x < 0 || y < 0 || x >= width || y >= height) {
-        console.warn(`showHint(kind, x, y, text) needs no dialog open, a kind among ${Object.keys(ELEMENT_NAMES).join(', ')}, and a tile inside the ${width} × ${height} chamber, y counted from the bottom row`)
+      if (dialog.value !== 'none' || !Object.hasOwn(ELEMENT_NAMES, kind) || !Number.isInteger(x) || !Number.isInteger(y) || x < 0 || y < 0 || x >= width || y >= height || typeof text !== 'string') {
+        console.warn(`showHint(kind, x, y, text) needs no dialog open, a kind among ${Object.keys(ELEMENT_NAMES).join(', ')}, a tile inside the ${width} × ${height} chamber, y counted from the bottom row, and a text`)
         return
       }
       openHint({

@@ -3,7 +3,8 @@
  * A tutorial hint over the chamber screen (docs/hints.md): the whole window
  * darkened but one tile, white brackets round that tile, and a card beside it
  * with the element's pictogram and name, the hint's text and a Continue
- * button, joined to the tile by a line. The card goes on the side of the tile
+ * button, joined to the tile by a line. A game key the text names between
+ * braces, such as {interact}, shows as a small cap of the player's key for it. The card goes on the side of the tile
  * with the most room on the stage, whole on it and never over the tile. Only
  * a fresh Enter or a click on Continue presses it, and only once the hint has
  * shown for half a second; Space and Tab do nothing, and Escape is left to
@@ -13,7 +14,12 @@
 import {computed, onBeforeUnmount, onMounted, ref, useId, useTemplateRef} from 'vue'
 import ElementPictogram from '@/components/element_pictogram.vue'
 import type {PictogramKind} from '@/components/element_pictogram.vue'
+import KeyCap from '@/components/key_cap.vue'
+import type {BoundKey} from '@/game/key_bindings'
 import {Sound} from '@/game/sound'
+import {splitHintText} from '@/services/hint_catalogue'
+import {keyBindings} from '@/services/key_bindings'
+import {getKeyLabel} from '@/services/key_labels'
 
 /** A rectangle on the page, in page pixels from the window's top left corner. */
 export type PageRect = {
@@ -32,6 +38,15 @@ type CardSize = {
   height: number
 }
 
+/** A piece of the card's text: words, or the cap of a key the player bound. */
+type TextPiece = {
+  words: string // Shown as written
+} | {
+  key: BoundKey // The player's key, which its cap shows
+  name: string // What the key is called, read out in its place
+  wide: boolean // Whether the key is Space, drawn as a short bar
+}
+
 /** Where the card and the line joining it to the tile go, in page pixels. */
 type Placement = {
   side: CardSide // The side of the tile the card is on
@@ -46,7 +61,7 @@ type Placement = {
 export interface HintSpotlightProps {
   kind: PictogramKind // The element the hint is about, whose pictogram the card shows
   title: string // The element's name
-  text: string // What the hint says
+  text: string // What the hint says, a move key's or interact's name between braces showing as the player's key
   tile: PageRect // The lit tile, the element's own
   stage: PageRect // The dark area holding the chamber, which the card stays inside
 }
@@ -92,6 +107,19 @@ const cardStyle = computed(() => {
     '--slide-y': `${(side === 'above') ? -SLIDE : (side === 'below') ? SLIDE : 0}px`,
   }
 })
+
+// The text's words and key caps, the keys as the player has bound them; the controls can't change while a hint shows
+const textPieces = computed<TextPiece[]>(() => splitHintText(props.text).map((part) => {
+  if ('words' in part) {
+    return part
+  }
+  const key = keyBindings.value[part.gameKey]
+  return {
+    key: key,
+    name: getKeyLabel(key).name,
+    wide: key === 'Space',
+  }
+}))
 
 const lightStyle = computed(() => ({
   left: `${props.tile.left}px`,
@@ -309,7 +337,20 @@ onBeforeUnmount(() => {
         </span>
         <h2 :id="titleId" class="hint-title">{{ title }}</h2>
       </div>
-      <p :id="textId" class="hint-text">{{ text }}</p>
+      <p :id="textId" class="hint-text">
+        <template v-for="(piece, index) in textPieces" :key="index">
+          <template v-if="'words' in piece">{{ piece.words }}</template>
+          <KeyCap
+            v-else
+            class="hint-key"
+            :class="{
+              'hint-key-wide': piece.wide,
+            }"
+            :bound-key="piece.key"
+            :aria-label="piece.name"
+          />
+        </template>
+      </p>
       <button
         ref="continueButton"
         class="button button-interaction hint-continue"
@@ -460,6 +501,24 @@ onBeforeUnmount(() => {
 
 .hint-text {
   color: var(--color-ink-muted);
+}
+
+/* The legend's key cap, small enough to sit inside a line of the text, centred on it */
+.hint-key {
+  min-width: 1.75rem;
+  height: 1.375rem;
+  margin: 0 0.125rem;
+  padding: 0 0.4375rem;
+  border-bottom-width: 0.125rem;
+  border-radius: 0.25rem;
+  box-shadow: 0 0.125rem 0.25rem rgba(var(--color-ink-rgb), 0.12);
+  font-size: 0.8125rem;
+  vertical-align: middle;
+}
+
+/* Space as a short bar, as the legend draws it, at about half its length */
+.hint-key-wide {
+  min-width: 3.5rem;
 }
 
 /* Continue across the card, its key at the far end, as the pause dialog's */

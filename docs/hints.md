@@ -2,13 +2,13 @@
 
 Short notes shown during the first chambers, so a new player understands what an element does: for example, that steel never takes a portal. The design was chosen on 2026-11-21 and settled on 2026-11-24, and it is built in three stages: the spotlight and its card (stage 1), then what sets a hint off, the seen hints stored, analytics, the hint list and its check, and Chamber 3's box hint (stage 2), both built, and the other run 1 hints (stage 3), also built. This file records the decisions, the chosen design, how to add a hint, how it was chosen, what is still open, and what was learned about the code on the way.
 
-Hints reach players. The hint list (`src/services/hint_catalogue.ts`) says which hints each campaign chamber has, and the chamber screen sets them off by their triggers (decisions 8 to 13), shows each through `src/components/hint_spotlight.vue` as its `'hint'` dialog, pausing the game until Continue, sends `hint_shown` as it appears and stores it as seen in the chamber's progress record once it is closed. Every run 1 hint is live, four in all ([The hints](#the-hints)): Chamber 1's ditch and steel hints (decision 27) and Chamber 3's button and box hints (decisions 28 and 25). In development, `showHint(kind, x, y, text)` in the browser console still shows a hint over any tile of the open chamber (y counted from the bottom row), which is stored nowhere and sends nothing; production builds leave that function out.
+Hints reach players. The hint list (`src/services/hint_catalogue.ts`) says which hints each campaign chamber has, and the chamber screen sets them off by their triggers (decisions 8 to 13), shows each through `src/components/hint_spotlight.vue` as its `'hint'` dialog, pausing the game until Continue, sends `hint_shown` as it appears and stores it as seen in the chamber's progress record once it is closed. Every hint is live, five in all ([The hints](#the-hints)): Chamber 1's ditch and steel hints (decision 27), Chamber 3's button and box hints (decisions 28 and 25) and Chamber 5's switch hint (decision 29). A game key's name written between braces in a hint's text, such as `{interact}`, shows on the card as a small cap of the key the player has bound to it (decision 26). In development, `showHint(kind, x, y, text)` in the browser console still shows a hint over any tile of the open chamber (y counted from the bottom row), which is stored nowhere and sends nothing; production builds leave that function out.
 
 These are tutorial hints. They are not the solver's hints (a nudge, a highlight, the next move, on a key of their own), one of the player features dropped when the solver's prototype stopped (`docs/solver.md`); the solver itself is still in the code.
 
 ## The decision
 
-Rows 1 to 5 were decided on 2026-11-21 and 2026-11-22, rows 6 to 24 on 2026-11-24 with the stage plans, and rows 25 to 28 on 2026-11-25.
+Rows 1 to 5 were decided on 2026-11-21 and 2026-11-22, rows 6 to 24 on 2026-11-24 with the stage plans, rows 25 to 28 on 2026-11-25, and row 29 on 2026-11-29, which also changed rows 7 and 26.
 
 | # | Question | Decided |
 |---|----------|---------|
@@ -18,7 +18,7 @@ Rows 1 to 5 were decided on 2026-11-21 and 2026-11-22, rows 6 to 24 on 2026-11-2
 | 4 | Where was it chosen? | On an Artifact page that draws the real chamber screen with the game's own renderer: https://claude.ai/artifact/C5MwvnphSuw5qpWG9ZBttP (see [The artifact](#the-artifact)) |
 | 5 | How much text? | As little as will do: the shorter and clearer, the better (the author's rule, 2026-11-22) |
 | 6 | What may a hint say? | Only what an element is or does, never how to solve; the lit tile is always that element's tile (`docs/level_design.md` guideline 31 and `docs/campaign.md` convention 7, which the author kept) |
-| 7 | Which chambers have hints? | Only run 1, Chambers 1 to 4: `docs/campaign.md` names steel and ditch hints for Chamber 1 and button and box hints for Chamber 3, none for Chambers 2 and 4. None in playground chambers, which keep no progress |
+| 7 | Which chambers have hints? | Run 1, Chambers 1 to 4, and Chamber 5, where the switch is first met since 2026-11-29 (the author's call that day): `docs/campaign.md` names steel and ditch hints for Chamber 1, button and box hints for Chamber 3, none for Chambers 2 and 4, and a switch hint for Chamber 5. None in playground chambers, which keep no progress |
 | 8 | What sets a hint off? | One of two triggers, the author's two cases, a player arriving somewhere and a player stuck for a while. A tile hint shows when the subject stands on its trigger tile after a step, which in play is as the middle of its body enters the tile; a timer hint shows once the chamber clock reaches its seconds. Slides and portal crossings may carry the subject past a trigger tile without stopping on it, so trigger tiles are chosen with that in mind (the author accepted it rather than tracking every tile a step passes) |
 | 9 | Which time does a timer hint count? | The chamber clock: it starts at the first move key, portal press or interact, stops while the game is paused or a hint shows, and starts again from 0 on a restart |
 | 10 | Can something cancel a hint? | Yes: any hint may name one game event the rules already report (such as `boxPickedUp`, `crossed` or `buttonPressed`), and once that event has happened in the current attempt the hint doesn't show, and is dropped if it was waiting to. A timer hint must name one, since a hint about something the player has already done is noise |
@@ -36,10 +36,11 @@ Rows 1 to 5 were decided on 2026-11-21 and 2026-11-22, rows 6 to 24 on 2026-11-2
 | 22 | When does no hint show? | In playground chambers, and once the step that completes the chamber has been taken, as a hint over the walk-out would be pointless |
 | 23 | Who decides each hint's content? | The author, per hint: its trigger, trigger tile or seconds, cancelling event, lit tile and text (decisions 25, 27 and 28; [The hints](#the-hints)) |
 | 24 | How is it built? | In three stages, each checked on its own: the display first, then the triggers with one real hint, Chamber 3's box hint, then the other run 1 hints as data. Every hint after the display is a data entry, not new code |
-| 25 | Chamber 3's box hint? | A timer hint, id `box`: it shows once the chamber clock reaches 10 seconds, unless the box has been picked up (`boxPickedUp`) in the attempt, lights the box's start tile and says "Press interact to pick up a box, and again to put it down." (the author's choice of trigger, seconds and text) |
-| 26 | Does a hint name a key? | No: it says "interact", the game key's name, as the controls legend shows which key it is and players can rebind it (the author's choice, with the box hint's text) |
+| 25 | Chamber 3's box hint? | A timer hint, id `box`: it shows once the chamber clock reaches 10 seconds, unless the box has been picked up (`boxPickedUp`) in the attempt, lights the box's start tile and says "Press {interact} to pick up a box, and again to put it down.", `{interact}` shown as the player's key (decision 26; until 2026-11-29 the word "interact") (the author's choice of trigger, seconds and text) |
+| 26 | Does a hint name a key? | Yes, as a key cap: a game key's name between braces in its text, such as `{interact}`, shows as a small cap of the key the player has bound to it, drawn as the controls legend draws it (Space as a short bar), so it follows a rebinding and is read aloud as the key's name. The author's choice on 2026-11-29, with the switch hint; until then a hint said "interact", the game key's name, and named no key |
 | 27 | Chamber 1's hints? | Two timer hints, each kept from showing once the subject has come out of a portal (`crossed`) in the attempt: `ditch` at 10 seconds, lighting the ditch at (4, 1) and saying "A ditch stops you, but not your shots.", then `steel` (a `blockedWall`) at 20 seconds, lighting the steel at (2, 4) and saying "Portals can't open on blocked walls." The steel card keeps the sign's name, "Blocked wall", as its title, so the card and the sign agree and nothing was built for it. Neither lit tile lines up with a plain wall, so the light points at no way through (the author's choice of triggers, seconds, tiles, texts and title) |
 | 28 | Chamber 3's button hint? | A tile hint, id `button`, listed before the box hint: it shows the first time the subject stands in front of the exit, at (5, 2), unless the box has been put down (`boxPutDown`) in the attempt, lights the button at (3, 2) and says "A button activates what it's linked to while something stands on it." (until 2026-11-29, when the chamber's door was taken out and the button came to link the exit itself, "A button opens its door while something stands on it."). No button event can cancel it, since the first step towards the exit presses the button (the author's choice of trigger, tile and text) |
+| 29 | Chamber 5's switch hint? | A tile hint, id `switch`, the first hint outside run 1: it shows the first time the subject stands on the landing at (8, 2), where crossing from the room always brings it, between the switch and the box, lights the switch at (8, 3) and says "Stand on a switch and press {interact} to use it: what it's linked to stays activated.", `{interact}` shown as the player's key (decision 26). It names no cancelling event, since the switch can't be used before the subject first stands on (8, 2) (the author's choice of chamber, trigger tile and text, 2026-11-29) |
 
 The request that started it: hints during the first chambers, of two kinds to compare, intrusive (the game stops, the player reads, dismisses it, and the game continues) and non-intrusive (shown without interrupting the game), each tried in different places on the screen. Round 1 showed seven styles (A to G, [below](#what-was-considered)); round 2 kept only B, the spotlight, with its light cut down to the element's own tile. That round 2 design, called B2 on the page, is the one chosen.
 
@@ -93,15 +94,18 @@ Every hint in `src/services/hint_catalogue.ts`, in list order within each chambe
 | 1 | 1 | `ditch` | Ditch | Clock at 10 s | `crossed` | (4, 1) | A ditch stops you, but not your shots. |
 | 2 | 1 | `steel` | Blocked wall | Clock at 20 s | `crossed` | (2, 4) | Portals can't open on blocked walls. |
 | 3 | 3 | `button` | Button | Subject on (5, 2) | `boxPutDown` | (3, 2) | A button activates what it's linked to while something stands on it. |
-| 4 | 3 | `box` | Box | Clock at 10 s | `boxPickedUp` | (5, 1) | Press interact to pick up a box, and again to put it down. |
+| 4 | 3 | `box` | Box | Clock at 10 s | `boxPickedUp` | (5, 1) | Press {interact} to pick up a box, and again to put it down. |
+| 5 | 5 | `switch` | Switch | Subject on (8, 2) | — | (8, 3) | Stand on a switch and press {interact} to use it: what it's linked to stays activated. |
+
+`{interact}` shows as a small cap of the player's interact key (decision 26).
 
 ## How to add a hint
 
 A hint is a data entry: no code changes.
 
-1. Settle its content with the author (decision 23), within decisions 5, 6 and 26: what the element is or does, never how to solve, as short as will do, naming no key. Pick a cancelling event players don't set off before they could need the hint (Chamber 3's first step towards the exit presses its button, so `buttonPressed` would cancel a button hint for nearly everyone), and a lit tile that lines up with nothing the route needs (decision 27).
+1. Settle its content with the author (decision 23), within decisions 5, 6 and 26: what the element is or does, never how to solve, as short as will do, naming a key only as a game key's name between braces, such as `{interact}`, which shows as the player's key (decision 26). Pick a cancelling event players don't set off before they could need the hint (Chamber 3's first step towards the exit presses its button, so `buttonPressed` would cancel a button hint for nearly everyone), and a lit tile that lines up with nothing the route needs (decision 27).
 2. Add it to `CHAMBER_HINTS` in `src/services/hint_catalogue.ts`, under the campaign chamber's permanent id (not its number; a playground chamber can't have one, decision 22). A chamber's hints show in list order when one step sets off several (decision 13).
-3. Run `npm run chamber:check`. Its `hint list` line fails when an id in the list belongs to no chamber of the play order, a hint id is used twice in a chamber, a lit tile doesn't hold its element, a trigger tile is outside the chamber, or a timer hint waits 0 seconds or less or names no cancelling event.
+3. Run `npm run chamber:check`. Its `hint list` line fails when an id in the list belongs to no chamber of the play order, a hint id is used twice in a chamber, a lit tile doesn't hold its element, a trigger tile is outside the chamber, a timer hint waits 0 seconds or less or names no cancelling event, or the text has braces that name neither a move key nor interact.
 4. Try it in `npm run dev`. A hint closed once never shows again in that browser, so use Reset progress (home menu, Settings) first, or a browser with no stored progress. Each showing logs `[analytics] hint_shown` to the console, with `chamber_id`, `chamber_number`, `attempt` and `hint_id`.
 
 | # | Field | What it holds |
@@ -111,13 +115,13 @@ A hint is a data entry: no code changes.
 | 3 | `tile` | The lit tile, `{x, y}`, y counted from the bottom row: the element's own, and for a box its start tile |
 | 4 | `trigger` | A trigger tile, `{x, y}`, for a tile hint, or `{seconds}` of the chamber clock for a timer hint (decisions 8, 9 and 11) |
 | 5 | `cancelledBy` | A game event (`src/game/game_event.ts`) that, once it has happened in the attempt, keeps the hint from showing; required for a timer hint (decision 10) |
-| 6 | `text` | What the card says, in sentence case |
+| 6 | `text` | What the card says, in sentence case; a game key's name between braces (`up`, `down`, `left`, `right` or `interact`, never `blue` or `orange`, which may be mouse buttons) shows as the cap of the player's key for it (decision 26) |
 
 Chamber 3's box hint, under id 3, is the example to copy (decision 25).
 
 ## The page's example: the fizzler
 
-The example every option showed, the author's own: "fizzlers destroy portals and boxes if you cross one that is on". No run 1 chamber holds a fizzler, so hints being run 1's alone (decision 7), this hint won't be built; it stays as the page's example and a sample of the wording. Its title is "Fizzler", with the fizzler's pictogram. The page had two texts, switchable:
+The example every option showed, the author's own: "fizzlers destroy portals and boxes if you cross one that is on". No chamber with hints holds a fizzler (decision 7), so this hint won't be built; it stays as the page's example and a sample of the wording. Its title is "Fizzler", with the fizzler's pictogram. The page had two texts, switchable:
 
 | # | Text | Wording |
 |---|------|---------|

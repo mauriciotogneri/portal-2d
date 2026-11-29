@@ -2,15 +2,82 @@
 
 Spoilers: the author reads this only after playing the chamber cold.
 
-Status: redesigned for free aim on 2026-11-29 from a layout the author drew, so the author's play won't be cold. The redesign also takes in the lesson of chamber 3.1 (id 6), cut the same day at the author's call ("the idea was to include chamber 6 lesson into and remove chamber 6"; the idea pool, "Cut drafts"). Checked, and played through in the real game, on 2026-11-29 (Checks), then kept by the author the same day, their run its recorded solution (Playtests). File: `src/chambers/chamber_5.json`, fifth in the play order; permanent id 5, kept from the first design (below), so stored progress and best times carry over. The first design's recorded solution was deleted with the redesign. The first design was built as 2.4, the last of four, with id 8; the other three, 2.1 to 2.3 (ids 5 to 7), were cut on the author's first play (the idea pool, "Cut drafts"), and it took id 5, the id after the last chamber's (`AGENTS.md`, "Chambers").
+Status: redesigned again on 2026-11-29 from a second layout the author drew, after the free-aim layout (below) was kept the same day. It brings in the switch, first met here at the author's call ("i decided to introduce switches for the first time in this chamber"), with a hint: a switch in the pocket, above the landing, linked to the exit, which now starts closed, and every wall of the room steel but its left wall's middle. The author checked it for dead ends and shortcuts themselves and asked for no checks of them ("no need to check for dead ends, shortcuts and things like that. i already checked it"), so none ran (Checks). Its recorded solution is, for now, the intended route stepped on the rules from a scratch script, until the author's run replaces it (Checks). File: `src/chambers/chamber_5.json`, fifth in the play order; permanent id 5, kept from the first design (below), so stored progress and best times carry over. The first design was built as 2.4, the last of four, with id 8; the other three, 2.1 to 2.3 (ids 5 to 7), were cut on the author's first play (the idea pool, "Cut drafts"), and it took id 5, the id after the last chamber's (`AGENTS.md`, "Chambers").
 
 ## Entry
 
-Run 2, its only chamber, a combine, built as 2.4. Elements: a box, a button, a door, ditches. The player knows run 1; since chamber 1.4's second redesign (2026-11-29) the door is first met here, opened and shut by its button as the exit is in chambers 1.3 and 1.4. It should teach that a door shutting closes no portal, and that either portal can be the way in; and, since the redesign, chamber 3.1's lesson: a box bars its tile, so a box for a button in a one-tile passage goes down on it from beyond, the subject facing back. Hint: none.
+Run 2, its only chamber, a combine, built as 2.4. Elements: a box, a button, a door, a switch, the exit the switch links, ditches. The player knows run 1. Two elements are first met here: the door (since chamber 1.4's second redesign, 2026-11-29), opened and shut by its button as the exit is in chambers 1.3 and 1.4, and the switch (since this redesign), used with the interact key while the subject stands on it, after which what it links stays open. It should teach that a door shutting closes no portal, and that either portal can be the way in; chamber 3.1's lesson, since the first free-aim redesign: a box bars its tile, so a box for a button in a one-tile passage goes down on it from beyond, the subject facing back; and the switch. Hint: switch (live: a tile hint shown the first time the subject stands on the landing, (8, 2), lighting the switch and saying "Stand on a switch and press [the interact key] to use it: what it's linked to stays activated.", the key shown as the player's own key cap; `docs/hints.md`, decision 29).
 
 ## Layout
 
-10 × 5. The room (2 × 3, left), where the subject starts in its left column's middle, facing right along the middle row. From the room's middle row a one-tile corridor runs right: the button (3, 2), the floor tile **T** (4, 2) past it, then the door (5, 2). Past the door, the far side, a column of three tiles (6, 1) to (6, 3), with the exit (6, 4) above it. Then a ditch column (x = 7), and past it the pocket, (8, 1) to (8, 3): the landing (8, 2), in front of the pocket's face **P**, the west face of (9, 2), with the box (8, 1) below the landing. The room's walls are plain; every other wall is steel but P. An antline runs from the button right into the door.
+10 × 5. The room (2 × 3, left), where the subject starts in its left column's middle, facing right along the middle row. From the room's middle row a one-tile corridor runs right: the button (3, 2), the floor tile **T** (4, 2) past it, then the door (5, 2). Past the door, the far side, a column of three tiles (6, 1) to (6, 3), with the exit (6, 4) above it. Then a ditch column (x = 7), and past it the pocket, (8, 1) to (8, 3): the landing (8, 2), in front of the pocket's face **P**, the west face of (9, 2), with the box (8, 1) below the landing and the switch (8, 3) above it. Every wall is steel but two plain wall tiles, facing each other along the middle row: the room's face **R**, the east face of (0, 2), and P. An antline runs from the button right into the door, and another from the switch up into the top wall and left along it to the exit.
+
+```
+y4  # # # # # # E # # #
+y3  # . . # # # . ~ s #
+y2  W S . o T D . ~ . P
+y1  # . . # # # . ~ b #
+y0  # # # # # # # # # #
+    0 1 2 3 4 5 6 7 8 9
+```
+
+`W` plain wall (R), `P` the pocket's face (a plain wall), `#` steel, `~` open ditch, `S` the subject's start (facing right), `o` the button, `T` floor past the button, `b` the box, `s` the switch, `D` the door (linked to the button, so it starts closed), `E` the exit (linked to the switch, so it starts closed).
+
+Changes from the free-aim layout (below): the switch on (8, 3), linked to the exit, with its antline; the exit, open there, now linked to the switch; and the room's walls steel but R, where all of them were plain. The start, the corridor, the door and its button, the ditches, the box and P are unchanged.
+
+The room sees past its walls only along the corridor and through the open door, over the far side, the ditch and the landing to P. The pocket sees P and, with the door shut, nothing else that takes a portal. T's only open sides are the button and the door, so the subject reaches it only over the button. Crossing from R always lands the subject on the landing, between the switch and the box.
+
+## Idea
+
+The first design's (below): the box lies in a pocket beyond the door and a ditch, and the pocket's only face is in line only through the doorway held open from the button, so the subject holds the door itself, shoots through it onto that face, steps off (the door shuts, the portal stays), crosses, and brings the box back through the same pair, walking into the colour it came out of.
+
+The free-aim redesign, the author's drawing, narrows the button's side to a one-tile corridor, so a box put on the button from the room bars the only way to the door. The box must be carried over the button to T and put down on it from there, facing back: chamber 3.1's move. Both key moves sit on the corridor: the shot from the button, and the put-down from T.
+
+This redesign adds the switch: the exit is shut until the switch in the pocket is used, so the trip for the box is also the trip to the switch, met with its hint on the landing, one step from it.
+
+## Purpose
+
+Combine, and the run's end: a door held open by the subject itself as a window, which takes the training wheels off (guideline 49); the pocket left through the colour come out of (1.4); carrying the box through portals (1.4); landing in front of a face beyond a ditch (1.1 to 1.4); a box barring its tile, put down on its button from beyond, which chamber 3.2 then builds on (its parking, `chamber_7.md`); and, since this redesign, the switch's first contact, taught by its hint where the subject lands beside it. Every route makes all of them happen: the door shuts as the subject steps off the button with the portal on P; the pocket is entered through R's portal and left through P's, so the subject walks into both colours; the switch is used, or the exit stays shut; and the box goes down on the button from T.
+
+Flow, by the merge: two key steps, the shot from the button through the door it holds open and the put-down from T, with a short, plain route around them; the switch is a step taught by its hint, not a catch.
+
+## Intended route
+
+1. Walk right onto the button: the door opens, its antline lit, with P straight ahead along the corridor.
+2. Shoot one colour through the open door, over the far side, the ditch and the landing, onto P.
+3. Step back left off the button, to (2, 2): the door shuts, the portal on P stays. Shoot the other colour onto R.
+4. Walk into R; come out on the landing (8, 2), facing left: the switch's hint shows.
+5. Step up onto the switch and use it: the exit opens and the switch's antline lights, for good.
+6. Step back down to the landing, face the box below and pick it up.
+7. Walk right into P, the colour come out of; come out in the room, in front of R.
+8. Carry the box right over the button (the door opens, held by the subject) to T (the door shuts as the subject steps off). Face back and put the box down on the button: the door opens.
+9. Walk right through the door to the far side, and up out through the exit.
+
+Either colour can go on either face. This route is 15 moves and 2 portals, all its shots straight (stepped on the rules, Checks); the fewest weren't searched on this layout.
+
+## Lure and where the player should get stuck
+
+Two lures, both kept from the free-aim layout. The first design's: stepping off the button shuts the door, as it shuts the exit in chambers 1.3 and 1.4, and the box is out of reach beyond the door and the ditch; P is in view only from the button. Here the start faces the corridor, so the first walk right lands on the button with the door open and P straight ahead: the first design moved its start off this line (its restriction 9, variant B), but under free aim the shot is one move of the mouse away wherever the subject stands on the button, and the author's drawing keeps the start in line.
+
+The second is chamber 3.1's: run 1's habit, box to button from the near side (chamber 1.3). Carried back and put down on the button from (2, 2), the box opens the door and bars the corridor, the door standing open beyond a box the subject can't pass (guideline 67). Interact picks it up again.
+
+Where the player should get stuck: seeing that the subject can hold the door open itself and shoot through it, trusting that the portal stays when the door shuts, and then seeing that the box must go down on the button from T, facing back. The switch is no place to get stuck: its hint names the key as the subject lands beside it. A player who skips it finds the exit shut past the door, with the switch's unlit antline leading to it, and must cross to the pocket again: P still holds its portal, and R takes one again from the room.
+
+## Checks
+
+On this layout, at the author's call, no search for dead ends or shortcuts ran, nor the solver's or a free-aim search: the author checked those themselves. What ran:
+
+- The intended route, stepped on the rules from a scratch script (`runRulesReplay`, straight shots only): it completes the chamber in 15 moves and 2 portals. Saved as `chamber_5.solution.json`, in the format Download solution writes, until the author's run replaces it.
+- `npm run chamber:check` (the hint list included: 5 hints in 3 chambers), `npm run smoke:engine`, `npm run replay:check` (15 moves, 2 portals), `npm run solver:check` (key 20 bits, 100,024 states) and `npm run random:walk` (100,000 steps with 8 completions, and 20,000 with aimed shots, none) pass.
+- In the real game (Chrome, the dev server, sound muted): the chamber drawn as the author's layout; the subject on the button, blue through the open door onto P, orange onto R, then into R and out on the landing, where the switch's hint showed, lighting the switch, the key cap reading Space; with Custom controls binding interact to E, chamber 3's box hint showed E. Not played to the exit in the real game.
+
+## Playtests
+
+None on this layout yet.
+
+## Free-aim layout (2026-11-29)
+
+The first redesign for free aim, from a layout the author drew, kept by the author on 2026-11-29 after its checks and a play-through, their run its recorded solution (replaced with the layout above the same day). What follows was checked on it, not on the layout above.
 
 ```
 y4  W W W # # # E # # #
@@ -21,43 +88,9 @@ y0  W W W # # # # # # #
     0 1 2 3 4 5 6 7 8 9
 ```
 
-`W` plain wall, `P` the pocket's face (a plain wall), `#` steel, `~` open ditch, `S` the subject's start (facing right), `o` the button, `T` floor past the button, `b` the box, `D` the door (linked to the button, so it starts closed), `E` the exit (open).
+`W` plain wall, `E` the exit (open), the rest as above. It had no switch, the exit was open, and every wall of the room took portals. Its route was the one above without steps 5 and 6's trip to the switch, the room's portal on any wall of the room: 13 moves and 2 portals, both the fewest in the solver (straight shots), every route it found ending with the put-down from T.
 
-The room sees past its walls only along the corridor and through the open door, over the far side, the ditch and the landing to P. The pocket sees P and, with the door shut, nothing else that takes a portal. T's only open sides are the button and the door, so the subject reaches it only over the button.
-
-## Idea
-
-The first design's (below): the box lies in a pocket beyond the door and a ditch, and the pocket's only face is in line only through the doorway held open from the button, so the subject holds the door itself, shoots through it onto that face, steps off (the door shuts, the portal stays), crosses, and brings the box back through the same pair, walking into the colour it came out of.
-
-The redesign, the author's drawing, narrows the button's side to a one-tile corridor, so a box put on the button from the room bars the only way to the door. The box must be carried over the button to T and put down on it from there, facing back: chamber 3.1's move. Both key moves sit on the corridor: the shot from the button, and the put-down from T.
-
-## Purpose
-
-Combine, and the run's end: a door held open by the subject itself as a window, which takes the training wheels off (guideline 49); the pocket left through the colour come out of (1.4); carrying the box through portals (1.4); landing in front of a face beyond a ditch (1.1 to 1.4); and, since the redesign, a box barring its tile, put down on its button from beyond, which chamber 3.2 then builds on (its parking, `chamber_7.md`). Every route makes all three lessons happen: the door shuts as the subject steps off the button with the portal on P; the pocket is entered through the room's portal and left through P's, so the subject walks into both colours; and the box goes down on the button from T.
-
-Flow, by the merge: two key steps, the shot from the button through the door it holds open and the put-down from T, with a short, plain route around them.
-
-## Intended route
-
-1. Walk right onto the button: the door opens, its antline lit, with P straight ahead along the corridor.
-2. Shoot one colour through the open door, over the far side, the ditch and the landing, onto P.
-3. Step back left off the button, to (2, 2): the door shuts, the portal on P stays. Shoot the other colour onto a wall of the room, say the left one (0, 2).
-4. Walk into it; come out on the landing (8, 2), facing left. Face the box below and pick it up.
-5. Walk right into P, the colour come out of; come out in the room.
-6. Carry the box right over the button (the door opens, held by the subject) to T (the door shuts as the subject steps off). Face back and put the box down on the button: the door opens.
-7. Walk right through the door to the far side, and up out through the exit.
-
-Either colour can go on either face, and the room's portal on any wall of the room. Solver (straight shots): 13 moves and 2 portals, both the fewest; every route it finds ends with the put-down from T.
-
-## Lure and where the player should get stuck
-
-Two lures. The first design's: stepping off the button shuts the door, as it shuts the exit in chambers 1.3 and 1.4, and the box is out of reach beyond the door and the ditch; P is in view only from the button. Here the start faces the corridor, so the first walk right lands on the button with the door open and P straight ahead: the first design moved its start off this line (its restriction 9, variant B), but under free aim the shot is one move of the mouse away wherever the subject stands on the button, and the author's drawing keeps the start in line.
-
-The second is chamber 3.1's: run 1's habit, box to button from the near side (chamber 1.3). Carried back and put down on the button from (2, 2), the box opens the door and bars the corridor, the door standing open beyond a box the subject can't pass (guideline 67). Interact picks it up again.
-
-Where the player should get stuck: seeing that the subject can hold the door open itself and shoot through it, trusting that the portal stays when the door shuts, and then seeing that the box must go down on the button from T, facing back.
-
-## Restrictions
+### Restrictions
 
 | # | Restriction | What it blocks |
 |---|-------------|----------------|
@@ -71,7 +104,7 @@ Where the player should get stuck: seeing that the subject can hold the door ope
 | 8 | The room's walls plain | Nothing: the room sees past its walls only through the corridor and the door (guideline 49) |
 | 9 | Floor at (6, 1) and (8, 3), steel in the first design | Nothing: neither tile is beside a face that takes portals, and the walks with and without them reach no dead state and no shortcut (Checks) |
 
-## Facts that must never be possible
+### Facts that must never be possible
 
 - Reaching the exit without the box on the button. Checked: copies with the box removed, with the button's link and its antline removed, and with P steel are unsolvable in the free-aim walk.
 - Finishing without a shot from the button. Checked: the walk that refuses every shot from the button reaches no completion (1,824 states).
@@ -79,14 +112,14 @@ Where the player should get stuck: seeing that the subject can hold the door ope
 - The box on the far side or in the doorway, destroyed or sent home; the subject in the shut doorway. Checked: in every reachable state the box rests only on the room's 6 tiles, the button, T or the pocket's 3 tiles, or is carried, never absent, and the subject is never in a shut doorway.
 - A state from which the chamber can't be finished. Checked: all 21,456 reachable states can still be finished, with aimed shots from the points the body reaches or from the whole tile.
 
-## Guidelines broken on purpose
+### Guidelines broken on purpose
 
 - 11 (one key move): two key moves, the shot from the button and the put-down from T, by the author's merge of chamber 3.1 into this chamber.
 - 24 (first contact is forced, safe and unambiguous): chamber 3.1's move, a box put down on its button from beyond, was its own teach; here it is first met in a combine with the run's other key move.
 
 Guideline 40's shot through an open door from the button is the lesson here, not a break.
 
-## Near misses and wrong tries
+### Near misses and wrong tries
 
 None is a dead end: every reachable state can still be finished. While the door is shut the pocket's pair always stands with the subject in it, since nothing in the pocket can move either end but P itself; once the box holds the door open, a shot left from the pocket reaches the room's left wall over the box, and P can be shot again from the landing.
 
@@ -102,12 +135,12 @@ None is a dead end: every reachable state can still be finished. While the door 
 | 8 | Shooting while carrying the box | Refused, with the error sound |
 | 9 | Walking into a ditch | The subject stops at its edge |
 
-## Variants tried
+### Variants tried
 
 - A: the author's drawing, as built.
 - B: the button in the room at (1, 2), the end of the door's row, with the start at (2, 2), so the box on the button bars nothing and the put-down from T isn't needed. Offered before the build to keep one key move (21,480 states, none dead; the shot from the button forced; 10 moves and 2 portals with straight shots). Not chosen: the author wanted chamber 3.1's lesson merged here.
 
-## Checks
+### Checks
 
 The free-aim walk is a scratch script, not in the repo, built like chamber 1.4's: it explores every state the rules reach with moves, turns, straight shots, interact and aimed shots every 0.1° from a 9 × 9 grid of the points the body's middle can reach (the body, radius 0.3, kept off walls, ditches, the shut door and a resting box), or from the whole tile. It keys each tile's shot outcomes on the door's state and the body's neighbours. It reports the states, the completions, every dead state and, for each tile, the faces a shot from it opens a portal on.
 
@@ -125,7 +158,7 @@ The free-aim walk is a scratch script, not in the repo, built like chamber 1.4's
   - The floor at (6, 1) only mirrors (6, 3), and (8, 3) is spare room in the pocket (guideline 56's noise test, `Should`; convention 6). Left as the author drew them; the author's call whether to make them steel again.
   - From the button, with the door open, every face of the room can be hit, so both portals can be placed without leaving it; the step off still comes before the crossing. Harmless, and P from the room or the far side only once the box holds the door.
 
-## Playtests
+### Playtests
 
 | # | Who | Date | What the run shows |
 |---|-----|------|--------------------|
@@ -133,7 +166,7 @@ The free-aim walk is a scratch script, not in the repo, built like chamber 1.4's
 
 ## First design (2026-11-23 to 2026-11-29)
 
-Built for tile-by-tile movement and straight shots, and kept by the author on 2026-11-23, their cold run its recorded solution (deleted with this redesign). Replaced on 2026-11-29 by the layout above. Its full notes are in git history (`docs/spoilers/chamber_5.md` before 2026-11-29); what the handbook and other notes still cite is kept here.
+Built for tile-by-tile movement and straight shots, and kept by the author on 2026-11-23, their cold run its recorded solution (deleted with the free-aim layout). Replaced on 2026-11-29 by the free-aim layout, then by the layout at the top. Its full notes are in git history (`docs/spoilers/chamber_5.md` before 2026-11-29); what the handbook and other notes still cite is kept here.
 
 10 × 5, the same pocket, ditch column and door, with a 4 × 3 room on the left, the subject starting in its bottom right corner facing up, and the button in its middle row, two tiles in from the door:
 

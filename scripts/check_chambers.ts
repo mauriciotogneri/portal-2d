@@ -9,7 +9,7 @@ import type {ElementDefinition} from '@/game/rules/element_definition'
 import {CORE_STEP_EVENTS, ELEMENT_REGISTRY} from '@/game/rules/element_registry'
 import {loadChamber, readChamber} from '@/game/rules/load_chamber'
 import {CHAMBERS} from '@/services/chamber_catalogue'
-import {CHAMBER_HINTS, type HintElement} from '@/services/hint_catalogue'
+import {CHAMBER_HINTS, type HintElement, splitHintText} from '@/services/hint_catalogue'
 import {PLAYGROUND_LAYOUTS} from '@/services/playground_catalogue'
 import {CHAMBER_FILES, CHAMBERS_DIRECTORY, chamberFileName, listChamberFiles, listPlaygroundFiles, PLAYGROUND_DIRECTORY, PLAYGROUND_FILES, playgroundFileName} from '@scripts/chamber_files'
 import {listFixtureChambers} from '@scripts/fixtures/fixtures'
@@ -25,8 +25,9 @@ import {CHAMBER_CASES, type ChamberCase, FORMAT_V2_EXAMPLE} from '@scripts/fixtu
 // one at place N being playground_N.json. The hint list
 // (src/services/hint_catalogue.ts) must name only chambers in the play order,
 // each hint's id used once in its chamber, its lit tile holding its element
-// (a box's start tile for a box), its trigger tile inside the chamber, and a
-// timer hint waiting more than 0 seconds and naming a cancelling event.
+// (a box's start tile for a box), its trigger tile inside the chamber, a
+// timer hint waiting more than 0 seconds and naming a cancelling event, and
+// every name its text writes between braces a move key's or interact's.
 // Each case in scripts/fixtures/format_examples.ts must report exactly
 // the problems pinned for it. The format 2 example, compiled, must reach
 // exactly the pinned links (its link group expanded) and refuse portals for
@@ -220,8 +221,9 @@ function holdsElement(chamber: CompiledChamber, element: HintElement, tile: Posi
  * an element away from its hint's lit tile or shrink the chamber past a
  * trigger tile: every chamber it names in the play order, each hint's id
  * used once in its chamber, its lit tile holding its element, its trigger
- * tile inside the chamber, and a timer hint waiting more than 0 seconds and
- * naming a cancelling event. A chamber that doesn't load has already failed
+ * tile inside the chamber, a timer hint waiting more than 0 seconds and
+ * naming a cancelling event, and every name its text writes between braces
+ * a move key's or interact's. A chamber that doesn't load has already failed
  * on its own line.
  * @returns Whether the hint list passed
  */
@@ -266,6 +268,10 @@ function checkHints(): boolean {
 
       if (!holdsElement(compiled, hint.element, hint.tile)) {
         problems.push(`${label}: its lit tile (${hint.tile.x}, ${hint.tile.y}) holds no ${hint.element}`)
+      }
+
+      if (splitHintText(hint.text).some((part) => ('words' in part) && /[{}]/.test(part.words))) {
+        problems.push(`${label}: its text has braces that name neither a move key nor interact`)
       }
 
       if ('seconds' in trigger) {

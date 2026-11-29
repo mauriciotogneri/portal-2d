@@ -2,11 +2,11 @@
 
 Spoilers: the author reads this only after playing the chamber cold.
 
-Status: kept by the author on 2026-11-23, their cold run its recorded solution. File: `src/chambers/chamber_8.json`, seventh in the play order; permanent id 8. Designed together with chambers 4.2 (id 9) and 4.3 (id 10), all three before the author played any (the author's call, 2026-11-23, as for runs 2 and 3).
+Status: kept by the author on 2026-11-23, their cold run its recorded solution. File: `src/chambers/chamber_8.json`, seventh in the play order; permanent id 8. Designed together with chambers 4.2 (id 9) and 4.3 (id 10), all three before the author played any (the author's call, 2026-11-23, as for runs 2 and 3). Since 2026-11-29 the switch is first met in chamber 2.4, with its hint (`chamber_5.md`), so this chamber's lesson repeats 2.4's; the author will redesign it.
 
 ## Entry
 
-Run 4, chamber 1, teach. Elements: a switch, a door, a ditch; walls, steel and the exit are known from run 1. The player knows runs 1 to 3 (chambers 1 to 7). It should teach that the interact key uses the switch the subject stands on, and what its antline leads to opens for good, the line staying lit, so the subject can leave the switch behind. Hint: none (convention 7): the controls legend says Interact "Use switches, pick up and drop boxes".
+Run 4, chamber 1, teach. Elements: a switch, a door, a ditch; walls, steel and the exit are known from run 1. The player knows runs 1 to 3 (chambers 1 to 7). It should teach that the interact key uses the switch the subject stands on, and what its antline leads to opens for good, the line staying lit, so the subject can leave the switch behind. Hint: none (convention 7): the switch's hint is in chamber 2.4, and the controls legend says Interact "Use switches, pick up and drop boxes".
 
 ## Layout
 

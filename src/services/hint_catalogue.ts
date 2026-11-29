@@ -8,6 +8,7 @@
  */
 import type {PositionData} from '@/game/chamber_data'
 import type {GameEvent} from '@/game/game_event'
+import {GameKey} from '@/game/game_key'
 import type {ElementKind} from '@/game/rules/element_registry'
 import type {ChamberEntry} from '@/services/chamber_catalogue'
 
@@ -29,8 +30,27 @@ export type Hint = {
   readonly tile: PositionData // The tile lit, the element's own: a box's start tile for a box
   readonly trigger: HintTrigger // What sets it off; a trigger tile may differ from the lit tile
   readonly cancelledBy?: GameEvent // A game event that, once it has happened in the attempt, keeps the hint from showing; a timer hint must name one
-  readonly text: string // What the hint says, in sentence case, as short as will do
+  readonly text: string // What the hint says, in sentence case, as short as will do; a move key's or interact's name between braces, such as {interact}, shows as the key the player bound to it
 }
+
+/** A piece of a hint's text: words, or a game key shown as the key the player bound to it. */
+export type HintTextPart = {
+  readonly words: string // Shown as written
+} | {
+  readonly gameKey: GameKey // Shown as the key cap of the player's key for it
+}
+
+/** A name between braces in a hint's text, such as {interact} */
+const KEY_NAME_PATTERN = /\{([^{}]*)\}/g
+
+// The game keys a hint's text can name between braces: those always bound to a key of the keyboard, never to a mouse button as the portals may be, so each shows as a key cap
+const HINT_KEY_NAMES: ReadonlySet<string> = new Set<string>([
+  GameKey.UP,
+  GameKey.DOWN,
+  GameKey.LEFT,
+  GameKey.RIGHT,
+  GameKey.INTERACT,
+])
 
 /** Each campaign chamber's hints, in the order they show when one step sets off several, by the chamber's permanent id */
 export const CHAMBER_HINTS: Readonly<Record<number, readonly Hint[]>> = {
@@ -90,7 +110,23 @@ export const CHAMBER_HINTS: Readonly<Record<number, readonly Hint[]>> = {
         seconds: 10,
       },
       cancelledBy: 'boxPickedUp',
-      text: 'Press interact to pick up a box, and again to put it down.',
+      text: 'Press {interact} to pick up a box, and again to put it down.',
+    },
+  ],
+  // Chamber 5 (id 5), where the switch is first met; crossing to the island always lands the subject on (8, 2), between the switch and the box, before the switch can be used, so nothing needs to cancel it
+  5: [
+    {
+      id: 'switch',
+      element: 'switch',
+      tile: {
+        x: 8,
+        y: 3,
+      },
+      trigger: {
+        x: 8,
+        y: 2,
+      },
+      text: 'Stand on a switch and press {interact} to use it: what it\'s linked to stays activated.',
     },
   ],
 }
@@ -102,4 +138,54 @@ export const CHAMBER_HINTS: Readonly<Record<number, readonly Hint[]>> = {
  */
 export function findHints(chamber: ChamberEntry): readonly Hint[] {
   return CHAMBER_HINTS[chamber.id] ?? []
+}
+
+/**
+ * Whether a name written between braces in a hint's text is that of a game
+ * key it can show: a move key or interact.
+ * @param name - The name, without its braces
+ * @returns True when it names such a game key
+ */
+function isHintKeyName(name: string): name is GameKey {
+  return HINT_KEY_NAMES.has(name)
+}
+
+/**
+ * Splits a hint's text into words and the game keys it names between
+ * braces, such as {interact}. Braces naming anything but a move key or
+ * interact stay in the words,
+ * which `npm run chamber:check` reports.
+ * @param text - The hint's text
+ * @returns Its pieces, in order
+ */
+export function splitHintText(text: string): HintTextPart[] {
+  const parts: HintTextPart[] = []
+  let wordsStart = 0
+
+  for (const match of text.matchAll(KEY_NAME_PATTERN)) {
+    const name = match[1] ?? ''
+
+    if (!isHintKeyName(name)) {
+      continue
+    }
+
+    if (match.index > wordsStart) {
+      parts.push({
+        words: text.slice(wordsStart, match.index),
+      })
+    }
+
+    parts.push({
+      gameKey: name,
+    })
+    wordsStart = match.index + match[0].length
+  }
+
+  if (wordsStart < text.length) {
+    parts.push({
+      words: text.slice(wordsStart),
+    })
+  }
+
+  return parts
 }
