@@ -180,6 +180,32 @@ Run 12's two sketches, drafted 2026-11-25 from a proposal two fresh reviewers ch
 2. **Shoot past what you can't walk past** (laser teach). A corridor to the exit cut by a run of lasers; one wall beyond the run takes portals, one wall on the subject's side does too. _Teaches:_ lasers block walking, not shots. _Check:_ the wall beyond must not be the end-plate wall of the laser run (guideline 72). Left out of run 5 (2026-11-23): with an unlinked laser it is chamber 1.1 with a laser for the ditch, a forced move that looks like an old one (guideline 113); run 5 meets the laser as the barrier of its chambers instead (`chamber_11.md` and `chamber_12.md`).
 3. **Hold the door with a shot** (door teach, or a twist after box-and-button chambers). A button opens a door, and there is no box. Standing on the button, the subject faces the open doorway and a wall beyond it that takes portals; it shoots, steps off (the door closes), shoots the second portal on its own side and crosses. Players easily miss this move and search for a box instead, so the cue must come from the layout: no box anywhere in the chamber, the button tile looking straight through the doorway at the wall that takes portals, an antline from the button to the door. Expect players to hunt for a box. _Teaches:_ open doors pass shots; a door closing doesn't close portals. _Check:_ the far wall must not be the tile right behind the door (those faces never take portals); after this chamber, every box-and-door chamber must decide whether this move is allowed (guideline 40).
 4. **The missing rule** (light barrier teach by contrast, or laser twist). Two routes to the exit area: one cut by a light barrier run, one by a laser run, each with a wall beyond that takes portals. Shooting across the light barrier misses (the band reacts); across the laser it works. _Teaches:_ light barriers stop shots, lasers don't. _Check:_ the light barrier's own end-plate walls take no portals (guideline 72); give the light barrier no link, so it stays on. Its lesson shows only as a refused shot (guideline 108); run 8's dropped teach, a light barrier and a laser on one line, was chamber 2.4's route and 1.1's frame ("Sketched for a run").
+5. **Ring round the spine** (test; walls, steel, ditches, the exit; drafted 2026-11-29 as alternative C to chamber 1.2's redesign for free aim, not chosen, never built in the repo; the alternatives: https://claude.ai/artifact/YcQN8GeYXKJ3v6jdcE5Gr1). 5 × 7:
+
+   ```
+   y6  # # # # #
+   y5  W . ~ . #
+   y4  # ~ # . #
+   y3  E . # . #
+   y2  # W # . #
+   y1  # S ~ . W
+   y0  # # # # #
+   ```
+
+   The exit cell's only face is the top of the plain tile right over the start, which only the ledge (top left) looks down on over its ditch, and the ledge's wall shows only from the top of the shaft, so the subject goes the whole way round and comes in through the far side of the tile it started under. Free aim: 10 moves and 4 portals at fewest (12 on its route, which needs no angled shot), 182 states, none dead; every shot it needs has a window of 23.7° or more. Not chosen: 8 of the route's 12 moves walk up the shaft and back (guideline 37), the one-tile parts read as a diagram more than rooms, and each part shows one new face, so following the faces gets through without the aha.
+6. **Two shafts** (test; walls, steel, ditches, the exit; drafted 2026-11-29 as alternative D to chamber 1.2's redesign, not chosen, never built in the repo; same artifact). 5 × 7:
+
+   ```
+   y6  # # # # #
+   y5  # W . S #
+   y4  E . # ~ #
+   y3  # ~ # . W
+   y2  # ~ # . #
+   y1  W . ~ . #
+   y0  # # # # #
+   ```
+
+   The nook beside the exit has one face, the underside of the plain block beside the start, in line only from the pocket at the bottom of the ditch lane below it, so the subject walks into the block's near side, towards the exit, and drops into the corridor below, away from it; from the corridor's foot it shoots through the gap onto the pocket's wall, crosses, and from the pocket shoots up the lane onto the block's underside. Free aim: 7 moves and 4 portals at fewest, 162 states, none dead, narrowest shot 7.1°. Not chosen: its first shot hits a steep face, so the straight-shot solver can't solve or check it, and each part shows one new face, as in 5. A 5 × 8 variant needing no angled shot (9 moves, 4 portals) left a 3 × 3 block of solid steel in a corner.
 
 ## Boxes, buttons and doors
 

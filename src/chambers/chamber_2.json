@@ -16,18 +16,22 @@
     },
     "walls": [
         {
-            "xFrom": 1,
-            "xTo": 2,
-            "yFrom": 0,
-            "yTo": 0
+            "x": 1,
+            "y": 0
         },
         {
             "x": 6,
             "y": 2
         },
         {
-            "x": 4,
-            "y": 6
+            "x": 6,
+            "y": 4
+        },
+        {
+            "xFrom": 1,
+            "xTo": 2,
+            "yFrom": 6,
+            "yTo": 6
         }
     ],
     "blockedWalls": [
@@ -38,38 +42,32 @@
             "yTo": 6
         },
         {
-            "xFrom": 3,
+            "xFrom": 2,
             "xTo": 6,
             "yFrom": 0,
             "yTo": 0
-        },
-        {
-            "xFrom": 1,
-            "xTo": 3,
-            "yFrom": 6,
-            "yTo": 6
-        },
-        {
-            "xFrom": 5,
-            "xTo": 6,
-            "yFrom": 6,
-            "yTo": 6
         },
         {
             "x": 6,
             "y": 1
         },
         {
-            "xFrom": 6,
-            "xTo": 6,
+            "xFrom": 1,
+            "xTo": 2,
             "yFrom": 3,
-            "yTo": 4
+            "yTo": 3
         },
         {
-            "xFrom": 1,
-            "xTo": 3,
+            "xFrom": 4,
+            "xTo": 6,
             "yFrom": 3,
-            "yTo": 5
+            "yTo": 3
+        },
+        {
+            "xFrom": 3,
+            "xTo": 6,
+            "yFrom": 6,
+            "yTo": 6
         }
     ],
     "ditches": [
@@ -82,12 +80,16 @@
             "y": 2
         },
         {
-            "x": 4,
+            "x": 3,
             "y": 3
         },
         {
-            "x": 5,
-            "y": 3
+            "x": 3,
+            "y": 4
+        },
+        {
+            "x": 3,
+            "y": 5
         }
     ]
 }
