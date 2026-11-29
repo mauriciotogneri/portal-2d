@@ -2,7 +2,7 @@
 
 Spoilers: the author reads this only after playing the chamber cold.
 
-Status: redesigned again on 2026-11-29 from a second layout the author drew, after the free-aim layout (below) was kept the same day. It brings in the switch, first met here at the author's call ("i decided to introduce switches for the first time in this chamber"), with a hint: a switch in the pocket, above the landing, linked to the exit, which now starts closed, and every wall of the room steel but its left wall's middle. The author checked it for dead ends and shortcuts themselves and asked for no checks of them ("no need to check for dead ends, shortcuts and things like that. i already checked it"), so none ran (Checks). Its recorded solution is, for now, the intended route stepped on the rules from a scratch script, until the author's run replaces it (Checks). File: `src/chambers/chamber_5.json`, fifth in the play order; permanent id 5, kept from the first design (below), so stored progress and best times carry over. The first design was built as 2.4, the last of four, with id 8; the other three, 2.1 to 2.3 (ids 5 to 7), were cut on the author's first play (the idea pool, "Cut drafts"), and it took id 5, the id after the last chamber's (`AGENTS.md`, "Chambers").
+Status: redesigned again on 2026-11-29 from a second layout the author drew, after the free-aim layout (below) was kept the same day. It brings in the switch, first met here at the author's call ("i decided to introduce switches for the first time in this chamber"), with a hint: a switch in the pocket, above the landing, linked to the exit, which now starts closed, and every wall of the room steel but its left wall's middle. The author checked it for dead ends and shortcuts themselves and asked for no checks of them ("no need to check for dead ends, shortcuts and things like that. i already checked it"), so none ran (Checks). The author then played it through the same day, their run its recorded solution (Playtests). File: `src/chambers/chamber_5.json`, fifth in the play order; permanent id 5, kept from the first design (below), so stored progress and best times carry over. The first design was built as 2.4, the last of four, with id 8; the other three, 2.1 to 2.3 (ids 5 to 7), were cut on the author's first play (the idea pool, "Cut drafts"), and it took id 5, the id after the last chamber's (`AGENTS.md`, "Chambers").
 
 ## Entry
 
@@ -67,13 +67,17 @@ Where the player should get stuck: seeing that the subject can hold the door ope
 
 On this layout, at the author's call, no search for dead ends or shortcuts ran, nor the solver's or a free-aim search: the author checked those themselves. What ran:
 
-- The intended route, stepped on the rules from a scratch script (`runRulesReplay`, straight shots only): it completes the chamber in 15 moves and 2 portals. Saved as `chamber_5.solution.json`, in the format Download solution writes, until the author's run replaces it.
-- `npm run chamber:check` (the hint list included: 5 hints in 3 chambers), `npm run smoke:engine`, `npm run replay:check` (15 moves, 2 portals), `npm run solver:check` (key 20 bits, 100,024 states) and `npm run random:walk` (100,000 steps with 8 completions, and 20,000 with aimed shots, none) pass.
+- The intended route, stepped on the rules from a scratch script (`runRulesReplay`, straight shots only): it completes the chamber in 15 moves and 2 portals. It was the recorded solution until the author's run replaced it the same day.
+- `npm run chamber:check` (the hint list included: 5 hints in 3 chambers), `npm run smoke:engine`, `npm run replay:check` (the author's run: 15 moves, 2 portals), `npm run solver:check` (key 20 bits, 100,031 states) and `npm run random:walk` (100,000 steps with 8 completions, and 20,000 with aimed shots, none) pass.
 - In the real game (Chrome, the dev server, sound muted): the chamber drawn as the author's layout; the subject on the button, blue through the open door onto P, orange onto R, then into R and out on the landing, where the switch's hint showed, lighting the switch, the key cap reading Space; with Custom controls binding interact to E, chamber 3's box hint showed E. Not played to the exit in the real game.
 
 ## Playtests
 
-None on this layout yet.
+| # | Who | Date | What the run shows |
+|---|-----|------|--------------------|
+| 1 | The author, not cold (they drew the layout) | 2026-11-29 | The intended route with no wasted move. Right twice onto the button, blue through the open door onto P and orange back along the corridor onto R, both from the button. Left off the button and into R, out on the landing. Up onto the switch, used (the exit opened), back down, the box picked up from below. Right into P, out in front of R, the box carried over the button to T and put down on the button facing back. Right through the door, up the far side and out through the exit. 15 moves and 2 portals, the scripted route's counts. Recorded as `chamber_5.solution.json` |
+
+Lesson (guideline 107): none for the handbook. The author knows the switch, so their run doesn't show whether the hint reads clearly to a player meeting it first; friends' cold play will.
 
 ## Free-aim layout (2026-11-29)
 
