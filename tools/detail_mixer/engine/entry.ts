@@ -41,7 +41,7 @@ import {ELEMENT_REGISTRY} from '@/game/rules/element_registry'
 import {loadChamber, readChamber} from '@/game/rules/load_chamber'
 import type {RulesState} from '@/game/rules/rules_state'
 import {NOT_STORED} from '@/game/rules/state_layout'
-import {startChamber, step} from '@/game/rules/step'
+import {startChamber, step, traceAimedShot} from '@/game/rules/step'
 import {loadSprites} from '@/game/sprite_sources'
 import {BoxFall} from '@/game/box_fall'
 import {BoxReturns} from '@/game/box_returns'
@@ -54,7 +54,7 @@ import {PortalOpenings} from '@/game/portal_openings'
 import {sendsBoxesHome} from '@/game/returned_boxes'
 import type {PortalColor} from '@/game/rules/portal_color'
 import {legReach, StepAnimation} from '@/game/step_animation'
-import {SubjectTurn} from '@/game/subject_turn'
+import {AIM_ANGLES} from '@/game/direction'
 
 type Listing = {
   name: string // What the page calls it
@@ -374,7 +374,6 @@ class Effects {
   readonly fall = new BoxFall() // Boxes falling into pits
   readonly returns = new BoxReturns() // Boxes sent home, flying there, or gathering there after a fall, or, linked, breaking up for good
   readonly openings = new PortalOpenings() // Portals opening
-  readonly turn = new SubjectTurn() // The subject turning
 
   constructor(canvas: HTMLCanvasElement, chamber: CompiledChamber, tileSize: number) {
     this.renderer = new Renderer(canvas, tileSize * chamber.width, tileSize * chamber.height)
@@ -405,8 +404,9 @@ class Effects {
       this.openings.start(after, events, time)
     }
 
+    // A recorded straight shot is the shot aimed from the middle of the subject's tile along its facing
     if ((shot !== null) && events.includes(GameEvent.REFUSED)) {
-      this.ripple.start(after, shot, time)
+      this.ripple.start(after, traceAimedShot(before, before.subjectX + 0.5, before.subjectY + 0.5, AIM_ANGLES[before.facing]), shot, time)
     }
   }
 }
@@ -488,7 +488,7 @@ export function play(targets: PlayTarget[], index: number, tileSize: number, opt
       mixer.__mixer = {surfaceDetail: options.surfaceDetail !== false, hooks: target.hooksAt(stepNumber)}
 
       try {
-        set.renderer.render(state, set.animation.transitionAt(time), time, set.fizzle, set.changes, set.ripple, set.fall, set.openings, set.turn, set.returns)
+        set.renderer.render(state, set.animation.transitionAt(time), time, set.fizzle, set.changes, set.ripple, set.fall, set.openings, null, set.returns)
       } finally {
         mixer.__mixer = undefined
       }

@@ -14,11 +14,13 @@ The checks that the chamber drawing holds 60 fps, kept from stages 03 and 04a's 
 
 **The performance view.** In development, two small lines pinned over the foot of the chamber screen's rail (`src/components/performance_view.vue`), refreshed about once a second with a sample of the level's frame loop (`src/game/frame_stats.ts`): how often the loop ran, the average time between frames, the average time each drawing took, the average time each rules step took (kept from the latest sample with a step, so it holds between steps), and the JavaScript heap used and its limit, where the browser tells it (Chromium). A gap of over a second between frames (a hidden tab, the computer asleep) throws the sample away. It is the only measure of play as it happens, walking, aiming, steps and effects included, but nothing records its numbers.
 
+**Measuring play.** The checks of 2026-11-29 below drove the chamber screen from the page's console through the browser tool: held move keys as `keydown` and `keyup` on `window` with `code`, the pointer as `pointermove` on `window` (circling the subject once every 2.5 s, one event per animation frame, for aiming), portal shots as `mousedown` at a tile's middle. A timer copied the performance view's text into a list every 100 ms, labelled with the case being played, and a second `requestAnimationFrame` loop of the page's own counted, per case, the frames and those over 25 ms apart (a missed refresh at 59.9 Hz). Each case ran 5 to 11 s; the first sample of each is left out, as it began before the case. A screenshot taken with the browser tool while a case runs stalls the tab for up to a second, so take none during a case. While the subject walks or slides or the pointer moves, every frame is drawn, so these are the costs of a frame of play.
+
 **Timing one part in the gallery.** The checks of 2026-11-20 and 21 below were taken by hand in the sprite gallery, which runs no frame loop of its own, through its console (`tools/detail_mixer/README.md` gives the code): a first frame timed on a renderer made afresh for each run (median of 9), later frames on one renderer at times 16.7 ms apart (medians of 60), on the main thread with `performance.now()` (0.1 ms steps). A state that would need playing to is reached by stepping a recorded solution's actions through the rules' `step`. The part being compared was switched off for the comparison by a temporary edit, in the page or in the code, undone after. They time the drawing only: frame intervals need the render profile, since a chamber played in the same page draws every frame and slows such timings, and a window behind another holds the frame loop to a few frames a second.
 
 ## What nothing measures
 
-With today's renderer, no check has measured the rays (traced and drawn every frame in a chamber with an emitter), the see-through exit (which clears the canvas every frame), the subject walking or turning with the pointer (every frame it moves is drawn, and each tile edge its body crosses runs the rules' step, as does reading the tiles round it again after each step), the aim line (its shot traced through the rules on every frame drawn while it shows), a slide, a portal's opening, a fizzle's pieces, the fizzlers' flashes and splashes, the light barriers' reactions, a box falling or flying home, or a missed shot's ripple. The performance view shows them while a chamber is played.
+With today's renderer, no check has measured the see-through exit (which clears the canvas every frame) and the walk-out past it, a portal's opening, the fizzlers' flashes and splashes, the light barriers' reactions, a box falling or flying home, or a missed shot's ripple, nor any case at pixel ratio 2 in play. The performance view shows them while a chamber is played. Walking, aiming, the aim line, crossing portals, slides, a fizzle's pieces and a ray the subject stops were measured in play on 2026-11-29 (below).
 
 ## Profiling baseline (2026-11-22)
 
@@ -30,6 +32,27 @@ Playground 4 (23 × 17), its settled start redrawn every frame with today's rend
 | 2 | 2 | 2737 × 2023 | 1.0 / 1.4 / 2.7 ms (max 2.0–2.9) | 16.7 / 16.7 ms (p95 16.7–16.8) | 0 |
 
 Both ratios hold 60 fps with a wide margin: drawing takes about 6 % of a frame, and no frame missed a refresh. About a third (ratio 1) to half (ratio 2) of the intervals read 16.8 ms instead of 16.7, which is timer rounding at a 59.9 Hz display, not a dropped frame. Draw time is what the canvas calls take on the main thread; the GPU's share shows only in the frame interval. A first try, with the window covered, ran at about 1.5 frames a second and never finished.
+
+Run again once on 2026-11-29, after free movement, on the same machine: at ratio 1, draw time 0.9 / 1.2 / 1.7 ms and frame interval 16.7 / 16.7 ms; at ratio 2, 0.9 / 1.3 / 1.9 ms and 16.7 / 16.8 ms; no frame skipped a refresh at either.
+
+## Play (2026-11-29)
+
+Free movement draws a frame whenever the subject's body moves or the aim turns, traces the aim line's shot through the rules on every frame it shows, reads the tiles round the subject again after each step, and paints a ray's glow again on every frame the body moves inside it, since a ray the subject stops ends at the body's edge. Measured as "Measuring play" above says, on the same machine and Chrome, pixel ratio 1, in a 1920 × 966 window: Playground 1 (15 × 15, an 840 × 840 canvas, 56 px tiles) and Chamber 29, the largest campaign chamber (16 × 12, 896 × 672, 56 px). Draw and step are the range of the performance view's per-second averages; every sample read 60 fps and a 16.7 ms frame interval:
+
+| # | Chamber | Case | Draw | Rules step | Frames over 25 ms |
+|---|---|---|---|---|---|
+| 1 | Playground 1 | Walking back and forth, the pointer still | 1.0–1.6 ms | 0.05–0.13 ms | 0 of 330 |
+| 2 | Playground 1 | Aiming: the pointer circling the subject, no keys | 1.1–1.5 ms | 0.00–0.10 ms | 0 of 331 |
+| 3 | Playground 1 | Walking every way while the pointer circles | 1.1 ms | 0.02–0.08 ms | 0 of 361 |
+| 4 | Playground 1 | Walking round and round through two portals | 1.0–2.1 ms | 0.02–0.16 ms | 0 of 390 |
+| 5 | Playground 1 | Sliding across the slide room, eleven slides | 0.9–1.0 ms | 0.00–0.15 ms | 0 of 639 |
+| 6 | Playground 1 | A slide through a fizzler that breaks both open portals | 1.0–2.2 ms | 0.10–0.15 ms | 0 of 216 |
+| 7 | Chamber 29 | Walking back and forth, the pointer still | 0.6 ms | 0.06–0.07 ms | 0 of 271 |
+| 8 | Chamber 29 | Aiming: the pointer circling the subject, no keys | 0.5–0.6 ms | 0.05–0.10 ms | 0 of 331 |
+| 9 | Chamber 29 | Walking up and down inside an emitter's ray, which ends at the body | 0.7–0.8 ms | 0.02–0.08 ms | 0 of 336 |
+| 10 | Chamber 29 | Sliding back and forth along a slide row | 0.6 ms | 0.00–0.20 ms | 0 of 671 |
+
+Every case holds 60 fps with a wide margin: drawing takes at most about 2 ms, an eighth of a frame, and a rules step under 0.2 ms, at the timer's 0.1 ms steps, so most single steps read 0. Nothing needed changing: the aim's trace isn't cached and a ray's glow is painted again while the body moves in it. Chamber 29 was measured without portals; crossing them was measured in Playground 1.
 
 ## Earlier checks
 

@@ -97,8 +97,8 @@ export type StepReport = {
  * resolved by the rules' step. Each step plays a sound for each thing that
  * happened, and a frame redraws when the state changed, the body moved or
  * the aim turned. A step that slides is then drawn over a few frames,
- * redrawn every frame until it ends, paused or not; the next press ends it
- * at once. When a step fizzles, the portals it took break up over a
+ * redrawn every frame until it ends, paused or not; while a slide carries
+ * the subject, a press is dropped, without a sound. When a step fizzles, the portals it took break up over a
  * few frames; a box a step sends back to its start, destroyed or sent home by
  * a link, comes apart where it was and flies there, while one on a ditch
  * that opens falls out of sight and gathers at its start;
@@ -116,12 +116,11 @@ export type StepReport = {
  * motion: the glows hold steady, the fields hold still and the bands' edges hold steady. A step that slides is drawn along its path,
  * and what happens on each tile it enters (a fizzle, a portal crossing) waits
  * until the subject gets there, its stop and settling (buttons, doors, the
- * completion) until the slide ends; the next press first plays all that is
- * still waiting, and a load drops it. A step drawn over time that puts the
+ * completion) until the slide ends, and a load drops it. A step drawn over time that puts the
  * subject on the exit, moving out through the chamber's edge, walks it on
  * out of the chamber, and the completion waits until it is out of sight;
  * once the chamber is completed, no press is taken and none waits. Every
- * press it acts on is logged, so the run since the last load can be replayed
+ * step it takes is logged, so the run since the last load can be replayed
  * without a browser.
  */
 export class Level {
@@ -199,14 +198,14 @@ export class Level {
   }
 
   onCompleted: (() => void) | null = null // Called once per load when the subject reaches the exit, or, when it walks on out of the chamber, once it is out of sight
-  onStep: ((report: StepReport) => void) | null = null // Called after each step the rules take for a press, as soon as it is taken, with where it left the subject and what happened, even while it is still being drawn; never by a load
+  onStep: ((report: StepReport) => void) | null = null // Called after each step the rules take in play, a move, a turn or a press, as soon as it is taken, with where it left the subject and what happened, even while it is still being drawn; never by a load
   frameStats: FrameStats | null = null // Development only: told of each frame, each drawing and each rules step, which are timed only while it is set
 
   private chamber: CompiledChamber | null = null // The chamber being played, null before the first load
   private chamberHash = '' // Hash of the chamber being played, as replays name it
   private state: RulesState | null = null // The state now, null before the first load
   private replaySteps: RulesAction[] = [] // Every action stepped since the last load, in order
-  private stepHashes: string[] = [] // Hash of the state right after each logged press
+  private stepHashes: string[] = [] // Hash of the state right after each logged step
   private clockStarted = false // Whether a game key has been pressed since the last load
   private elapsedSeconds = 0 // Play time since the clock started; only grows while unpaused
   private stepCount = 0 // Steps that put the subject on another tile since the last load
@@ -417,8 +416,8 @@ export class Level {
 
   /**
    * The run since the last load as a replay, for saving a solution. Replays
-   * the logged presses on the chamber's start first and checks that they
-   * reproduce the live run: the state after every press, the moves and the
+   * the logged steps on the chamber's start first and checks that they
+   * reproduce the live run: the state after every step, the moves and the
    * portals.
    * @returns The replay
    * @throws Error when no chamber is loaded, or when the replay differs from the live run
@@ -1306,7 +1305,7 @@ export class Level {
     this.startTime = currentTime
 
     // A step still being drawn needs this frame, paused or not: part way
-    // through, or its end once it is over or a press ended it
+    // through, or its end once it is over
     const wasAnimating = this.animation.running
     let stateUpdated = false
 

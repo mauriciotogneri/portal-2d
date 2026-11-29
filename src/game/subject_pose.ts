@@ -36,18 +36,15 @@ const NO_COPIES: readonly SubjectCopy[] = []
 /**
  * Where the subject is drawn in a frame: its tile, part way between two
  * while a step is being drawn, the way it faces, the one tile it shows
- * inside while it slides through a portal, and how many portals it still
- * has to pass through, so its turn (SubjectTurn) can tell coming out of a
- * portal from turning, and, while the live game's body is at a portal, the
- * sides of the portal ovals' lines it is shown on and its copies out of the
- * other portals.
+ * inside while it slides through a portal, and, while the live game's body
+ * is at a portal, the sides of the portal ovals' lines it is shown on and its
+ * copies out of the other portals.
  */
 export type SubjectPose = {
   readonly x: number // Column, part way between two while it glides
   readonly y: number // Row, part way between two while it glides
   readonly facing: Direction // The way it faces
   readonly clip: PositionData | null // The tile it shows only inside, or null to show it whole
-  readonly portalsAhead: number // The portals it has yet to come out of in the step being drawn: 0 at rest
   readonly sides: readonly ClipSide[] // The sides of the portal ovals' lines the body itself is shown on, one for each portal it is at, none when it is shown whole
   readonly copies: readonly SubjectCopy[] // The body drawn again out of the other portal of each portal it is at, none when it is at none
 }
@@ -87,7 +84,6 @@ export function subjectPose(state: RulesState, transition: StepTransition | null
     y: (placement === null) ? state.subjectY : placement.y - 0.5,
     facing: state.facing,
     clip: null,
-    portalsAhead: 0,
     ...splitAt(state, placement),
   }
 
@@ -208,8 +204,7 @@ function splitAt(state: RulesState, placement: SubjectPlacement | null): Pick<Su
 /**
  * Where the subject is drawn part way along a slide: on the leg it has got
  * to, gliding onto that leg's tile from the one before it, or passing
- * through a portal onto it (crossingPose), with the portals of the legs
- * after it still ahead.
+ * through a portal onto it (crossingPose).
  * @param from - The state before the step
  * @param path - Each tile the slide entered, in order, at least one
  * @param travelled - How far along the path the drawing has gone, in units (legUnits)
@@ -231,13 +226,11 @@ function slidePose(from: RulesState, path: readonly SlideLeg[], travelled: numbe
     if ((travelled < (unitsBefore + units)) || (index === (path.length - 1))) {
       const along = Math.min(Math.max(travelled - unitsBefore, 0), units)
       const pose = leg.crossed ? crossingPose(before, leg.state, along / units, tileSize) : glidePose(before, leg.state, units - along, tileSize)
-      const portalsAfter = path.slice(index + 1).filter((later) => later.crossed).length
 
       return (pose === null) ? null : {
         ...pose,
         x: pose.x + toWholePixels(offsetX, tileSize),
         y: pose.y + toWholePixels(offsetY, tileSize),
-        portalsAhead: pose.portalsAhead + portalsAfter,
       }
     }
 
@@ -273,7 +266,6 @@ function glidePose(from: RulesState, to: RulesState, remaining: number, tileSize
     y: to.subjectY - (dy * behind),
     facing: to.facing,
     clip: null,
-    portalsAhead: 0,
     sides: NO_SIDES,
     copies: NO_COPIES,
   }
@@ -298,7 +290,6 @@ function walkOutPose(state: RulesState, way: Direction, beyond: number, tileSize
     y: state.subjectY + (out.dy * ahead),
     facing: way,
     clip: null,
-    portalsAhead: 0,
     sides: NO_SIDES,
     copies: NO_COPIES,
   }
@@ -337,7 +328,6 @@ function crossingPose(from: RulesState, to: RulesState, progress: number, tileSi
         x: from.subjectX,
         y: from.subjectY,
       },
-      portalsAhead: 1,
       sides: NO_SIDES,
       copies: NO_COPIES,
     }
@@ -354,7 +344,6 @@ function crossingPose(from: RulesState, to: RulesState, progress: number, tileSi
       x: to.subjectX,
       y: to.subjectY,
     },
-    portalsAhead: 0,
     sides: NO_SIDES,
     copies: NO_COPIES,
   }
