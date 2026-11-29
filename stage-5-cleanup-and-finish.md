@@ -25,6 +25,10 @@ The whole plan replaces the game's tile-by-tile movement with free movement: the
 - **No version bump and no changelog entry.**
 - **Work on `main`**, no branch; commit only when the author asks.
 - **When done, ask the author whether to delete the five stage files;** what lasts belongs in `docs/`.
+- **Performance is measured in live play** with the chamber screen's performance view, driving each case from the browser tool, since the render profile only redraws Playground 4's settled start with no effects; the render profile is also run once again as the still baseline (author, 2026-11-29).
+- **The detail mixer's missed-shot ripple is fixed too:** stage 1 made the ripple take the shot's traced path, so the mixer traces the recorded straight shot from the tile's middle along the facing, which the replay check proves gives the same step (author, 2026-11-29).
+- **The detail mixer draws plain steps as jumps:** nothing replaces the one-tile glide; the subject is drawn on its tile after each step, turns snap, and slides and walk-outs still animate, since the mixers are records of past choices (author, 2026-11-29).
+- **Stage 1's two open boxes** (Download solution after angled shots) are ticked once case 27 passes, so every stage file is complete before the author decides on deleting them (author, 2026-11-29).
 
 ## Facts checked in the code
 
@@ -36,6 +40,15 @@ Read on 2026-11-28 at commit `d795f6a`, before stages 1 to 4; re-check, since th
 - **Performance:** `docs/performance.md` explains the render profile (`src/dev/render_profile.ts`) and the 60 fps checks. The rays' glow is painted on its own layer, kept while the rays' runs stay the same (`rayGlowOf` in `src/game/renderer.ts`); since a ray stopped by the subject ends at the body's edge, the glow is painted again on every frame the body moves inside a ray.
 - **Bundle:** `npm run bundle:baseline` builds and records `scripts/bundle_baseline.json`; the check fails when a kind grows by more than both 10% and 10 KB.
 
+Re-checked on 2026-11-29 at commit `a0be40e`, after stages 1 to 4:
+
+- `src/game/subject_turn.ts` is used only by the detail mixer; `SubjectPose.portalsAhead` (`src/game/subject_pose.ts`) is read only by it, so it goes too. `src/game/step_animation.ts` already has no glide (only slides and walk-outs are drawn over time); `src/game/level.ts` has no press-to-turn handling left, but its `onStep` comment still says "for a press"; `src/game/rules/action.ts` has nothing unused. `crossingPose` and `glidePose` stay: slides and walk-outs use them.
+- The rules and solver ban lists already name every browser module of `src/game/` but the shared plain ones, the seven new ones included, and `AGENTS.md`'s list matches them in order.
+- The development pages build states and call the renderer as described, and still type-check.
+- The detail mixer's patches (`engine/patch_sources.py`) still match the game's files. Besides `SubjectTurn` (now line 57 and 377, the ninth argument at line 491), its replay calls `MissRipple.start(after, shot, time)`, but stage 1 made it `start(state, trace, color, time)`.
+- The render profile draws only Playground 4's settled start, with no effects, so it can't measure play; the chamber screen's performance view can (`docs/performance.md`). Chamber 29 (16 × 12, with an emitter) is the largest campaign chamber.
+- `stage-1-aimed-shots.md` keeps two boxes open (Download solution after angled shots), waiting for this stage's case 27.
+
 ## What the user sees
 
 Nothing new: the game plays as after stage 4, at a steady 60 frames per second, and the development pages work again.
@@ -44,17 +57,17 @@ Nothing new: the game plays as after stage 4, at a steady 60 frames per second, 
 
 No code of the old turn-by-turn movement is left, and the development pages work.
 
-- [ ] **Remove.** Delete `src/game/subject_turn.ts`; remove the press-to-turn handling, the glide and any now-unused exports in `src/game/level.ts`, `src/game/step_animation.ts`, `src/game/subject_pose.ts` and `src/game/rules/action.ts` (keep every rules action).
+- [ ] **Remove.** Delete `src/game/subject_turn.ts`; remove the press-to-turn handling, the glide and any now-unused exports in `src/game/level.ts`, `src/game/step_animation.ts`, `src/game/subject_pose.ts` and `src/game/rules/action.ts` (keep every rules action): `SubjectPose.portalsAhead` and the comment naming `SubjectTurn`, and `Level.onStep`'s comment, which still says "for a press".
 - [ ] **Lint bans.** `eslint.config.js`: remove `subject_turn` from the rules and solver ban lists; check every browser module added by the earlier stages is in both (`subject_aim`, `subject_body`, `tile_gate`, `pointer_aim`, `portal_passage`, `aim_line`, `interact_target`); `AGENTS.md`'s list matches.
 - [ ] **Development pages.** `src/dev/gallery_layouts.ts` and `src/dev/sprite_gallery.ts` compile and show the same sprites.
-- [ ] **Detail mixer.** Read `tools/detail_mixer/README.md`; in `tools/detail_mixer/engine/entry.ts` pass `null` (or a placement at the subject's tile middle) as the renderer's ninth argument, drop `SubjectTurn`, and replace what used the one-tile glide; build it as the README says and open its pages. Tell the author anything that no longer works there.
+- [ ] **Detail mixer.** Read `tools/detail_mixer/README.md`; in `tools/detail_mixer/engine/entry.ts` pass `null` (or a placement at the subject's tile middle) as the renderer's ninth argument, drop `SubjectTurn`, and replace what used the one-tile glide (nothing: plain steps jump, see Decisions); pass the missed-shot ripple the recorded straight shot's trace (`traceAimedShot` from the tile's middle at the facing's angle); build it as the README says and open its pages. Tell the author anything that no longer works there.
 - [ ] **Verify.** `npm run lint:fix`, `npm run build`, `npm run verify`; the sprite gallery and the detail mixer pages load without console errors.
 
 ## Phase 2 — Performance
 
 The game holds 60 frames per second in every new situation.
 
-- [ ] **Measure.** Run the render profile as `docs/performance.md` describes while walking, aiming (pointer moving), crossing portals, sliding and walking inside an emitter's ray, on Playground 1 and Chamber 29 (the largest campaign chambers). Record draw and step times.
+- [ ] **Measure.** Read the chamber screen's performance view (`docs/performance.md`) while walking, aiming (pointer moving), crossing portals, sliding and walking inside an emitter's ray, each driven from the browser tool, on Playground 1 and Chamber 29 (the largest campaign chambers); also run the render profile once as the still baseline. Record draw and step times and frame intervals.
 - [ ] **Fix if needed.** If a case misses 60 fps: cache the aim trace per state and angle; keep the rays' glow cached by the rules' ends and draw only the core to the body's edge, or round the end so the glow repaints less often.
 - [ ] **Docs.** `docs/performance.md` (frames drawn while moving and aiming, the numbers).
 - [ ] **Verify.** The measurements meet 60 fps; report the numbers to the author.
@@ -73,7 +86,7 @@ The whole change is reviewed, checked and reported.
 - [ ] **Bundle baseline.** `npm run bundle:baseline`, then `npm run bundle:check` passes.
 - [ ] **Full check.** `npm run verify` passes.
 - [ ] **Review.** Run the `delta-review` skill on every file the free-movement work changed (compare with the commit before the work, `0bb5c76`, or with the commits since); re-run the targeted checks after any fix.
-- [ ] **Browser pass.** A muted browser pass over Playground 1, Playground 11 and Chambers 1, 3 and 29, through the case table in Tests.
+- [ ] **Browser pass.** A muted browser pass over Playground 1, Playground 11 and Chambers 1, 3 and 29, through the case table in Tests. Once case 27 passes, tick the two open boxes in `stage-1-aimed-shots.md`.
 - [ ] **Report and clean up.** Report to the author: what changed, what was tested in the browser and what wasn't, and the open points in Risks. Ask whether to delete the five stage files.
 - [ ] **Verify.** Every Done-when box below is ticked.
 
