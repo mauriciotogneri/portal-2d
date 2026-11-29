@@ -596,8 +596,8 @@ export class Level {
   private update(delta: number, input: Input, time: number): boolean {
     const before = this.state
 
-    // The clock counts from the frame after the first key, so the wait before it is not included,
-    // and stops at the press that completes the chamber, though a slide onto the exit is drawn before the completion is told
+    // The clock counts from the frame after the first move key, portal press or interact, so the wait before it is not included,
+    // and stops at the step that completes the chamber, though a slide onto the exit is drawn before the completion is told
     if (this.clockStarted) {
       if ((this.state === null) || !this.state.completed) {
         this.elapsedSeconds += delta

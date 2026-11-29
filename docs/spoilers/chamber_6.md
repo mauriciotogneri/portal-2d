@@ -6,7 +6,7 @@ Status: kept by the author on 2026-11-23, their cold run its recorded solution. 
 
 ## Entry
 
-Run 3, chamber 1, teach. Elements: a box, a button, a door, an antline; walls, steel and the exit are known from run 1. The player knows runs 1 and 2 (chambers 1 to 5). It should teach that turning in place faces the subject any way without moving, the only way to face a free tile beside it without stepping onto it, and so to put a box down there. Hint: none (convention 7): the controls legend names the turn key ("Turn in place: hold it, then a move key, to face that way"), and this chamber makes it the only way through.
+Run 3, chamber 1, teach. Elements: a box, a button, a door, an antline; walls, steel and the exit are known from run 1. The player knows runs 1 and 2 (chambers 1 to 5). It should teach that turning in place faces the subject any way without moving, the only way to face a free tile beside it without stepping onto it, and so to put a box down there. Hint: none (convention 7): the controls legend named the turn key ("Turn in place: hold it, then a move key, to face that way"), and this chamber makes it the only way through. The turn key went on 2026-11-24, a move key then turning the subject first, and since 2026-11-28 the subject faces the pointer, which the legend's Aim row names ("Point with the mouse"), so facing back from anywhere takes only a move of the mouse (guideline 66); like every chamber, this one awaits the author's play-test (`docs/campaign.md`).
 
 ## Layout
 
