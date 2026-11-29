@@ -10,3 +10,4 @@ https://bruno-simon.com
 - 4: new layout
 - 5: new layout
 - 6: remove. it doesn't teach anything new
+- 7: redesign using paper
