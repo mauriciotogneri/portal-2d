@@ -5,7 +5,7 @@ Stage 4 of 5, after stage-3-arrows-slides-walk-out.md, before stage-5-cleanup-an
 
 ## Goal and scope
 
-When this stage is done, the chamber screen's controls legend explains free movement (hold to walk, point to aim, click to shoot where you aim), the custom controls dialog says aiming is always the mouse, the pointer is the game's portal ring over the chamber while playing (built early, after stage 1), and the remaining comments that describe keyboard-only play are fixed.
+When this stage is done, the chamber screen's controls legend explains free movement (hold to walk, point to aim, click to shoot where you aim), the pointer is the game's portal ring over the chamber while playing (built early, after stage 1), and the remaining comments that describe keyboard-only play are fixed.
 
 The whole plan replaces the game's tile-by-tile movement with free movement: the subject walks anywhere while W/A/S/D are held, faces the mouse pointer, shoots portals where it aims with the mouse buttons and walks through portals continuously; the rules stay discrete, and the live game turns what the body does into the rules' existing actions.
 
@@ -25,6 +25,7 @@ The whole plan replaces the game's tile-by-tile movement with free movement: the
 - **The first mouse press after the window lost focus shoots nothing** (built in stage 1).
 - **UI work uses the `frontend-design` skill**, the project's design tokens (`src/assets/styles.css`), `rgba()` colours, sentence-case copy and the signage look (`docs/interface.md` "Look").
 - **Docs:** this stage fixes the lines its work makes untrue.
+- **Phase 2 skipped (2026-11-29):** the author means to remove the custom controls (`TODO.md`), so the dialog's intro and the Settings comment aren't reworded for a dialog that is going away; removing the custom controls stays out of scope.
 - **Work on `main`**, no branch; commit only when the author asks. **Don't deploy** until the author says so.
 
 ## Facts checked in the code
@@ -37,6 +38,7 @@ Read on 2026-11-28 at commit `d795f6a`; re-check line numbers.
 - **Home screen** (`src/components/screens/home_screen.vue`): Settings › Controls lists `Default` and `Custom` (`LAYOUTS`, about 181–190; template about 1270–1297).
 - **Chamber screen** (`src/components/screens/chamber_screen.vue`): the portal ring cursor on `.chamber-stage` (built early, after stage 1) and no pointer listener on the stage or the canvas; comments mention the "first key" starting the clock; the canvas is flex-centred in `.chamber-stage`; dialogs set `dialog` and make the rail and stage `inert`.
 - **Comments describing keyboard-only play:** `src/services/device.ts` (about line 7, "played with a keyboard"), `src/components/desktop_only_notice.vue` (about line 3, "no keyboard to play with"), `src/services/hint_catalogue.ts` (about line 66, "the first press towards the exit presses the button").
+- **Re-checked on 2026-11-29** at commit `d709e3a`: the facts above still hold. `docs/interface.md`'s lines moved: Chamber screen's legend line 67, the custom controls dialog 88–93, Keys' glyph sentence 100, Look's custom controls dialog 224 and legend 229. `docs/game_summary.md` "Screens" (149–151) already describes the new controls and doesn't mention the legend.
 - **`TODO.md`** in the project root lists, among the author's notes, "remove customizable controls?" and "remove controls legend after chamber 3?".
 
 ## What the user sees
@@ -45,7 +47,7 @@ Read on 2026-11-28 at commit `d795f6a`; re-check line numbers.
 2. A new row shows a plain mouse: "Aim" / "Point with the mouse".
 3. The portal rows show the left and right mouse buttons: "Shoot a blue portal where you aim", and the orange one the same way.
 4. Over the chamber the pointer is the portal ring; with a dialog open it is the normal pointer.
-5. Settings › Controls › Custom opens the dialog, whose intro says aiming is always the mouse; rebinding the moves to the arrow keys and a portal to a key works in play.
+5. Settings › Controls › Custom opens the dialog as before (phase 2 skipped).
 
 ## Phase 1 — Legend
 
@@ -56,11 +58,7 @@ The legend explains free movement.
 
 ## Phase 2 — Custom controls dialog and Settings
 
-The dialog and Settings describe the new controls.
-
-- [ ] **Dialog copy.** `src/components/custom_controls_dialog.vue` (and `src/components/control_row.vue` if needed): the intro says aiming is always the mouse; rows unchanged; the refusal and its message unchanged.
-- [ ] **Settings comment.** `src/components/screens/home_screen.vue`: the Controls row's comments describe the new Default.
-- [ ] **Verify.** Browser: Settings › Controls shows Default chosen; Custom: rebind the four moves to the arrow keys and the blue portal to a key, then play with them; trying to put a portal on W while it is on a mouse button shows the existing refusal.
+Skipped (2026-11-29): the author means to remove the custom controls; see Decisions.
 
 ## Phase 3 — Cursor check and comments
 
@@ -75,7 +73,7 @@ The pointer reads as an aim over the chamber, and no comment says the game is ke
 
 Docs describe the legend and the dialog, and the stage is reviewed.
 
-- [ ] **Docs.** `docs/interface.md`: Chamber screen's legend (about line 66), Dialogs (about 76–77, the custom controls dialog about 87–92), Keys (the glyphs), Look (about 221, 226: the legend's rows); `docs/game_summary.md` "Screens" (about 149–150).
+- [ ] **Docs.** `docs/interface.md`: Chamber screen's legend (about line 67), Keys (the glyphs, about 100), Look (about 229: the legend's rows); `docs/game_summary.md` "Screens" (about 149–151) if anything there turns untrue.
 - [ ] **Review.** Run the `delta-review` skill on every file this stage changed; re-run the targeted checks after any fix.
 - [ ] **Verify.** `npm run verify`; the browser cases in Tests; tell the author what was and wasn't tested.
 
@@ -85,7 +83,7 @@ The project has no test suite by design: the checks are TypeScript, the lint rul
 
 - After each code change: `npm run lint:fix`, fix what's left, `npm run build`; at the end `npm run verify`.
 - Browser (Chrome tool, when connected): run `npm run dev -- --port 5199 --strictPort` in the background, open a new tab at `http://localhost:5199/`, `/playground/1` or `/chamber/N`, and after every page load, before pressing Start, mute it with `const play = HTMLMediaElement.prototype.play; HTMLMediaElement.prototype.play = function () { this.muted = true; return play.call(this) }`. Screenshots at the chamber screen's usual sizes; close the tab and stop the server afterwards.
-- Cases: Settings › Controls shows Default; the legend with Default and with Custom keys; the custom dialog rebinds moves to the arrows and a portal to a key, and both work in play; the ring cursor; a right click shoots without the browser menu; a click on the legend's heading shoots and selects nothing.
+- Cases: the legend with Default and with Custom keys; the ring cursor; a right click shoots without the browser menu; a click on the legend's heading shoots and selects nothing.
 - Never tell the author a campaign chamber's layout, key move or route (`docs/spoilers/`).
 
 ## Risks
@@ -96,11 +94,10 @@ The project has no test suite by design: the checks are TypeScript, the lint rul
 ## Done when
 
 - [ ] The legend shows Move (hold to walk), Aim (point with the mouse) and the portal rows shooting where you aim.
-- [ ] The custom controls dialog's intro says aiming is always the mouse; rebinding works in play.
 - [x] The ring cursor shows over the stage only while playing.
 - [ ] No comment says the game is played with a keyboard alone.
 - [ ] `npm run verify` passes; docs updated; the `delta-review` skill ran.
 
 ## Go/no-go points
 
-- `TODO.md` asks whether to remove the customizable controls and whether to hide the legend after chamber 3. If the author decides to remove the custom controls, skip phase 2's dialog work; if the legend goes away after a chamber, phase 1 still applies to the chambers that show it.
+- `TODO.md` asks whether to remove the customizable controls and whether to hide the legend after chamber 3. Settled 2026-11-29: the custom controls are to go, so phase 2 is skipped. If the legend goes away after a chamber, phase 1 still applies to the chambers that show it.
