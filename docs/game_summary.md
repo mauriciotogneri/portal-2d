@@ -145,7 +145,7 @@ Every chamber is closed in by walls (or blocked walls, emitters, receivers, door
 - Each event in a chamber has its sound (see [How each tile looks](#how-each-tile-looks)). The menus have three of their own: one for moving around them, one for pressing something, and one for starting a chamber from the home menu.
 - Settings has two volumes, sound effects and music, each from Off to 100 in steps of 10, kept on the device.
 - The home screen plays its own music, which carries on where it left off each time the player comes back to it.
-- In a chamber, a playlist of tracks from the Portal and Portal 2 soundtracks plays, each track once through: the visit's first chamber starts its opener, Science is Fun, from the beginning, and every chamber opened after it, and Play again, moves on to the next track. A track that ends moves on too, Restart chamber leaves the track playing, and with the music Off nothing moves it on. The next visit carries on the list from where the last one left it.
+- In a chamber, a playlist of tracks from the Portal 2 soundtrack plays, each track once through: the visit's first chamber starts its opener, Science is Fun, from the beginning, and every chamber opened after it, and Play again, moves on to the next track. A track that ends moves on too, Restart chamber leaves the track playing, and with the music Off nothing moves it on. The next visit carries on the list from where the last one left it.
 
 ## Screens
 

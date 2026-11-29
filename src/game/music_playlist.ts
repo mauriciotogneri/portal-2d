@@ -1,29 +1,17 @@
 import openerUrl from '@/assets/audio/music/Portal 2 OST Volume 1 - Science is Fun.mp3'
-import fourThousandDegreesKelvinUrl from '@/assets/audio/music/streamed/Portal 1 OST - 4000 Degrees Kelvin.mp3'
-import subjectNameHereUrl from '@/assets/audio/music/streamed/Portal 1 OST - Subject Name Here.mp3'
-import youCantEscapeUrl from '@/assets/audio/music/streamed/Portal 1 OST - You Cant Escape, You Know.mp3'
 import fifteenAcresUrl from '@/assets/audio/music/streamed/Portal 2 OST Volume 1 - 15 Acres of Broken Glass.mp3'
 import sevenNinesUrl from '@/assets/audio/music/streamed/Portal 2 OST Volume 1 - 9999999.mp3'
 import comedyEqualsTragedyUrl from '@/assets/audio/music/streamed/Portal 2 OST Volume 1 - Comedy = Tragedy + Time.mp3'
-import concentrationEnhancingUrl from '@/assets/audio/music/streamed/Portal 2 OST Volume 1 - Concentration Enhancing Menu Initialiser.mp3'
 import imDifferentUrl from '@/assets/audio/music/streamed/Portal 2 OST Volume 1 - Im Different.mp3'
-import friendlyFaithPlateUrl from '@/assets/audio/music/streamed/Portal 2 OST Volume 1 - The Friendly Faith Plate.mp3'
 import youKnowHerUrl from '@/assets/audio/music/streamed/Portal 2 OST Volume 1 - You Know Her？.mp3'
-import almostAtFiftyPercentUrl from '@/assets/audio/music/streamed/Portal 2 OST Volume 2 - Almost At Fifty Percent.mp3'
 import bringYourDaughterUrl from '@/assets/audio/music/streamed/Portal 2 OST Volume 2 - Bring Your Daughter To Work Day.mp3'
-import dieCutLaserDanceUrl from '@/assets/audio/music/streamed/Portal 2 OST Volume 2 - Die Cut Laser Dance.mp3'
 import dontDoItUrl from '@/assets/audio/music/streamed/Portal 2 OST Volume 2 - Dont Do it.mp3'
 import forwardingTheCauseUrl from '@/assets/audio/music/streamed/Portal 2 OST Volume 2 - Forwarding the Cause of Science.mp3'
 import musicOfTheSpheresUrl from '@/assets/audio/music/streamed/Portal 2 OST Volume 2 - Music of the Spheres 2 (Incendiary Lemons).mp3'
 import theReunionUrl from '@/assets/audio/music/streamed/Portal 2 OST Volume 2 - The Reunion.mp3'
 import vitrificationOrderUrl from '@/assets/audio/music/streamed/Portal 2 OST Volume 2 - Vitrification Order.mp3'
-import bombsForThrowingUrl from '@/assets/audio/music/streamed/Portal 2 OST Volume 3 - Bombs for Throwing at You (Four Part Plan).mp3'
 import carolineDeletedUrl from '@/assets/audio/music/streamed/Portal 2 OST Volume 3 - Caroline Deleted.mp3'
-import robotWaitingRoomUrl from '@/assets/audio/music/streamed/Portal 2 OST Volume 3 - Robot Waiting Room 1.mp3'
-import someAssemblyRequiredUrl from '@/assets/audio/music/streamed/Portal 2 OST Volume 3 - Some Assembly Required.mp3'
-import partWhereHeKillsYouUrl from '@/assets/audio/music/streamed/Portal 2 OST Volume 3 - The Part Where He Kills You.mp3'
 import wheatleyScienceUrl from '@/assets/audio/music/streamed/Portal 2 OST Volume 3 - Wheatley Science.mp3'
-import yourPreciousMoonUrl from '@/assets/audio/music/streamed/Portal 2 OST Volume 3 - Your Precious Moon.mp3'
 import {Music} from '@/game/music'
 
 /**
@@ -160,29 +148,17 @@ export class MusicPlaylist {
  * Music inside a chamber.
  */
 export const gameMusic = new MusicPlaylist(openerUrl, [
-  fourThousandDegreesKelvinUrl,
-  subjectNameHereUrl,
-  youCantEscapeUrl,
   fifteenAcresUrl,
   sevenNinesUrl,
   comedyEqualsTragedyUrl,
-  concentrationEnhancingUrl,
   imDifferentUrl,
-  friendlyFaithPlateUrl,
   youKnowHerUrl,
-  almostAtFiftyPercentUrl,
   bringYourDaughterUrl,
-  dieCutLaserDanceUrl,
   dontDoItUrl,
   forwardingTheCauseUrl,
   musicOfTheSpheresUrl,
   theReunionUrl,
   vitrificationOrderUrl,
-  bombsForThrowingUrl,
   carolineDeletedUrl,
-  robotWaitingRoomUrl,
-  someAssemblyRequiredUrl,
-  partWhereHeKillsYouUrl,
   wheatleyScienceUrl,
-  yourPreciousMoonUrl,
 ])
