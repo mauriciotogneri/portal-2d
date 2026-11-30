@@ -1,20 +1,36 @@
 {
     "chamberHash": "8a78244a",
     "actions": [
-        "right",
-        "orange",
+        "turnLeft",
+        "turnUp",
+        "turnRight",
+        {
+            "shot": "blue",
+            "x": 2.5,
+            "y": 2.5,
+            "angle": 0
+        },
+        "turnLeft",
+        {
+            "shot": "orange",
+            "x": 2.5,
+            "y": 2.5,
+            "angle": -3.028157661782577
+        },
         "left",
-        "blue",
+        "turnDown",
         "left",
-        "left",
+        "turnDown",
+        "turnLeft",
         "left",
         "down",
+        "turnLeft",
         "down"
     ],
     "expected": {
         "completed": true,
-        "moves": 7,
+        "moves": 5,
         "portals": 2,
-        "finalHash": "8311a4f0"
+        "finalHash": "cc103ba8"
     }
 }

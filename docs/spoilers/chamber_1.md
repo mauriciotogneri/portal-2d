@@ -2,7 +2,7 @@
 
 Spoilers: the author reads this only after playing the chamber cold.
 
-Status: approved by the author on 2026-11-22, their cold run its recorded solution; its start moved from the bottom row to the middle row by the author on 2026-11-30, the recorded solution their cold run without its first step. File: `src/chambers/chamber_1.json`, first in the play order; permanent id 1, taken from the old tutorial (now Playground 12), with stored progress reset.
+Status: approved by the author on 2026-11-22, their cold run its recorded solution; its start moved from the bottom row to the middle row by the author on 2026-11-30, the recorded solution their run on it that day. File: `src/chambers/chamber_1.json`, first in the play order; permanent id 1, taken from the old tutorial (now Playground 12), with stored progress reset.
 
 ## Entry
 
@@ -91,5 +91,6 @@ None is a dead end: there is no box, link, arrow or anything one-way, and portal
 
 | # | Who | Date | What the run shows |
 |---|-----|------|--------------------|
-| 1 | The author, cold | 2026-11-22 | The intended route with no wasted press: up to the middle row, right to the ditch, orange across, back left, blue on the near wall, through, then to the exit (8 moves, 2 portals). No shot missed, so they never shot steel: the case the lure section says can't be forced. Recorded as `chamber_1.solution.json`; kept. On the start's move to the middle row (2026-11-30), its first step was dropped: 7 moves, 2 portals |
+| 1 | The author, cold | 2026-11-22 | The intended route with no wasted press: up to the middle row, right to the ditch, orange across, back left, blue on the near wall, through, then to the exit (8 moves, 2 portals). No shot missed, so they never shot steel, which the first design's lure couldn't force. The recorded solution until the start moved; kept |
 | 2 | A friend, cold | 2026-11-23 | Played it through with the rest of run 1 and was fine with it: nothing confused them, by the author's account. Their route wasn't recorded |
+| 3 | The author | 2026-11-30 | On the middle-row start: blue across onto (8, 2), orange onto (0, 2), through, then to the exit (5 moves, 2 portals, both the fewest). Recorded as `chamber_1.solution.json` |
