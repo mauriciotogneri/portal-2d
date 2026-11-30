@@ -6,7 +6,8 @@
  * actions; the stage shows the sketch, drawn as the chamber screen would size
  * it, with the controls along its foot. The tile under the pointer shows,
  * faded, how it would look with the selected item placed; a left click places
- * it, a right click takes the tile's topmost item off; R (Shift+R the other
+ * it, on every tile the pointer then crosses while the button is held, a
+ * right click takes the tile's topmost item off; R (Shift+R the other
  * way) or the mouse wheel over the stage turns the selected item. Nothing
  * here is a chamber: the sketch is never checked or played, only kept in the
  * browser (Saved data), so it survives leaving and reloading, and exported
@@ -39,6 +40,12 @@ type EditorDialog = 'none' | 'clear' | 'import'
 type TilePlace = {
   column: number // Column, from 0 at the left
   row: number // Row, from 0 at the top
+}
+
+/** A point over the sketch, in tiles from its top left corner, which may lie outside it. */
+type SketchPoint = {
+  x: number // Across, 1 for each tile
+  y: number // Down, 1 for each tile
 }
 
 /** The space a stage leaves for the sketch, in page pixels. */
@@ -96,6 +103,8 @@ let pendingImport: Sketch | null = null // The sketch read from a file, while it
 let resizeObserver: ResizeObserver | null = null // Refits the sketch when the stage changes size
 let densityQuery: MediaQueryList | null = null // Matches the screen's current pixel density, to notice a change
 let lastWheelMove = -Infinity // When the wheel last moved over the stage, in milliseconds on the page clock
+let strokePointer: number | null = null // The pointer whose left button is held down to place the selected item, or null
+let strokePoint: SketchPoint | null = null // Where that pointer was last seen, from which its next move places on every tile it crosses
 
 const selectedLabel = computed(() => SKETCH_ITEMS.find((info) => info.item === selected.value)?.label ?? '')
 
@@ -223,24 +232,98 @@ function handlePixelRatioChange(): void {
 }
 
 /**
- * Finds the tile under the pointer.
+ * Finds where the pointer is over the sketch.
  * @param event - Pointer event over the canvas
- * @returns The tile's column and row, from the top left, or null off the sketch
+ * @returns Its place in tiles from the sketch's top left corner, inside it or not, or null before the canvas is mounted
  */
-function tileUnder(event: PointerEvent): TilePlace | null {
+function pointUnder(event: PointerEvent): SketchPoint | null {
   const canvasElement = canvas.value
   if (canvasElement === null) {
     return null
   }
   const rect = canvasElement.getBoundingClientRect()
-  const column = Math.floor((event.clientX - rect.left) / (rect.width / session.sketch.width))
-  const row = Math.floor((event.clientY - rect.top) / (rect.height / session.sketch.height))
+  return {
+    x: (event.clientX - rect.left) / (rect.width / session.sketch.width),
+    y: (event.clientY - rect.top) / (rect.height / session.sketch.height),
+  }
+}
+
+/**
+ * Finds the tile under the pointer.
+ * @param event - Pointer event over the canvas
+ * @returns The tile's column and row, from the top left, or null off the sketch
+ */
+function tileUnder(event: PointerEvent): TilePlace | null {
+  const point = pointUnder(event)
+  if (point === null) {
+    return null
+  }
+  const column = Math.floor(point.x)
+  const row = Math.floor(point.y)
   if (column < 0 || column >= session.sketch.width || row < 0 || row >= session.sketch.height) {
     return null
   }
   return {
     column: column,
     row: row,
+  }
+}
+
+/**
+ * Lists the tiles a straight line crosses, in the order it crosses them,
+ * inside the sketch or not, so a quick drag between two pointer moves skips
+ * none. At a corner it crosses exactly, it moves across first.
+ * @param from - Where the line starts, its tile left out
+ * @param to - Where it ends, its tile listed last
+ * @returns Each tile after the start's, every one sharing an edge with the one before
+ */
+function tilesCrossed(from: SketchPoint, to: SketchPoint): TilePlace[] {
+  const endColumn = Math.floor(to.x)
+  const endRow = Math.floor(to.y)
+  const dx = to.x - from.x
+  const dy = to.y - from.y
+  let column = Math.floor(from.x)
+  let row = Math.floor(from.y)
+  // How far along the line, from 0 at its start to 1 at its end, the next column and row edges lie, and how far apart each kind lies
+  const columnSpacing = Math.abs(1 / dx)
+  const rowSpacing = Math.abs(1 / dy)
+  let nextColumnEdge = (dx > 0 ? column + 1 - from.x : from.x - column) * columnSpacing
+  let nextRowEdge = (dy > 0 ? row + 1 - from.y : from.y - row) * rowSpacing
+  const tiles: TilePlace[] = []
+  // Each step crosses one edge, and none goes past the end tile's column or row, so rounding can't lead the line astray
+  while (column !== endColumn || row !== endRow) {
+    if (row === endRow || (column !== endColumn && nextColumnEdge <= nextRowEdge)) {
+      column += Math.sign(dx)
+      nextColumnEdge += columnSpacing
+    } else {
+      row += Math.sign(dy)
+      nextRowEdge += rowSpacing
+    }
+    tiles.push({
+      column: column,
+      row: row,
+    })
+  }
+  return tiles
+}
+
+/**
+ * Places the selected item, facing its way, on each tile in turn, leaving
+ * out those outside the sketch, then draws and stores the sketch if it changed.
+ * @param tiles - The tiles, in the order to place on them
+ */
+function placeSelected(tiles: readonly TilePlace[]): void {
+  let changed = false
+  for (const tile of tiles) {
+    changed = session.sketch.place(tile.column, tile.row, {
+      item: selected.value,
+      way: wayOf(selected.value),
+    }) || changed
+  }
+  if (changed) {
+    drawSketch()
+    drawHoverPreview()
+    save()
   }
 }
 
@@ -280,15 +363,14 @@ function drawHoverPreview(): void {
  * item placed there, or hides them off the sketch. They are placed straight
  * on their element, as they follow every move, and the preview is drawn
  * again only when the pointer reaches another tile.
- * @param event - Pointer event over the canvas
+ * @param tile - The tile under the pointer, or null off the sketch
  */
-function handlePointerMove(event: PointerEvent): void {
+function outlineTile(tile: TilePlace | null): void {
   const outline = hover.value
   const canvasElement = canvas.value
   if (outline === null || canvasElement === null) {
     return
   }
-  const tile = tileUnder(event)
   if (tile === null) {
     handlePointerLeave()
     return
@@ -306,6 +388,26 @@ function handlePointerMove(event: PointerEvent): void {
 }
 
 /**
+ * Follows the pointer with the outline and the preview, and while its left
+ * button is held down, places the selected item on every tile of the sketch
+ * it crossed since it was last seen. The canvas keeps the pointer meanwhile,
+ * so a drag can leave the sketch and come back in elsewhere.
+ * @param event - Pointer event over the canvas
+ */
+function handlePointerMove(event: PointerEvent): void {
+  outlineTile(tileUnder(event))
+  const point = pointUnder(event)
+  if (event.pointerId !== strokePointer || strokePoint === null || point === null) {
+    return
+  }
+  // The drag lasts until every button is let go, so with the left one let go and the right one still held it places nothing
+  if ((event.buttons & 1) !== 0) {
+    placeSelected(tilesCrossed(strokePoint, point))
+  }
+  strokePoint = point
+}
+
+/**
  * Hides the outline and the preview as the pointer leaves the sketch, or the sketch changes size.
  */
 function handlePointerLeave(): void {
@@ -316,28 +418,40 @@ function handlePointerLeave(): void {
 }
 
 /**
- * A left click places the selected item on the tile, a right click takes the
- * tile's topmost item off; each press acts once, so items go down one by one.
+ * A left press places the selected item on the tile and keeps the pointer,
+ * so dragging places it on every tile crossed until the button is let go; a
+ * right click takes the tile's topmost item off, once per click.
  * @param event - Pointer event over the canvas
  */
 function handlePointerDown(event: PointerEvent): void {
   const tile = tileUnder(event)
-  if (tile === null) {
+  const point = pointUnder(event)
+  const canvasElement = canvas.value
+  if (tile === null || point === null || canvasElement === null) {
     return
   }
-  let changed = false
   if (event.button === 0) {
-    changed = session.sketch.place(tile.column, tile.row, {
-      item: selected.value,
-      way: wayOf(selected.value),
-    })
-  } else if (event.button === 2) {
-    changed = session.sketch.removeTop(tile.column, tile.row)
-  }
-  if (changed) {
+    canvasElement.setPointerCapture(event.pointerId)
+    strokePointer = event.pointerId
+    strokePoint = point
+    placeSelected([tile])
+  } else if (event.button === 2 && session.sketch.removeTop(tile.column, tile.row)) {
     drawSketch()
     drawHoverPreview()
     save()
+  }
+}
+
+/**
+ * Ends the drag placing the selected item as the canvas lets go of its
+ * pointer, which it does when the button is released or the browser cancels
+ * the press.
+ * @param event - Pointer event over the canvas
+ */
+function handleLostPointerCapture(event: PointerEvent): void {
+  if (event.pointerId === strokePointer) {
+    strokePointer = null
+    strokePoint = null
   }
 }
 
@@ -695,6 +809,7 @@ onBeforeUnmount(() => {
           @pointerdown="handlePointerDown"
           @pointermove="handlePointerMove"
           @pointerleave="handlePointerLeave"
+          @lostpointercapture="handleLostPointerCapture"
         ></canvas>
         <div ref="hover" class="editor-hover" hidden>
           <canvas ref="hoverPreview" class="editor-hover-preview"></canvas>
