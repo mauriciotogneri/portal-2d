@@ -4,8 +4,6 @@
 
 https://bruno-simon.com
 
-- CONVERT ALL MUSIC TO 128kpbs?
-
 ## Level design
 
 - Let's show plates sooner
