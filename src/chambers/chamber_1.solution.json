@@ -1,7 +1,6 @@
 {
-    "chamberHash": "a19f9b57",
+    "chamberHash": "8a78244a",
     "actions": [
-        "up",
         "right",
         "orange",
         "left",
@@ -14,7 +13,7 @@
     ],
     "expected": {
         "completed": true,
-        "moves": 8,
+        "moves": 7,
         "portals": 2,
         "finalHash": "8311a4f0"
     }
