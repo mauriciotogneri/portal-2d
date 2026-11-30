@@ -1,7 +1,9 @@
 /**
  * Downloads every audio and image file in src/assets before the first screen
  * opens, but the chamber playlist's streamed tracks (src/assets/audio/music/streamed/).
- * Each audio file is handed to the game's players as a copy in memory: their own
+ * The music, megabytes where every other file is kilobytes, starts once every
+ * image has arrived, so the loading screen's own images aren't held up sharing
+ * the connection with it. Each audio file is handed to the game's players as a copy in memory: their own
  * requests ask the host for a different encoding, so they would miss the browser
  * cache and download the file again. Images are drawn from CSS, which reads the
  * browser cache these downloads fill, except the chamber sprites, which are
@@ -9,8 +11,8 @@
  * files cached for a year (firebase.json), so later visits read them from disk.
  * A file that fails is skipped and loads on demand later, as it would without
  * the preload; a chamber sprite that fails isn't drawn for the rest of the
- * visit. Once nothing has arrived from any file for a while, every file still
- * downloading fails, so a stalled download can't hold the preload open.
+ * visit. Once nothing has arrived from any file for a while, every file not yet
+ * downloaded fails, so a stalled download can't hold the preload open.
  * Each file that fails is reported to analytics.
  */
 import {useAudioFile} from '@/game/audio_sources'
@@ -46,6 +48,9 @@ const IMAGE_FILES = Object.entries(import.meta.glob<string>('@/assets/images/**/
 
 // Where the paths the glob finds start
 const ASSETS_FOLDER = '/src/assets/'
+
+// Where the music sits in src/assets, as a download names it
+const MUSIC_FOLDER = 'audio/music/'
 
 // Milliseconds the preload waits with nothing arriving from any file before every file still downloading fails;
 // measured across all files, so a file that is only waiting its turn behind others is never cut off
@@ -211,7 +216,7 @@ export async function preloadAssets(onProgress: (share: number) => void): Promis
     ...imageDownloads,
   ]
 
-  // Aborted once nothing has arrived from any file for STALL_TIME, failing every download still running
+  // Aborted once nothing has arrived from any file for STALL_TIME, failing every download still running or yet to start
   const stall = new AbortController()
   let stallTimer: number | undefined = undefined // Aborts the downloads unless something arrives first
 
@@ -251,14 +256,26 @@ export async function preloadAssets(onProgress: (share: number) => void): Promis
     trackAssetFailed(download.name, kind, failure)
   }
 
+  /**
+   * Downloads one audio file and reports it if it can't be used.
+   * @param download - The file
+   */
+  const loadAudio = async (download: FileDownload): Promise<void> => {
+    noteFailure(download, 'audio', await preloadAudio(download, report, stall.signal))
+  }
+
   watchForStall()
+
+  // The music waits for the images; the sound effects and the fonts start with them
+  const musicDownloads = audioDownloads.filter((download) => download.name.startsWith(MUSIC_FOLDER))
+  const effectDownloads = audioDownloads.filter((download) => !musicDownloads.includes(download))
+  const imagesLoaded = Promise.all(imageDownloads.map(async (download) => {
+    noteFailure(download, 'image', await preloadImage(download, report, stall.signal))
+  }))
+
   await Promise.all([
-    ...audioDownloads.map(async (download) => {
-      noteFailure(download, 'audio', await preloadAudio(download, report, stall.signal))
-    }),
-    ...imageDownloads.map(async (download) => {
-      noteFailure(download, 'image', await preloadImage(download, report, stall.signal))
-    }),
+    ...effectDownloads.map(loadAudio),
+    imagesLoaded.then(() => Promise.all(musicDownloads.map(loadAudio))),
     ...FONT_FACES.map((face) => loadFont(face)),
   ])
   window.clearTimeout(stallTimer)
