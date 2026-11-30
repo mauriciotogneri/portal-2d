@@ -3,8 +3,8 @@
  * opens, but the chamber playlist's streamed tracks (src/assets/audio/music/streamed/).
  * The music, megabytes where every other file is kilobytes, starts once every
  * image has arrived, so the loading screen's own images aren't held up sharing
- * the connection with it. Each audio file is handed to the game's players as a copy in memory: their own
- * requests ask the host for a different encoding, so they would miss the browser
+ * the connection with it. Each audio file is handed to the game's players as a
+ * copy in memory: their own requests ask the host for a different encoding, so they would miss the browser
  * cache and download the file again. Images are drawn from CSS, which reads the
  * browser cache these downloads fill, except the chamber sprites, which are
  * handed to the game decoded before the preload resolves. The host keeps the
@@ -52,7 +52,7 @@ const ASSETS_FOLDER = '/src/assets/'
 // Where the music sits in src/assets, as a download names it
 const MUSIC_FOLDER = 'audio/music/'
 
-// Milliseconds the preload waits with nothing arriving from any file before every file still downloading fails;
+// Milliseconds the preload waits with nothing arriving from any file before every file not yet downloaded fails;
 // measured across all files, so a file that is only waiting its turn behind others is never cut off
 const STALL_TIME = 15000
 
