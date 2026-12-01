@@ -22,8 +22,8 @@ withDefaults(defineProps<PortalLogoProps>(), {
     :class="`portal-logo-${size}`"
     :src="logoUrl"
     alt="Portal 2D"
-    width="1312"
-    height="729"
+    width="896"
+    height="498"
   >
 </template>
 

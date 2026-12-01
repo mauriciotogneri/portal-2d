@@ -48,6 +48,15 @@
             "value": "no-cache"
           }
         ]
+      },
+      {
+        "source": "/playground/**",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          }
+        ]
       }
     ]
   }

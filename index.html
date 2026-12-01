@@ -8,7 +8,8 @@
     <link rel="preload" as="image" href="/src/assets/images/portal_2d_logo.webp" fetchpriority="high">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oxanium:wght@300;600;700&family=Chakra+Petch:ital,wght@0,400;0,500;0,600;1,400;1,600&display=swap">
+    <!-- Loaded asynchronously so fonts never block first paint; asset_preloader.ts waits for this sheet before loading the faces -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oxanium:wght@300;600;700&family=Chakra+Petch:ital,wght@0,400;0,500;0,600;1,400;1,600&display=swap" media="print" data-fonts onload="this.media='all'" onerror="this.dataset.fontsFailed='1'">
     <title>Portal 2D</title>
     <meta name="description" content="Portal 2D - a puzzle game about crossing test chambers with a pair of portals">
     <!-- Link preview cards in chat apps and on social sites; their fetchers need full addresses -->

@@ -17,6 +17,7 @@
  */
 import {useAudioFile} from '@/game/audio_sources'
 import {useSpriteFile} from '@/game/sprite_sources'
+import {preloadScreens} from '@/router'
 import {trackAssetFailed} from '@/services/analytics'
 import type {AssetFailure, AssetKind} from '@/services/analytics'
 
@@ -191,6 +192,62 @@ async function preloadImage(download: FileDownload, report: () => void, stalled:
 }
 
 /**
+ * Waits for the asynchronous Google Fonts stylesheet in index.html to apply so
+ * document.fonts.load sees its @font-face rules. Resolves at once when the sheet
+ * already applied, failed, isn't present or the preload has stalled.
+ * @param stalled - Aborted when the preload has stalled
+ * @returns True when the stylesheet is ready, false when it failed or stalled
+ */
+function waitForFontStylesheet(stalled: AbortSignal): Promise<boolean> {
+  const link = document.querySelector<HTMLLinkElement>('link[data-fonts]')
+  if (link === null) {
+    return Promise.resolve(true)
+  }
+  if (link.dataset.fontsFailed !== undefined || stalled.aborted) {
+    return Promise.resolve(false)
+  }
+  if (link.media === 'all') {
+    return Promise.resolve(true)
+  }
+  if (link.sheet !== null) {
+    link.media = 'all'
+    return Promise.resolve(true)
+  }
+
+  return new Promise((resolve) => {
+    /**
+     * Detaches the listeners and resolves the wait.
+     * @param ready - Whether the stylesheet applied
+     */
+    const finish = (ready: boolean): void => {
+      link.removeEventListener('load', onLoad)
+      link.removeEventListener('error', onFail)
+      stalled.removeEventListener('abort', onFail)
+      resolve(ready)
+    }
+
+    /**
+     * Activates the downloaded stylesheet before resolving.
+     */
+    const onLoad = (): void => {
+      link.media = 'all'
+      finish(true)
+    }
+
+    /**
+     * Ends the wait without loading font faces after a failure or stall.
+     */
+    const onFail = (): void => {
+      finish(false)
+    }
+
+    link.addEventListener('load', onLoad)
+    link.addEventListener('error', onFail)
+    stalled.addEventListener('abort', onFail)
+  })
+}
+
+/**
  * Loads one font face. Never rejects: a face that fails leaves the page on the next font in its stack.
  * @param face - CSS font shorthand naming the face
  */
@@ -203,8 +260,22 @@ async function loadFont(face: string): Promise<void> {
 }
 
 /**
- * Downloads every asset and loads the fonts. Resolves once each one has loaded
- * or failed; never rejects. Reports each file that fails, once.
+ * Waits for the asynchronous font stylesheet, then loads every font face.
+ * Skips loading the faces when the stylesheet failed or the preload stalled.
+ * @param stalled - Aborted when the preload has stalled
+ */
+async function loadFonts(stalled: AbortSignal): Promise<void> {
+  const ready = await waitForFontStylesheet(stalled)
+  if (!ready) {
+    return
+  }
+  await Promise.all(FONT_FACES.map((face) => loadFont(face)))
+}
+
+/**
+ * Downloads every asset, loads the fonts and preloads the screen bundles.
+ * Resolves once each one has loaded, failed or stalled; never rejects. Reports
+ * each asset file that fails, once.
  * @param onProgress - Called with the share of the assets downloaded so far, from 0 to 1
  * @returns How many files didn't download or were refused
  */
@@ -276,7 +347,8 @@ export async function preloadAssets(onProgress: (share: number) => void): Promis
   await Promise.all([
     ...effectDownloads.map(loadAudio),
     imagesLoaded.then(() => Promise.all(musicDownloads.map(loadAudio))),
-    ...FONT_FACES.map((face) => loadFont(face)),
+    loadFonts(stall.signal),
+    preloadScreens(stall.signal),
   ])
   window.clearTimeout(stallTimer)
 

@@ -9,6 +9,9 @@ import PortalLogo from '@/components/portal_logo.vue'
 import {Sound} from '@/game/sound'
 import {trackLoadingComplete} from '@/services/analytics'
 import {preloadAssets} from '@/services/asset_preloader'
+// Applies saved audio volumes before Start can play its click, even if lazy screen bundles fail to load,
+// and creates the music's players before the preload hands them their files
+import '@/services/settings'
 
 const emit = defineEmits<{
   start: []

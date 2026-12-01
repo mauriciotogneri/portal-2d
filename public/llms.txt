@@ -1,0 +1,10 @@
+# Portal 2D
+
+> A free desktop-only browser puzzle game inspired by Valve's Portal. Guide a test subject across grid-based test chambers using a pair of blue and orange portals, boxes, buttons, switches, fizzlers, light barriers, slide floors, lasers, emitters, and receivers.
+
+Portal 2D runs in the browser with a keyboard and mouse (no mobile or touch support) and saves progress locally on the device.
+
+## Pages
+
+- [Portal 2D](https://portal2d.com/): Open the game and chamber menu.
+- [Chamber 1](https://portal2d.com/chamber/1): Start directly on the first test chamber.
