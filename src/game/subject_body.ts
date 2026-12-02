@@ -35,7 +35,7 @@ export class SubjectBody {
   static readonly RADIUS = 0.3
 
   /** Walking speed, in tiles per second; the same any way, diagonals included */
-  static readonly SPEED = 4
+  static readonly SPEED = 3
 
   /** How fast a tile that turned solid under the body's edge pushes it out, in tiles per second */
   private static readonly PUSH_SPEED = 2
